@@ -30,7 +30,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     chosen model+data combination allows publishing the adapter; download scripts work; schema
     serializer is tested. Any unclear license is escalated to the maintainer before use.
 
-- [ ] **T03 [core] Benchmark training data pipeline**
+- [x] **T03 [core] Benchmark training data pipeline**
   - Goal: normalize to (schema + question -> SQL) with the base model's chat template, deduplicate,
     length-filter, split by database, contamination check (exact and fuzzy) against an exclusion
     file of evaluation questions.

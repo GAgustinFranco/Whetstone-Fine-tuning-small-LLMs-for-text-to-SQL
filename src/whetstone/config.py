@@ -39,6 +39,18 @@ class ModelConfig(StrictModel):
     max_seq_length: int = Field(default=1024, gt=0)
 
 
+class DataConfig(StrictModel):
+    """Training-data pipeline (T03): Spider-format sources -> chat-format train/val JSONL."""
+
+    spider_dir: Path = Path("data/raw/spider/spider_data")
+    # Training files only; Spider dev/test are evaluation-only and belong in exclude_files.
+    train_files: tuple[str, ...] = ("train_spider.json", "train_others.json")
+    database_dir: str = "database"
+    exclude_files: tuple[Path, ...] = ()
+    fuzzy_threshold: float = Field(default=0.8, gt=0.0, le=1.0)
+    output_dir: Path = Path("data/processed/spider")
+
+
 class RunConfig(StrictModel):
     """Top-level config shared by every pipeline stage."""
 
@@ -47,6 +59,7 @@ class RunConfig(StrictModel):
     output_dir: Path = Path("outputs")
     model: ModelConfig
     split: SplitConfig = SplitConfig()
+    data: DataConfig = DataConfig()
 
 
 def load_config[ConfigT: BaseModel](path: str | Path, model: type[ConfigT]) -> ConfigT:

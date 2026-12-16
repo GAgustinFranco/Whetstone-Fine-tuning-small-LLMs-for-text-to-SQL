@@ -23,3 +23,10 @@ interview question with a short answer.
 - Trade-off: only Spider (clear license, executable DBs) for now; BIRD and sql-create-context wait.
 - Q: Can you publish an adapter trained on CC BY-SA data? A: Yes; since weights-as-adaptation is
   unsettled, release it under CC BY-SA with attribution, and keep base-model terms (Apache-2.0).
+
+## T03 — Benchmark training data pipeline
+- Concepts: conversational prompt/completion records (TRL applies the base model's chat template);
+  token-length filtering under that template; dedup; exact + fuzzy (word-set Jaccard) decontamination.
+- Trade-off: brute-force fuzzy matching (~25 s at Spider scale) instead of MinHash/LSH: simple, exact.
+- Q: Why store messages instead of rendered text? A: Files stay model-agnostic; switching base model
+  only changes the tokenizer/template, and completion-only loss masking comes from the format.
