@@ -14,7 +14,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     CI; docker-compose.yml defines one PostgreSQL service; CLAUDE.md < 60 lines; .gitignore excludes
     weights/checkpoints/data caches/.env but not docs/figures/*.png.
 
-- [ ] **T01 [core] Config and reproducibility**
+- [x] **T01 [core] Config and reproducibility**
   - Goal: Pydantic YAML configs, fixed seeds, deterministic splits, run metadata (git SHA, library
     versions, config hash) saved with every result; docs/RUNBOOK.md for Colab and Kaggle (clone,
     install, run, save outputs, push adapter to the Hub, session limits, resuming).
