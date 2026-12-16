@@ -36,6 +36,9 @@ Checked on PyPI on 2026-12-16; versions are pinned in `uv.lock`.
 | datasets | 5.2.0 | Apache-2.0 | in-memory `Dataset` for the trainer |
 | bitsandbytes | 0.51.0 | MIT | QLoRA 4-bit only; installed on Linux only, never used by CPU tests |
 
+Reporting (T09): matplotlib 3.11.2, Matplotlib License (PSF-based, permissive; checked on PyPI
+on 2026-12-16). Figures only, Agg backend; pulls in pillow, numpy, kiwisolver and friends.
+
 ## Chosen combination and adapter license
 
 Qwen2.5-Coder-0.5B-Instruct (Apache-2.0) fine-tuned on Spider train (CC BY-SA 4.0) plus our own
