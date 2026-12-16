@@ -22,7 +22,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     (tested); every result writer embeds run metadata; RUNBOOK covers both platforms with
     currently verified free-tier limits.
 
-- [ ] **T02 [core] Data sources and licenses**
+- [x] **T02 [core] Data sources and licenses**
   - Goal: research and verify current licenses of candidate datasets (e.g. Spider, BIRD,
     sql-create-context) and base models (small instruct/coder models); docs/DATA.md; download
     scripts; one schema-to-prompt serialization format (CREATE TABLE style).
