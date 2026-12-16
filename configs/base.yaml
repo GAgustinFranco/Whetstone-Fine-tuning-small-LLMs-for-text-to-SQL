@@ -1,5 +1,5 @@
 # Example run config. Validated by whetstone.config.RunConfig (unknown keys are errors).
-# The base model is a placeholder until T02 verifies licenses and picks the final model.
+# Base model chosen in T02 (Apache-2.0, see docs/DATA.md).
 run_name: base
 seed: 42
 output_dir: outputs/base

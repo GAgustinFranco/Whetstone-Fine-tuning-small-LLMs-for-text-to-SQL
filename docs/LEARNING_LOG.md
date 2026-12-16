@@ -16,3 +16,10 @@ interview question with a short answer.
 - Trade-off: one generic `RunConfig` now instead of per-stage configs; stages extend it later.
 - Q: Why split by database? A: Questions on the same DB share schema and SQL patterns; a random
   row split leaks them into eval and inflates accuracy on "unseen" databases.
+
+## T02 — Data sources and licenses
+- Concepts: license tags vs. license files; share-alike (CC BY-SA) vs. attribution-only; derived
+  datasets inherit source terms; one deterministic CREATE TABLE schema format via SQLite PRAGMAs.
+- Trade-off: only Spider (clear license, executable DBs) for now; BIRD and sql-create-context wait.
+- Q: Can you publish an adapter trained on CC BY-SA data? A: Yes; since weights-as-adaptation is
+  unsettled, release it under CC BY-SA with attribution, and keep base-model terms (Apache-2.0).
