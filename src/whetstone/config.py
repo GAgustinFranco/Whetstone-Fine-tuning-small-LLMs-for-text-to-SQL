@@ -51,6 +51,26 @@ class DataConfig(StrictModel):
     output_dir: Path = Path("data/processed/spider")
 
 
+class QuarryDataConfig(StrictModel):
+    """Domain data on Quarry's e-commerce schema (T04): templates validated on the demo DB."""
+
+    # Copied by the maintainer from the Quarry repo (schema.sql, generate.py, eval sets).
+    external_dir: Path = Path("data/external/quarry")
+    # Quarry's evaluation sets: never trained on, used for the disjointness check only.
+    eval_files: tuple[Path, ...] = (
+        Path("data/external/quarry/text_to_sql_gold.json"),
+        Path("data/external/quarry/text_to_sql_adapted.json"),
+    )
+    # Demo DB from docker-compose.yml (local, throwaway credentials). Override with --db-url.
+    db_url: str = "postgresql://whetstone:whetstone@localhost:5433/ecommerce"
+    per_difficulty: int = Field(default=300, gt=0)
+    fuzzy_threshold: float = Field(default=0.8, gt=0.0, le=1.0)
+    # Optional paraphrasing by a local Ollama model; None disables it.
+    paraphrase_model: str | None = None
+    ollama_url: str = "http://localhost:11434"
+    output_dir: Path = Path("data/processed/quarry")
+
+
 class RunConfig(StrictModel):
     """Top-level config shared by every pipeline stage."""
 
@@ -60,6 +80,7 @@ class RunConfig(StrictModel):
     model: ModelConfig
     split: SplitConfig = SplitConfig()
     data: DataConfig = DataConfig()
+    quarry: QuarryDataConfig = QuarryDataConfig()
 
 
 def load_config[ConfigT: BaseModel](path: str | Path, model: type[ConfigT]) -> ConfigT:

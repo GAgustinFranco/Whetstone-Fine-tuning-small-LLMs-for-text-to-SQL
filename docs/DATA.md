@@ -23,7 +23,7 @@ release (T12 model card) and update the date. Status: **used** = approved for th
 | BIRD | CC BY-SA 4.0 (since 2024-04-27) plus "research and healthy application only" wording | [site](https://bird-bench.github.io/) | pending | Wording conflicts with the plain CC license; train.zip is ~8.9 GB (too big for the zero-spend setup). |
 | b-mc2/sql-create-context | tagged CC BY-4.0 | [HF](https://huggingface.co/datasets/b-mc2/sql-create-context) | pending | Built from WikiSQL and Spider (CC BY-SA 4.0): the BY tag does not reconcile with the share-alike source. No databases, so SQL is not executable. |
 | gretelai/synthetic_text_to_sql | Apache-2.0 | [HF](https://huggingface.co/datasets/gretelai/synthetic_text_to_sql) | excluded (for now) | Synthetic, no databases (not executable); ~0.1% rows flagged for possible PII. |
-| Quarry schema + eval set | maintainer's own project | Quarry repo | T04 | Copied by the maintainer into `data/external/`; eval set is used only for the contamination check and evaluation. |
+| Quarry schema, data generator + eval set | maintainer's own project; `text_to_sql_adapted.json` CC BY-SA 4.0 (Spider/BIRD patterns, attribution in Quarry's `evals/README.md`) | Quarry repo | **used** | Copied unchanged into `data/external/quarry/` (see below). The eval set is never trained on: disjointness check and evaluation only. |
 
 ## Chosen combination and adapter license
 
@@ -56,5 +56,38 @@ CREATE TABLE orders (
 );
 ```
 
-`schema_from_sqlite` builds this from a SQLite file (Spider); a PostgreSQL reader is added with
-the Quarry data (T04).
+`schema_from_sqlite` builds this from a SQLite file (Spider); `whetstone.quarry_db.introspect_schema`
+builds it from PostgreSQL catalogs (Quarry; only the 7 tables Quarry's agent may read).
+
+## Quarry domain data (T04)
+
+Files in `data/external/quarry/`, copied unchanged from the Quarry repo at commit `f0f06df`
+(`apps/api/src/quarry_api/analytics/{schema.sql,generate.py}`,
+`apps/api/evals/{text_to_sql_gold.json,text_to_sql_adapted.json}`). `generate.py` is Quarry's
+deterministic, standard-library-only data generator (`SEED = 42`), so the seeded DB is identical
+in both projects (fingerprint `c725ba0d...`, printed by the seed command).
+
+```bash
+docker compose up -d                                   # demo DB (POSTGRES_PORT if 5433 is taken)
+uv run python -m whetstone.quarry_db [--db-url URL]    # schema + data, one transaction
+uv run python -m whetstone.quarry_domain [--db-url URL] # -> data/processed/quarry/ (git-ignored)
+```
+
+- **Templates** (`whetstone.quarry_domain.TEMPLATES`): 40 question/SQL templates (14 easy,
+  14 medium, 12 hard) with Quarry's difficulty and category definitions. Slot values come only
+  from Quarry's files (`generate.py` constants, `schema.sql` CHECK lists, data date range);
+  thresholds and N are generation parameters. Revenue follows Quarry's definition.
+- **Validation**: every SQL runs on the demo DB in a read-only UTC session; an error stops the run
+  (template bug), empty results are dropped. Then the same number of items per difficulty.
+- **Disjointness**: a candidate is dropped if its question matches a Quarry eval question exactly
+  or fuzzily (word-set Jaccard >= 0.8, `whetstone.contamination`) or its SQL equals an eval SQL
+  (whitespace/case-normalized). `tests/test_quarry_domain.py` checks every candidate.
+- **Paraphrasing** (optional, `quarry.paraphrase_model`): one rewrite per item from a local Ollama
+  model, kept only if it keeps every slot value and passes the same disjointness check.
+- **Caveat**: Quarry's eval set runs on this same database. Results on it measure in-domain
+  adaptation to unseen questions, not generalization to unseen databases (that is Spider dev).
+
+Run on 2026-12-16 (`data/processed/quarry/stats.json`, no paraphrasing): 616 candidates,
+0 removed as contaminated, 616/616 executed without error, 27 empty results dropped,
+405 kept = 135 easy / 135 medium / 135 hard (hard is the smallest pool), 542-740 tokens per
+record under the Qwen2.5-Coder chat template.
