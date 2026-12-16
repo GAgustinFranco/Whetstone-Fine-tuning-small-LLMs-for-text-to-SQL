@@ -53,3 +53,10 @@ interview question with a short answer.
   leak-checkable; seeds then measure sensitivity to demo choice, since greedy decoding is fixed.
 - Q: Why pad on the left? A: Generation continues from the last position; right padding would put
   pad tokens between the prompt and the new tokens of shorter rows.
+
+## T07 — PyTorch fundamentals
+- Concepts: completion-only masking (-100 labels); next-token shift; token-weighted gradient
+  accumulation; autocast + GradScaler (fp16) vs bf16; warmup + cosine LambdaLR; full-state resume.
+- Trade-off: hand-written loop on a tiny model (every step visible and tested) instead of a trainer.
+- Q: Why divide by the window's token count, not average micro-batch means? A: Micro-batches hold
+  different numbers of target tokens; only a global token mean equals the full-batch gradient.

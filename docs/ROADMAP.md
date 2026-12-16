@@ -59,7 +59,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Status: code, tests and runbook cells (RUNBOOK 3.1) done; `results/baselines/` comes from the
     maintainer's GPU run.
 
-- [ ] **T07 [core] PyTorch fundamentals**
+- [x] **T07 [core] PyTorch fundamentals**
   - Goal: hand-written training loop on a tiny model (dataset, DataLoader, completion-only loss
     masking, gradient accumulation, mixed precision, LR scheduler, checkpointing). The maintainer
     writes the core training step; Claude scaffolds interface and tests and explains each piece.
