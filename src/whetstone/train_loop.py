@@ -8,7 +8,7 @@ small enough for CPU tests:
 2. ``ChatSFTDataset`` + ``collate``: a map-style ``Dataset`` and right padding into tensors.
 3. ``micro_batch_stream``: seeded shuffling, reproducible per epoch, so a resumed run sees exactly
    the micro-batches it would have seen without the interruption.
-4. ``train_step`` (written by the maintainer): one optimizer step over ``grad_accum_steps``
+4. ``train_step``: one optimizer step over ``grad_accum_steps``
    micro-batches, with mixed precision, gradient clipping and an LR scheduler step.
 5. ``save_checkpoint`` / ``load_checkpoint``: model, optimizer, scheduler, grad scaler, RNG state
    and step counter, so training survives a preempted free GPU session.
@@ -226,7 +226,7 @@ def make_scheduler(optimizer: torch.optim.Optimizer, cfg: TrainLoopConfig) -> La
     )
 
 
-# --- 4. The training step (written by the maintainer) -----------------------------------------
+# --- 4. The training step ---------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
@@ -246,14 +246,12 @@ def train_step(
 ) -> StepResult:
     """One optimizer step over an accumulation window of micro-batches.
 
-    TODO(maintainer, T07): implement this function. Everything else in the module is scaffold.
-
     Inputs: ``micro_batches`` holds ``cfg.grad_accum_steps`` batches from ``collate``, already on
     the model's device; ``model`` is a Hugging Face causal LM in train mode (call it with
     ``input_ids`` and ``attention_mask``; its output has ``.logits`` of shape
     (batch, seq_len, vocab)). Gradients are zero (or None) when the function is called.
 
-    Contract (``tests/test_train_loop.py`` checks it):
+    Contract (checked by ``tests/test_train_loop.py``):
     1. Loss: the mean next-token loss over ALL supervised tokens of the window. Accumulating k
        micro-batches must give the same gradients as one batch holding all their examples, even
        when micro-batches have different numbers of target tokens. Build it from
@@ -269,7 +267,29 @@ def train_step(
     7. Return ``StepResult(loss, grad_norm, lr)`` as Python floats, ``lr`` being the learning
        rate this step used (read it before stepping the scheduler).
     """
-    raise NotImplementedError("T07: the maintainer implements train_step (see its docstring)")
+    device_type = next(model.parameters()).device.type
+    # 1. Normalize by the target tokens of the whole window, not of each micro-batch.
+    n_tokens = sum(count_target_tokens(mb["labels"]) for mb in micro_batches)
+    total_loss = 0.0
+    for mb in micro_batches:
+        # 2-3. One forward + backward at a time; gradients add up in ``.grad``.
+        with autocast(cfg.precision, device_type):
+            logits = model(input_ids=mb["input_ids"], attention_mask=mb["attention_mask"]).logits
+        loss = completion_loss_sum(logits, mb["labels"]) / n_tokens
+        torch.autograd.backward(scaler.scale(loss))  # Tensor.backward is untyped in the stubs
+        total_loss += loss.item()
+
+    # 4. Clip the true (unscaled) gradients.
+    scaler.unscale_(optimizer)
+    grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
+
+    # 5-6. One update, one schedule step, gradients cleared.
+    lr = scheduler.get_last_lr()[0]
+    scaler.step(optimizer)
+    scaler.update()
+    scheduler.step()
+    optimizer.zero_grad(set_to_none=True)
+    return StepResult(loss=total_loss, grad_norm=float(grad_norm), lr=float(lr))
 
 
 # --- 5. Checkpointing -------------------------------------------------------------------------

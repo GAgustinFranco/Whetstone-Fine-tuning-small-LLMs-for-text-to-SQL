@@ -1,7 +1,6 @@
 """The hand-written training loop (T07) on a tiny random Qwen2 model, CPU only.
 
-Tests marked "needs train_step" fail with NotImplementedError until the maintainer implements
-``whetstone.train_loop.train_step``; the others check the scaffold.
+The last group drives ``train_step``: masking, accumulation, mixed precision and resume end to end.
 """
 
 import copy
@@ -170,11 +169,11 @@ def test_checkpoint_roundtrip(tmp_path: Path, model_and_tokenizer: tuple[Any, An
     assert sched2.last_epoch == scheduler.last_epoch == 1
 
 
-# --- Needs train_step ---------------------------------------------------------------------------
+# --- Training step and loop ------------------------------------------------------------------
 
 
 def test_gradient_accumulation_matches_full_batch(model_and_tokenizer: tuple[Any, Any]) -> None:
-    """Needs train_step. Two micro-batches of one example == one batch of both examples.
+    """Two micro-batches of one example == one batch of both examples.
 
     The two examples have different numbers of target tokens, so averaging per-micro-batch means
     gives different gradients. Plain SGD makes the update proportional to the gradient, so equal
@@ -212,7 +211,7 @@ def test_gradient_accumulation_matches_full_batch(model_and_tokenizer: tuple[Any
 
 @pytest.mark.parametrize("precision", ["no", "bf16"])
 def test_train_step_contract(model_and_tokenizer: tuple[Any, Any], precision: tl.Precision) -> None:
-    """Needs train_step. One optimizer + scheduler step, clipping, zeroed grads, reported values."""
+    """One optimizer + scheduler step, clipping, zeroed grads, reported values."""
     model, tokenizer = model_and_tokenizer
     model.train()
     cfg = tl.TrainLoopConfig(max_steps=10, warmup_steps=2, max_grad_norm=1e-3, precision=precision)
@@ -243,7 +242,7 @@ def test_train_step_contract(model_and_tokenizer: tuple[Any, Any], precision: tl
 def test_training_overfits_a_tiny_dataset(
     tmp_path: Path, model_and_tokenizer: tuple[Any, Any]
 ) -> None:
-    """Needs train_step. Sanity check: the loss falls when memorizing two examples."""
+    """Sanity check: the loss falls when memorizing two examples."""
     model, tokenizer = model_and_tokenizer
     dataset = tl.ChatSFTDataset([record(s) for s in SQLS[:2]], tokenizer, 512)
     cfg = tl.TrainLoopConfig(
@@ -255,7 +254,7 @@ def test_training_overfits_a_tiny_dataset(
 
 
 def test_resume_matches_uninterrupted_run(tmp_path: Path, tiny_model: Path) -> None:
-    """Needs train_step. Interrupt after step 3 (last checkpoint at step 2), resume, compare."""
+    """Interrupt after step 3 (last checkpoint at step 2), resume, compare."""
     tokenizer = load_tokenizer(tiny_model)
     dataset = tl.ChatSFTDataset([record(s) for s in SQLS], tokenizer, 512)
     cfg = tl.TrainLoopConfig(

@@ -61,10 +61,10 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
 
 - [x] **T07 [core] PyTorch fundamentals**
   - Goal: hand-written training loop on a tiny model (dataset, DataLoader, completion-only loss
-    masking, gradient accumulation, mixed precision, LR scheduler, checkpointing). The maintainer
-    writes the core training step; Claude scaffolds interface and tests and explains each piece.
-  - Done when: tests for masking, accumulation and checkpoint resume pass with the maintainer's
-    implementation of the training step.
+    masking, gradient accumulation, mixed precision, LR scheduler, checkpointing). Planned as
+    maintainer-written; at the maintainer's request Claude also wrote the training step, to be
+    studied once the project is complete.
+  - Done when: tests for masking, accumulation and checkpoint resume pass.
 
 - [ ] **T08 [core][GPU] LoRA/QLoRA training with PEFT + TRL**
   - Goal: config-driven script, resumable checkpoints, logging, evaluation of the saved adapter
