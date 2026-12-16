@@ -25,6 +25,17 @@ release (T12 model card) and update the date. Status: **used** = approved for th
 | gretelai/synthetic_text_to_sql | Apache-2.0 | [HF](https://huggingface.co/datasets/gretelai/synthetic_text_to_sql) | excluded (for now) | Synthetic, no databases (not executable); ~0.1% rows flagged for possible PII. |
 | Quarry schema, data generator + eval set | maintainer's own project; `text_to_sql_adapted.json` CC BY-SA 4.0 (Spider/BIRD patterns, attribution in Quarry's `evals/README.md`) | Quarry repo | **used** | Copied unchanged into `data/external/quarry/` (see below). The eval set is never trained on: disjointness check and evaluation only. |
 
+## Training libraries (T08)
+
+Checked on PyPI on 2026-12-16; versions are pinned in `uv.lock`.
+
+| Library | Version | License | Notes |
+|---|---|---|---|
+| peft | 0.22.0 | Apache-2.0 | LoRA adapters, `prepare_model_for_kbit_training` |
+| trl | 1.20.0 | Apache-2.0 | `SFTTrainer`; pulls in accelerate (Apache-2.0) |
+| datasets | 5.2.0 | Apache-2.0 | in-memory `Dataset` for the trainer |
+| bitsandbytes | 0.51.0 | MIT | QLoRA 4-bit only; installed on Linux only, never used by CPU tests |
+
 ## Chosen combination and adapter license
 
 Qwen2.5-Coder-0.5B-Instruct (Apache-2.0) fine-tuned on Spider train (CC BY-SA 4.0) plus our own
