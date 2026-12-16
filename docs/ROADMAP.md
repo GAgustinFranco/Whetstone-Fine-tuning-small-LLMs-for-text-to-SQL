@@ -66,7 +66,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     studied once the project is complete.
   - Done when: tests for masking, accumulation and checkpoint resume pass.
 
-- [ ] **T08 [core][GPU] LoRA/QLoRA training with PEFT + TRL**
+- [x] **T08 [core][GPU] LoRA/QLoRA training with PEFT + TRL**
   - Goal: config-driven script, resumable checkpoints, logging, evaluation of the saved adapter
     with T05; runbook updated.
   - Done when: CPU smoke test with a tiny-random model trains a few steps, saves and resumes; a

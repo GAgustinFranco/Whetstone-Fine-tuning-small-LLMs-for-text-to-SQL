@@ -143,6 +143,68 @@ repo at the same path; the predictions JSONL in `outputs/` stay out of git (the 
 already holds every predicted SQL). Generation time per run is recorded in each `.meta.json`.
 If a run runs out of GPU memory, lower `--batch-size` (default 8) and re-run that run only.
 
+### 3.2 LoRA / QLoRA training and adapter evaluation (T08)
+
+Prerequisites: the PostgreSQL + T04 cell and the Spider + T03 cell of section 3.1 have run in
+this session (they create `data/processed/quarry/quarry_domain.jsonl` and
+`data/processed/spider/{train,val}.jsonl`). Configs: `configs/lora.yaml` (fp16 base weights) and
+`configs/qlora.yaml` (4-bit NF4 base via bitsandbytes, gradient checkpointing). Both use fp16
+(T4 has no bf16), seed 42, and train on the training files only; Spider `val.jsonl` (held-out
+training databases) gives the eval-loss curve. Run LoRA first; QLoRA is the same command with
+the other config.
+
+**Colab only, before training:** keep checkpoints on Drive so a disconnect loses at most
+`save_steps` steps (Kaggle keeps `/kaggle/working` with the saved version instead).
+
+```python
+from google.colab import drive; drive.mount("/content/drive")
+!mkdir -p /content/drive/MyDrive/whetstone/outputs && rm -rf outputs && ln -s /content/drive/MyDrive/whetstone/outputs outputs
+```
+
+```bash
+%%bash
+# Train. Kaggle "T4 x2": pin one GPU so runs are comparable (the Trainer would use both).
+export CUDA_VISIBLE_DEVICES=0
+uv run python -m whetstone.train --config configs/lora.yaml
+```
+
+Watch the progress bar's ETA during the first minutes: if the run would not finish well inside
+the session (planning rule: under 3 h), stop it, set `train.max_steps` in the config to fit,
+and start again with `--no-resume` (a changed config is a different run; never mix
+checkpoints of two configs). After a disconnect, re-run the **same** command with the same
+commit and config: it resumes from the newest `outputs/<run_name>/checkpoints/checkpoint-<step>`
+(optimizer, scheduler, fp16 scaler, RNG and data position included).
+
+```bash
+%%bash
+# Evaluate the saved adapter with the T06 prompts (zero-shot format = the training format) and
+# the T05 harness. RUN=lora-qwen05b or qlora-qwen05b.
+RUN=lora-qwen05b
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+SP=data/raw/spider/spider_data
+O=outputs/$RUN/predictions
+R=results/train/$RUN
+P="uv run python -m whetstone.predict --config configs/base.yaml --model outputs/$RUN/adapter"
+E="uv run python -m whetstone.evaluate"
+for SET in gold adapted; do
+  EVAL=data/external/quarry/text_to_sql_$SET.json
+  $P --engine postgres --db-url $DB --eval-file $EVAL --out $O/quarry_$SET.jsonl
+  $E --engine postgres --db-url $DB --eval-file $EVAL --run 42 $O/quarry_$SET.jsonl --out $R/quarry_$SET.json
+done
+$P --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --out $O/spider_dev.jsonl
+$E --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --run 42 $O/spider_dev.jsonl --out $R/spider_dev.json
+cp outputs/$RUN/train_metrics.json outputs/$RUN/train_log.jsonl $O/*.meta.json $R/
+ls -l $R
+```
+
+Bring back the whole `results/train/<run_name>/` folder (`train_metrics.json`,
+`train_log.jsonl`, 3 metrics JSON, 3 `.meta.json`) into the repo at the same path. Never bring
+back `outputs/<run_name>/checkpoints/` or `adapter/` (weights go to the Hub, section 5).
+`train_metrics.json` records the runtime, peak GPU memory and GPU name, so whether the run fits
+a free session is read from it, not estimated. If training runs out of memory, halve
+`train.batch_size` and double `train.grad_accum_steps` (same effective batch), or set
+`train.gradient_checkpointing: true`, then restart with `--no-resume`.
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,
@@ -173,5 +235,7 @@ LoRA adapter, its config and the tokenizer files, never the base model.
 2. Restore the last checkpoint: on Kaggle add the previous notebook version's output as an
    input; on Colab copy `outputs/<run_name>/` back from Drive.
 3. Re-run the same command with the same config; training resumes from the latest checkpoint
-   (resume flags are documented by T08). The config hash in the metadata must match the
-   original run.
+   (`whetstone.train` resumes by default; `--no-resume` starts over). The config hash in the
+   metadata must match the original run. `train_log.jsonl` may repeat the steps between the
+   last checkpoint and the disconnect; `train_metrics.json`'s `log_history` (restored from the
+   checkpoint) is the authoritative curve.

@@ -1,0 +1,36 @@
+# T08 QLoRA run on a free T4 (16 GB): 4-bit NF4 base (bitsandbytes, Linux/CUDA only), fp32
+# adapters, fp16 compute. Same data and schedule as configs/lora.yaml.
+run_name: qlora-qwen05b
+seed: 42
+output_dir: outputs/qlora-qwen05b
+model:
+  name: Qwen/Qwen2.5-Coder-0.5B-Instruct
+  max_seq_length: 1024
+train:
+  method: qlora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  # Training files only (T03 Spider train split + T04 Quarry domain data). Never eval sets.
+  train_files:
+    - data/processed/spider/train.jsonl
+    - data/processed/quarry/quarry_domain.jsonl
+  # Held-out Spider training databases: eval-loss curve only.
+  val_files:
+    - data/processed/spider/val.jsonl
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  batch_size: 8
+  grad_accum_steps: 2          # effective batch 16
+  num_epochs: 1
+  max_steps: null              # set to cap a run (overrides num_epochs)
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  precision: fp16              # T4: no bf16
+  gradient_checkpointing: true
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 2

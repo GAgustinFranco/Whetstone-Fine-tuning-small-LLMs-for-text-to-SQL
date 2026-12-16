@@ -60,3 +60,11 @@ interview question with a short answer.
 - Trade-off: hand-written loop on a tiny model (every step visible and tested) instead of a trainer.
 - Q: Why divide by the window's token count, not average micro-batch means? A: Micro-batches hold
   different numbers of target tokens; only a global token mean equals the full-batch gradient.
+
+## T08 — LoRA/QLoRA with PEFT + TRL
+- Concepts: LoRA (W + (alpha/r)·BA, base frozen); QLoRA (NF4 4-bit base, double quant, fp16
+  compute, fp32 adapters); SFTTrainer prompt/completion masking; Trainer resume (optimizer, RNG).
+- Trade-off: SFTTrainer over the T07 loop: less code and battle-tested resume, at the cost of
+  version churn (transformers 5 renamed warmup_ratio/gradient_checkpointing); pinned in uv.lock.
+- Q: Why keep adapters in fp32 with an fp16 base? A: The fp16 grad scaler cannot unscale fp16
+  params safely; tiny LoRA updates would underflow. Only frozen weights are half precision.
