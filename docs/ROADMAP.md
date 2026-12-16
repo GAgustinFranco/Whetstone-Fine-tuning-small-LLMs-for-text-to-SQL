@@ -37,7 +37,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: pipeline CLI produces train/val files; tests prove no database appears in two
     splits and contaminated questions are removed; a stats summary (counts, lengths) is written.
 
-- [ ] **T04 [core] Domain data for the Quarry e-commerce schema**
+- [x] **T04 [core] Domain data for the Quarry e-commerce schema**
   - Goal: maintainer copies Quarry's schema/seed script and evaluation set into data/external/
     (never invented). Generate synthetic question/SQL pairs with templates plus paraphrasing by a
     local Ollama model; every SQL validated by execution against the demo DB; balanced difficulty.

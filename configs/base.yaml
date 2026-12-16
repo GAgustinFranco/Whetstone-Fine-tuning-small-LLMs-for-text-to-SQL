@@ -22,3 +22,14 @@ data:
     - data/raw/spider/spider_data/test.json
   fuzzy_threshold: 0.8
   output_dir: data/processed/spider
+# Quarry-domain data (T04). Files copied from the Quarry repo; eval files are never trained on.
+quarry:
+  external_dir: data/external/quarry
+  eval_files:
+    - data/external/quarry/text_to_sql_gold.json
+    - data/external/quarry/text_to_sql_adapted.json
+  db_url: postgresql://whetstone:whetstone@localhost:5433/ecommerce
+  per_difficulty: 300
+  fuzzy_threshold: 0.8
+  paraphrase_model: null  # e.g. a local Ollama model tag to add one paraphrase per item
+  output_dir: data/processed/quarry

@@ -30,3 +30,11 @@ interview question with a short answer.
 - Trade-off: brute-force fuzzy matching (~25 s at Spider scale) instead of MinHash/LSH: simple, exact.
 - Q: Why store messages instead of rendered text? A: Files stay model-agnostic; switching base model
   only changes the tokenizer/template, and completion-only loss masking comes from the format.
+
+## T04 — Quarry domain data
+- Concepts: template-based synthetic data with slot values taken from the source schema/generator;
+  execution validation (read-only session); difficulty balancing; question + SQL decontamination.
+- Trade-off: templates give 100% executable, exact SQL but limited linguistic variety; optional
+  LLM paraphrases add variety only when they keep every literal and pass the same leak check.
+- Q: Isn't training on the eval database leakage? A: Question-level disjointness is enforced, but
+  the score is then in-domain adaptation; cross-database generalization is measured on Spider dev.
