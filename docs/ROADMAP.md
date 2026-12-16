@@ -72,7 +72,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: CPU smoke test with a tiny-random model trains a few steps, saves and resumes; a
     real run by the maintainer fits a free session and its logs/metrics are committed.
 
-- [ ] **T09 [core] Results reporting**
+- [x] **T09 [core] Results reporting**
   - Goal: scripts reading the maintainer's metrics JSON files to produce markdown tables and PNG
     figures (training curves, accuracy with CIs, per-difficulty breakdown) in docs/figures/.
   - Done when: figures and tables regenerate with one command from real metrics files; tests use

@@ -68,3 +68,11 @@ interview question with a short answer.
   version churn (transformers 5 renamed warmup_ratio/gradient_checkpointing); pinned in uv.lock.
 - Q: Why keep adapters in fp32 with an fp16 base? A: The fp16 grad scaler cannot unscale fp16
   params safely; tiny LoRA updates would underflow. Only frozen weights are half precision.
+
+## T09 — Results reporting
+- Concepts: percentile bootstrap CI; paired bootstrap of per-item differences; seed std vs item
+  CI; generated markdown blocks between markers; headless matplotlib (`Figure`, Agg, no pyplot).
+- Trade-off: paired difference vs zero-shot instead of eyeballing overlapping CIs: one more table,
+  but overlapping CIs can hide a significant paired gap (shared items cancel item difficulty).
+- Q: Why can two overlapping CIs still mean a significant difference? A: Each CI includes item
+  sampling noise that is shared by both systems; pairing by item removes it and narrows the CI.

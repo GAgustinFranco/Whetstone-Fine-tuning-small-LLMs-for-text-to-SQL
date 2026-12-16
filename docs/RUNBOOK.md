@@ -219,6 +219,11 @@ by hand.
   ```
 - Bring back to the repo only metrics JSON, logs and PNG figures; never weights or checkpoints.
 
+Back on your machine (CPU, no GPU needed), regenerate the tables and figures from whatever is
+in `results/` (T09): `uv run python -m whetstone.report`. It writes `docs/figures/*.png` and
+`docs/figures/results.md` and refreshes the generated blocks of `README.md` and
+`docs/REPORT.md`; commit those together with the `results/` files.
+
 ## 5. Push the adapter to the Hugging Face Hub
 
 ```bash
