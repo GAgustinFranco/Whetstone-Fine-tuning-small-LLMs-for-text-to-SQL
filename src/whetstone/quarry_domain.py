@@ -415,10 +415,16 @@ def expand(templates: Iterable[Template], pools: dict[str, list[Binding]]) -> li
 class EvalItem:
     question: str
     sql: str
+    # Optional fields of Quarry's eval format, used by the evaluation harness (T05).
+    id: str = ""
+    difficulty: str | None = None
+    category: str | None = None
+    order_matters: bool = False
 
 
 def load_eval_items(paths: Iterable[str | Path]) -> list[EvalItem]:
-    """Quarry eval files: JSON lists of objects with ``question`` and ``sql``."""
+    """Quarry eval files: JSON lists of objects with ``question`` and ``sql`` (plus the optional
+    ``id``, ``difficulty``, ``category`` and ``order_matters``)."""
     out = []
     for path in paths:
         records = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -427,7 +433,16 @@ def load_eval_items(paths: Iterable[str | Path]) -> list[EvalItem]:
         for r in records:
             if not isinstance(r.get("question"), str) or not isinstance(r.get("sql"), str):
                 raise ValueError(f"{path}: every item needs string 'question' and 'sql'")
-            out.append(EvalItem(r["question"], r["sql"]))
+            out.append(
+                EvalItem(
+                    r["question"],
+                    r["sql"],
+                    id=str(r.get("id", "")),
+                    difficulty=r.get("difficulty"),
+                    category=r.get("category"),
+                    order_matters=bool(r.get("order_matters", False)),
+                )
+            )
     return out
 
 

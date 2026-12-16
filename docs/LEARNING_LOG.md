@@ -38,3 +38,10 @@ interview question with a short answer.
   LLM paraphrases add variety only when they keep every literal and pass the same leak check.
 - Q: Isn't training on the eval database leakage? A: Question-level disjointness is enforced, but
   the score is then in-domain adaptation; cross-database generalization is measured on Spider dev.
+
+## T05 — Evaluation harness
+- Concepts: execution accuracy vs exact match; result-set equivalence (multiset rows, column
+  pairing, numeric tolerance, UTC timestamps); percentile bootstrap CIs; seed vs item variance.
+- Trade-off: "valid SQL" = executes without error (stricter and engine-true) instead of parsing.
+- Q: Why bootstrap over items, not only report std over seeds? A: Seeds capture training noise;
+  the eval set is a sample of questions, so item resampling gives the CI that decides significance.

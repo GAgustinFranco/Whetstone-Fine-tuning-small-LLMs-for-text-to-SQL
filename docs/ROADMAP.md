@@ -44,7 +44,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: 100% of generated SQL executes on the compose DB; difficulty distribution reported;
     a test proves strict disjointness from Quarry's evaluation set (exact and fuzzy).
 
-- [ ] **T05 [core] Standalone evaluation harness**
+- [x] **T05 [core] Standalone evaluation harness**
   - Goal: execution accuracy on SQLite and PostgreSQL, valid-SQL rate, per-difficulty and
     per-category breakdown, bootstrap CIs, multi-seed aggregation, JSON output. Same result-set
     comparison rules as Quarry (order-insensitive, tolerant of column aliases and types), documented.
