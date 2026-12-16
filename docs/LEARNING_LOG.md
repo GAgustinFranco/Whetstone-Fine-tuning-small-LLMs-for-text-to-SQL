@@ -45,3 +45,11 @@ interview question with a short answer.
 - Trade-off: "valid SQL" = executes without error (stricter and engine-true) instead of parsing.
 - Q: Why bootstrap over items, not only report std over seeds? A: Seeds capture training noise;
   the eval set is a sample of questions, so item resampling gives the CI that decides significance.
+
+## T06 — Inference and baselines
+- Concepts: left padding for batched decoder-only generation; greedy decoding; chat-template
+  rendering; few-shot demonstrations as prior chat turns; SQL extraction from free-form replies.
+- Trade-off: static few-shot (same seeded demos for every item) over retrieved demos: simpler and
+  leak-checkable; seeds then measure sensitivity to demo choice, since greedy decoding is fixed.
+- Q: Why pad on the left? A: Generation continues from the last position; right padding would put
+  pad tokens between the prompt and the new tokens of shorter rows.

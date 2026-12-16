@@ -51,11 +51,13 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: tested end-to-end with a fake model on both engines; comparison rules documented
     with unit tests for edge cases; JSON schema of results is stable and documented.
 
-- [ ] **T06 [core][GPU] Inference and baselines**
+- [x] **T06 [core][GPU] Inference and baselines**
   - Goal: batched generation module, zero-shot and few-shot baselines with prompt templates; CLI
     to run a model on an evaluation set; runbook cells.
   - Done when: CPU smoke test with a tiny model passes; runbook has exact cells; the maintainer has
     run the baselines and the metrics JSON files are committed.
+  - Status: code, tests and runbook cells (RUNBOOK 3.1) done; `results/baselines/` comes from the
+    maintainer's GPU run.
 
 - [ ] **T07 [core] PyTorch fundamentals**
   - Goal: hand-written training loop on a tiny model (dataset, DataLoader, completion-only loss

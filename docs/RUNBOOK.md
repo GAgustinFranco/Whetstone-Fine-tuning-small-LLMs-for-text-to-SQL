@@ -45,6 +45,17 @@ Internet on (Kaggle may ask for phone verification first).
 !uv sync --locked
 !uv run pytest -q                    # sanity check before spending GPU time
 !nvidia-smi
+!uv run python -c "import torch; assert torch.cuda.is_available(), 'no CUDA'; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
+```
+
+The lockfile pins PyPI's default Linux torch wheel, built for CUDA 13 (it needs an NVIDIA driver
+>= 580; `nvidia-smi` shows the driver). If the check above fails with `no CUDA`, install the
+CUDA 12.6 build of the same torch version into the environment and stop `uv run` from
+re-syncing it:
+
+```bash
+!uv pip install --reinstall torch==2.15.0 --index-url https://download.pytorch.org/whl/cu126   # = uv.lock version
+%env UV_NO_SYNC=1
 ```
 
 ## 3. Run
@@ -52,6 +63,85 @@ Internet on (Kaggle may ask for phone verification first).
 Every stage reads a YAML config from `configs/` (validated by `whetstone.config.RunConfig`;
 unknown keys fail) and seeds Python/NumPy/PyTorch from its `seed`. Write outputs under
 `outputs/<run_name>/`. Stage-specific commands are added here by later tasks.
+
+### 3.1 Baselines: zero-shot and few-shot (T06)
+
+Base model `Qwen/Qwen2.5-Coder-0.5B-Instruct`, greedy decoding. Zero-shot is one run (seed 42 =
+the config seed; greedy, so a seed changes nothing). Few-shot uses 3 demonstrations drawn from
+the **training** files with seeds 1, 2, 3 (the seed only changes which demonstrations are used).
+Quarry's eval sets need PostgreSQL, so the cells install one on the VM and rebuild Quarry's demo
+DB and the T04 domain data exactly as locally (deterministic generators). Run each cell in
+order; `%%bash` cells work on Colab and Kaggle.
+
+```bash
+%%bash
+# PostgreSQL on the VM (port 5432), seeded with Quarry's data; then T04 domain data (few-shot pool).
+apt-get -qq update > /dev/null && apt-get -qq install -y postgresql > /dev/null
+service postgresql start
+su postgres -c "psql -q -c \"CREATE ROLE whetstone LOGIN PASSWORD 'whetstone'\" -c \"CREATE DATABASE ecommerce OWNER whetstone\""
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+uv run python -m whetstone.quarry_db --db-url $DB
+uv run python -m whetstone.quarry_domain --db-url $DB      # -> data/processed/quarry/
+```
+
+```bash
+%%bash
+# Spider (CC BY-SA 4.0): download, then the T03 training files (few-shot pool for Spider dev).
+uv run python -m whetstone.download spider
+uv run python -m whetstone.data_prep --config configs/base.yaml   # -> data/processed/spider/
+```
+
+```bash
+%%bash
+# Predictions (JSONL {"id", "sql"} + .meta.json with settings, demonstrations and raw replies).
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+SP=data/raw/spider/spider_data
+O=outputs/baselines
+P="uv run python -m whetstone.predict --config configs/base.yaml"
+for SET in gold adapted; do
+  EVAL=data/external/quarry/text_to_sql_$SET.json
+  $P --engine postgres --db-url $DB --eval-file $EVAL --out $O/quarry_${SET}_zero_shot.jsonl
+  for S in 1 2 3; do
+    $P --engine postgres --db-url $DB --eval-file $EVAL --shots 3 --seed $S \
+      --shot-file data/processed/quarry/quarry_domain.jsonl --out $O/quarry_${SET}_few_shot_seed$S.jsonl
+  done
+done
+$P --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --out $O/spider_dev_zero_shot.jsonl
+for S in 1 2 3; do
+  $P --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --shots 3 --seed $S \
+    --shot-file data/processed/spider/train.jsonl --out $O/spider_dev_few_shot_seed$S.jsonl
+done
+```
+
+```bash
+%%bash
+# Execution accuracy with bootstrap CIs (T05): one metrics JSON per eval set and prompt type.
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+SP=data/raw/spider/spider_data
+O=outputs/baselines
+R=results/baselines
+E="uv run python -m whetstone.evaluate"
+for SET in gold adapted; do
+  EVAL=data/external/quarry/text_to_sql_$SET.json
+  $E --engine postgres --db-url $DB --eval-file $EVAL \
+    --run 42 $O/quarry_${SET}_zero_shot.jsonl --out $R/quarry_${SET}_zero_shot.json
+  $E --engine postgres --db-url $DB --eval-file $EVAL \
+    --run 1 $O/quarry_${SET}_few_shot_seed1.jsonl --run 2 $O/quarry_${SET}_few_shot_seed2.jsonl \
+    --run 3 $O/quarry_${SET}_few_shot_seed3.jsonl --out $R/quarry_${SET}_few_shot.json
+done
+$E --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json \
+  --run 42 $O/spider_dev_zero_shot.jsonl --out $R/spider_dev_zero_shot.json
+$E --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json \
+  --run 1 $O/spider_dev_few_shot_seed1.jsonl --run 2 $O/spider_dev_few_shot_seed2.jsonl \
+  --run 3 $O/spider_dev_few_shot_seed3.jsonl --out $R/spider_dev_few_shot.json
+cp $O/*.meta.json $R/
+ls -l $R
+```
+
+Bring back the whole `results/baselines/` folder (6 metrics JSON + 12 `.meta.json`) into the
+repo at the same path; the predictions JSONL in `outputs/` stay out of git (the metrics JSON
+already holds every predicted SQL). Generation time per run is recorded in each `.meta.json`.
+If a run runs out of GPU memory, lower `--batch-size` (default 8) and re-run that run only.
 
 ## 4. Save outputs
 
