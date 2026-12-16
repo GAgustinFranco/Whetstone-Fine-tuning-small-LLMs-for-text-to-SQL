@@ -6,13 +6,17 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 # Runtime ML dependencies (torch, transformers, peft, trl, ...) are added by the
 # tasks that need them, so the scaffold stays light and CPU-only.
-dependencies = []
+dependencies = [
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+]
 
 [dependency-groups]
 dev = [
     "mypy>=1.13",
     "pytest>=8.3",
     "ruff>=0.8",
+    "types-pyyaml>=6.0",
 ]
 
 [build-system]

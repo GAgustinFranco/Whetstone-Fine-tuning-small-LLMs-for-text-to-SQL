@@ -1,0 +1,12 @@
+# Example run config. Validated by whetstone.config.RunConfig (unknown keys are errors).
+# The base model is a placeholder until T02 verifies licenses and picks the final model.
+run_name: base
+seed: 42
+output_dir: outputs/base
+model:
+  name: Qwen/Qwen2.5-Coder-0.5B-Instruct
+  max_seq_length: 1024
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
