@@ -6,7 +6,19 @@ output_dir: outputs/base
 model:
   name: Qwen/Qwen2.5-Coder-0.5B-Instruct
   max_seq_length: 1024
+# Database-level split of the training sources. No internal test split: the benchmark test sets
+# (Spider dev, Quarry's eval set) are separate and evaluation-only.
 split:
-  train: 0.8
+  train: 0.9
   val: 0.1
-  test: 0.1
+  test: 0.0
+data:
+  spider_dir: data/raw/spider/spider_data
+  train_files: [train_spider.json, train_others.json]
+  database_dir: database
+  # Evaluation questions (and their databases) that must never reach the training files.
+  exclude_files:
+    - data/raw/spider/spider_data/dev.json
+    - data/raw/spider/spider_data/test.json
+  fuzzy_threshold: 0.8
+  output_dir: data/processed/spider
