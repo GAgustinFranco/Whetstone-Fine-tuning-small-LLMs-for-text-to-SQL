@@ -1,0 +1,23 @@
+# Demo analytics database (Quarry's e-commerce schema), used from T04 onward.
+# Schema and seed scripts will live in data/external/ (copied from Quarry in T04).
+services:
+  postgres:
+    image: postgres:17
+    container_name: whetstone-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-whetstone}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-whetstone}
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce}
+    ports:
+      # 5433 on the host to avoid clashing with a local Postgres or Quarry's DB.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

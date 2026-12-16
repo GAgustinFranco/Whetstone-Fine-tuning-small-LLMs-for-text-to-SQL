@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Model weights and checkpoints (published to the Hugging Face Hub, never committed)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+checkpoints/
+outputs/
+runs/
+adapters/
+merged/
+wandb/
+
+# Data and caches
+data/raw/
+data/processed/
+data/cache/
+.cache/
+hf_cache/
+
+# Notebooks (commit notebooks with outputs cleared)
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Result figures ARE committed
+!docs/figures/
+!docs/figures/*.png

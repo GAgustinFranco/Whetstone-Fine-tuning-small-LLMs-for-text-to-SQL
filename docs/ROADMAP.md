@@ -1,0 +1,138 @@
+# Whetstone Roadmap
+
+Legend: **[core]** required · **[opt]** only if time remains · **[GPU]** needs a run by the
+maintainer on Colab/Kaggle (Claude Code writes code, configs and the runbook; it never trains and
+never invents metrics).
+
+Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
+
+---
+
+- [x] **T00 [core] Scaffold**
+  - Goal: project skeleton, compose, CI, CLAUDE.md, roadmap, learning log, finish-task.sh.
+  - Done when: `uv sync && uv run ruff check . && uv run mypy && uv run pytest` pass locally and in
+    CI; docker-compose.yml defines one PostgreSQL service; CLAUDE.md < 60 lines; .gitignore excludes
+    weights/checkpoints/data caches/.env but not docs/figures/*.png.
+
+- [ ] **T01 [core] Config and reproducibility**
+  - Goal: Pydantic YAML configs, fixed seeds, deterministic splits, run metadata (git SHA, library
+    versions, config hash) saved with every result; docs/RUNBOOK.md for Colab and Kaggle (clone,
+    install, run, save outputs, push adapter to the Hub, session limits, resuming).
+  - Done when: configs load and validate from YAML with tests; same seed gives identical splits
+    (tested); every result writer embeds run metadata; RUNBOOK covers both platforms with
+    currently verified free-tier limits.
+
+- [ ] **T02 [core] Data sources and licenses**
+  - Goal: research and verify current licenses of candidate datasets (e.g. Spider, BIRD,
+    sql-create-context) and base models (small instruct/coder models); docs/DATA.md; download
+    scripts; one schema-to-prompt serialization format (CREATE TABLE style).
+  - Done when: docs/DATA.md lists each source with license, link and verification date, and the
+    chosen model+data combination allows publishing the adapter; download scripts work; schema
+    serializer is tested. Any unclear license is escalated to the maintainer before use.
+
+- [ ] **T03 [core] Benchmark training data pipeline**
+  - Goal: normalize to (schema + question -> SQL) with the base model's chat template, deduplicate,
+    length-filter, split by database, contamination check (exact and fuzzy) against an exclusion
+    file of evaluation questions.
+  - Done when: pipeline CLI produces train/val files; tests prove no database appears in two
+    splits and contaminated questions are removed; a stats summary (counts, lengths) is written.
+
+- [ ] **T04 [core] Domain data for the Quarry e-commerce schema**
+  - Goal: maintainer copies Quarry's schema/seed script and evaluation set into data/external/
+    (never invented). Generate synthetic question/SQL pairs with templates plus paraphrasing by a
+    local Ollama model; every SQL validated by execution against the demo DB; balanced difficulty.
+  - Done when: 100% of generated SQL executes on the compose DB; difficulty distribution reported;
+    a test proves strict disjointness from Quarry's evaluation set (exact and fuzzy).
+
+- [ ] **T05 [core] Standalone evaluation harness**
+  - Goal: execution accuracy on SQLite and PostgreSQL, valid-SQL rate, per-difficulty and
+    per-category breakdown, bootstrap CIs, multi-seed aggregation, JSON output. Same result-set
+    comparison rules as Quarry (order-insensitive, tolerant of column aliases and types), documented.
+  - Done when: tested end-to-end with a fake model on both engines; comparison rules documented
+    with unit tests for edge cases; JSON schema of results is stable and documented.
+
+- [ ] **T06 [core][GPU] Inference and baselines**
+  - Goal: batched generation module, zero-shot and few-shot baselines with prompt templates; CLI
+    to run a model on an evaluation set; runbook cells.
+  - Done when: CPU smoke test with a tiny model passes; runbook has exact cells; the maintainer has
+    run the baselines and the metrics JSON files are committed.
+
+- [ ] **T07 [core] PyTorch fundamentals**
+  - Goal: hand-written training loop on a tiny model (dataset, DataLoader, completion-only loss
+    masking, gradient accumulation, mixed precision, LR scheduler, checkpointing). The maintainer
+    writes the core training step; Claude scaffolds interface and tests and explains each piece.
+  - Done when: tests for masking, accumulation and checkpoint resume pass with the maintainer's
+    implementation of the training step.
+
+- [ ] **T08 [core][GPU] LoRA/QLoRA training with PEFT + TRL**
+  - Goal: config-driven script, resumable checkpoints, logging, evaluation of the saved adapter
+    with T05; runbook updated.
+  - Done when: CPU smoke test with a tiny-random model trains a few steps, saves and resumes; a
+    real run by the maintainer fits a free session and its logs/metrics are committed.
+
+- [ ] **T09 [core] Results reporting**
+  - Goal: scripts reading the maintainer's metrics JSON files to produce markdown tables and PNG
+    figures (training curves, accuracy with CIs, per-difficulty breakdown) in docs/figures/.
+  - Done when: figures and tables regenerate with one command from real metrics files; tests use
+    clearly labeled synthetic fixtures only; nothing is fabricated.
+
+- [ ] **T10 [core][GPU] Experiments**
+  - Goal: sweeps over LoRA rank, learning rate, data mix (benchmark only / domain only / mixed) and
+    dataset size; resumable sweep runner; multiple seeds.
+  - Done when: sweep runner skips completed runs and resumes; the maintainer's sweep results are
+    committed and summarized by T09 scripts.
+
+- [ ] **T11 [core] Error analysis and checks**
+  - Goal: failure taxonomy (wrong joins, aggregation, date logic, hallucinated columns),
+    overfitting diagnosis from curves, catastrophic-forgetting sanity check on a small
+    general-capability set, leakage audit.
+  - Done when: taxonomy counts are produced from real predictions; forgetting check and leakage
+    audit results are documented.
+
+- [ ] **T12 [core][GPU] Export, serving and model card**
+  - Goal: merge adapter, convert and quantize to GGUF (llama.cpp), Ollama Modelfile, parity check
+    (merged HF vs GGUF on a sample), publish adapter to the HF Hub, instructions to use it in Quarry.
+  - Done when: the GGUF runs in Ollama; parity results are recorded; the COMPLETE model card is on
+    the Hub: summary and intended use, base model and license, training data and licenses,
+    procedure and hyperparameters, main comparison table, 2-3 figures from docs/figures/, eval
+    methodology and CIs, limitations and out-of-scope use, how to run (transformers and Ollama),
+    links to the Space (after T15), repo, Quarry and Assay.
+
+- [ ] **T13 [core] Integration with Quarry and Assay**
+  - Goal: run Quarry's execution-accuracy harness with the fine-tuned model via Ollama; export
+    results in a format Assay imports for a models x prompts comparison.
+  - Done when: official numbers come from Quarry's harness and appear in Assay; any change needed
+    in those projects is documented as a minimal proposed change; duplicated eval logic is
+    documented honestly.
+
+- [ ] **T14 [core] The main comparison**
+  - Goal: base zero-shot vs few-shot vs retrieval + repair loop (Quarry) vs fine-tuned vs
+    fine-tuned + retrieval + repair loop.
+  - Done when: table with accuracy (CIs), valid-SQL rate, latency, token/GPU cost, hardware
+    footprint and engineering complexity, plus the comparison figure in docs/figures/; a written
+    answer to "fine-tuning vs RAG vs prompting" grounded in the data, flagging non-significant gaps.
+
+- [ ] **T15 [core] Demo on Hugging Face Spaces**
+  - Goal: Gradio app (also runnable locally) comparing base vs fine-tuned side by side, with
+    precomputed examples so it works when the model is slow or the Space is asleep.
+  - Done when: current free Spaces limits are verified and documented; the Space is live; its link
+    is in the model card and README.
+
+- [ ] **T16 [opt] Preference tuning with execution feedback**
+  - Goal: build preference pairs (executes correctly vs not) and try DPO; compare with SFT.
+  - Done when: DPO vs SFT results with CIs are reported, or the attempt is documented as dropped.
+
+- [ ] **T17 [core] Case study and report**
+  - Goal: docs/REPORT.md with method, results (embedded figures and tables from docs/figures/),
+    failure analysis, honest limitations (small data, free GPUs, few seeds), reproducibility.
+  - Done when: every number in the report traces to a committed metrics file.
+
+- [ ] **T18 [core] Release and cross-links**
+  - Goal: polished README (problem, pipeline diagram, one-command CPU test setup, embedded figures
+    and main table, links to Space and model card, decisions, limitations, next steps, honest use
+    of Claude Code); "Part of a portfolio" section (Assay measures, Quarry uses the model,
+    Whetstone improves it); final model card check; 3-4 ADRs (LoRA vs full fine-tuning,
+    fine-tuning vs retrieval, split by database, GGUF/Ollama serving); 60-second video script;
+    resume bullets.
+  - Done when: all of the above are committed, and the exact "Part of a portfolio" text for the
+    Assay and Quarry READMEs is delivered in chat for the maintainer to apply.
