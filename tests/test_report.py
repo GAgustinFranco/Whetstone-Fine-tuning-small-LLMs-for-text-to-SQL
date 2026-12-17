@@ -15,6 +15,7 @@ from whetstone.metadata import collect_metadata, write_result
 from whetstone.report import (
     NO_RESULTS,
     discover,
+    discover_sweeps,
     main,
     paired_difference,
     replace_block,
@@ -181,3 +182,47 @@ def test_replace_block_requires_markers() -> None:
     )
     with pytest.raises(ValueError, match="markers"):
         replace_block("no markers", "x", "new")
+
+
+def _synthetic_sweep(results: Path) -> None:
+    """A SYNTHETIC two-seed rank sweep in the whetstone.sweep layout (one run left pending)."""
+    root = results / "sweeps" / "synthetic"
+    runs = []
+    for seed in (1, 2):
+        for rank, n_right in ((8, 10), (16, 14), (32, 15)):
+            name = f"r{rank}-lr0.0002-mixed-n4000-s{seed}"
+            point = {"rank": rank, "learning_rate": 2e-4, "data_mix": "mixed", "train_size": 4000}
+            runs.append({"run": name, "seed": seed, **point, "axes": ["rank"],
+                         "evals": ["spider_val"]})  # fmt: skip
+            if (rank, seed) == (32, 2):
+                continue  # still pending: no files yet
+            _write_train(root / name)
+            payload = json.loads((root / name / "train_metrics.json").read_text())
+            payload["n_train_records"] = 4000
+            (root / name / "train_metrics.json").write_text(json.dumps(payload))
+            _write_eval(root / name / "spider_val.json", 30, {seed: set(range(n_right + seed))},
+                        quarry=False)  # fmt: skip
+    manifest = {"note": SYNTHETIC, "sweep": {"evals": [{"name": "spider_val"}]}, "runs": runs}
+    (root / "sweep.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_sweep_results_are_discovered_and_summarized(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    _synthetic_sweep(results)
+    runs = discover_sweeps(results)
+    assert len(runs) == 5  # the pending run has no files and is skipped
+    assert {r.point["rank"] for r in runs} == {8, 16, 32}
+
+    readme, report, figures = _run(tmp_path, results)
+    assert (figures / "sweep_synthetic.png").is_file()
+    full = report.read_text(encoding="utf-8")
+    assert "Sweep `synthetic`" in full and "spider_val EX %" in full
+    # rank 8: seeds 1 and 2 got 11/30 and 12/30 right -> 38.3 +- 2.4 (2 seeds)
+    assert "| rank | 8 | 4000 | 38.3 \u00b1 2.4 (2 seeds) | 1.6000 |" in full
+    assert "| rank | 32 | 4000 | 53.3 (1 seed) | 1.6000 |" in full
+    assert "sweep_synthetic.png" in full
+    assert "docs/REPORT.md" in readme.read_text()
+
+    # Without sweep results, the sweep figure is removed on the next run.
+    _run(tmp_path, tmp_path / "empty")
+    assert not (figures / "sweep_synthetic.png").exists()
