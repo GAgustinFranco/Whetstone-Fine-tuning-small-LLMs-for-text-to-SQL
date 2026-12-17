@@ -205,6 +205,56 @@ a free session is read from it, not estimated. If training runs out of memory, h
 `train.batch_size` and double `train.grad_accum_steps` (same effective batch), or set
 `train.gradient_checkpointing: true`, then restart with `--no-resume`.
 
+### 3.3 Hyperparameter sweeps (T10)
+
+`configs/sweep.yaml` varies one factor at a time around the defaults (rank 16, LR 2e-4, mixed
+data, 4000 records): LoRA rank {8, 16, 32}, learning rate {1e-4, 2e-4, 4e-4}, data mix
+{benchmark, domain, mixed} and dataset size {1000, 2000, 4000}. That makes 9 distinct points x seeds 1, 2, 3 =
+27 runs. Every run uses the same budget (`max_steps: 250`, effective batch 16) and the rest of
+`configs/lora.yaml`. Every run is scored on `spider_val`: 400 seeded items of the Spider
+validation split (held-out **training** databases), which is the set that compares rank, LR and
+size. The data-mix runs are also scored on `quarry_gold`, as an ablation only. No test set is
+used to choose hyperparameters. Runs are ordered seed-major: after the first 9, every point has
+one seed.
+
+Prerequisites: sections 2 and 3.1's PostgreSQL + T04 and Spider + T03 cells have run in this
+session (same commit). Keep the sweep's folders across sessions:
+
+```python
+# Colab only: outputs (checkpoints, adapters, predictions) and results on Drive.
+from google.colab import drive; drive.mount("/content/drive")
+!mkdir -p /content/drive/MyDrive/whetstone/outputs /content/drive/MyDrive/whetstone/results/sweeps
+!rm -rf outputs && ln -s /content/drive/MyDrive/whetstone/outputs outputs
+!mkdir -p results && rm -rf results/sweeps && ln -s /content/drive/MyDrive/whetstone/results/sweeps results/sweeps
+```
+
+On Kaggle, run with "Save & Run All". In the next session, add the previous version's output
+as an input and copy back `outputs/sweeps/` and `results/sweeps/` before running.
+
+```bash
+%%bash
+export CUDA_VISIBLE_DEVICES=0                                         # Kaggle T4 x2: one GPU
+uv run python -m whetstone.sweep --config configs/sweep.yaml --dry-run   # status of all 27 runs
+uv run python -m whetstone.sweep --config configs/sweep.yaml --max-runs 1
+```
+
+After the first run, read its real cost before planning the rest: `train_runtime_seconds` in
+`results/sweeps/t10/<run>/train_metrics.json`, plus `generation_seconds` in each
+`<eval>.meta.json`. Then pick `--max-runs N` so that N runs fit well inside one session
+(planning rule: under 3 h), and repeat the same command in each new session until `--dry-run`
+shows 27 complete. Completed runs are skipped. An interrupted run resumes from its newest
+checkpoint (saved every `save_steps`; checkpoints are deleted once its training ends).
+Evaluation steps whose output already exists are skipped too. Never change `configs/sweep.yaml`
+or `configs/lora.yaml` in the middle of a sweep: a changed config is a new sweep, so give it a
+new `name`. If quarry_gold fails because PostgreSQL is not running, re-run the 3.1 PostgreSQL
+cell and the same sweep command.
+
+Bring back the whole `results/sweeps/t10/` folder (`sweep.json`, and per run
+`train_metrics.json`, `spider_val.json`, `spider_val.meta.json`, plus `quarry_gold.json` and
+`quarry_gold.meta.json` for the data-mix runs) into the repo at the same path. Partial sweeps
+are fine: the report summarizes the runs that exist. Never bring back `outputs/sweeps/`
+(adapters and predictions).
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,

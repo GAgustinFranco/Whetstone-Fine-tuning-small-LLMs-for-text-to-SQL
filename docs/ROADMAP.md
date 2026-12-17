@@ -78,7 +78,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: figures and tables regenerate with one command from real metrics files; tests use
     clearly labeled synthetic fixtures only; nothing is fabricated.
 
-- [ ] **T10 [core][GPU] Experiments**
+- [x] **T10 [core][GPU] Experiments**
   - Goal: sweeps over LoRA rank, learning rate, data mix (benchmark only / domain only / mixed) and
     dataset size; resumable sweep runner; multiple seeds.
   - Done when: sweep runner skips completed runs and resumes; the maintainer's sweep results are

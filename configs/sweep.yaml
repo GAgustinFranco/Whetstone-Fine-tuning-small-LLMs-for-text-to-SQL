@@ -1,0 +1,43 @@
+# T10 sweep: one factor at a time around `defaults`, 3 seeds per point.
+# Validated by whetstone.sweep.SweepConfig (unknown keys are errors). 9 distinct points
+# (the defaults are shared by all four axes) x 3 seeds = 27 runs; see docs/RUNBOOK.md 3.3.
+name: t10
+base_config: configs/lora.yaml       # everything not listed here (fp16 LoRA, batch 8 x accum 2)
+predict_config: configs/base.yaml
+output_root: outputs/sweeps          # checkpoints, adapters, predictions (git-ignored)
+results_root: results/sweeps         # committed: sweep.json + per-run metrics
+seeds: [1, 2, 3]
+# Fixed compute budget for every run: 250 steps x effective batch 16 = 4000 examples seen.
+max_steps: 250
+subset_seed: 0                       # same data subset (train_size) and eval subset for all runs
+predict_batch_size: 8
+# Training files only (T03 Spider train split, T04 Quarry domain data). Never eval sets.
+data_mixes:
+  benchmark: [data/processed/spider/train.jsonl]
+  domain: [data/processed/quarry/quarry_domain.jsonl]
+  mixed: [data/processed/spider/train.jsonl, data/processed/quarry/quarry_domain.jsonl]
+defaults:
+  rank: 16                           # alpha follows the base config's alpha / r (= 2)
+  learning_rate: 2.0e-4
+  data_mix: mixed
+  train_size: 4000                   # at most; a smaller pool (domain only) is used whole
+axes:
+  rank: [8, 16, 32]
+  learning_rate: [1.0e-4, 2.0e-4, 4.0e-4]
+  data_mix: [benchmark, domain, mixed]
+  train_size: [1000, 2000, 4000]     # 4, 2 and 1 epochs within the same 250 steps
+evals:
+  # Selection set: Spider validation split (held-out TRAINING databases), never a test set.
+  # Rank, learning rate and size are compared here only.
+  - name: spider_val
+    engine: sqlite
+    eval_file: data/processed/spider/val.jsonl
+    database_dir: data/raw/spider/spider_data/database
+    limit: 400
+  # Data-mix ablation only: the domain question needs Quarry's eval set. It is reported as an
+  # ablation and never used to pick hyperparameters.
+  - name: quarry_gold
+    engine: postgres
+    eval_file: data/external/quarry/text_to_sql_gold.json
+    db_url: postgresql://whetstone:whetstone@localhost:5432/ecommerce
+    axes: [data_mix]

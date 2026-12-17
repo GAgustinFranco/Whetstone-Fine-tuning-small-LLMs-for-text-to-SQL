@@ -76,3 +76,11 @@ interview question with a short answer.
   but overlapping CIs can hide a significant paired gap (shared items cancel item difficulty).
 - Q: Why can two overlapping CIs still mean a significant difference? A: Each CI includes item
   sampling noise that is shared by both systems; pairing by item removes it and narrows the CI.
+
+## T10 — Experiments (sweeps)
+- Concepts: one-factor-at-a-time sweeps; fixed compute budget (same steps for every run);
+  idempotent, resumable runners (skip by output files); selection set vs test set; seed variance.
+- Trade-off: OFAT (9 points x 3 seeds) instead of a full grid (81 x 3): fits free GPUs, but it
+  misses interactions (e.g. the best LR may depend on the rank).
+- Q: Why select hyperparameters on Spider val, not on Quarry's eval set? A: Choosing on the test
+  set leaks it into the model choice and inflates the reported score; the test set is scored once.

@@ -23,6 +23,7 @@ a grad scaler, warmup + cosine schedule, clipping and resumable checkpoints.
 
 import argparse
 import json
+import random
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Literal
@@ -68,6 +69,10 @@ class TrainSettings(StrictModel):
     )
     # Held-out databases of the training sources, for the eval-loss curve (overfitting check).
     val_files: tuple[Path, ...] = (Path("data/processed/spider/val.jsonl"),)
+    # Dataset-size experiments (T10): train on at most this many records, a random subset of the
+    # pooled train files drawn with ``subset_seed`` (the same subset for every training seed).
+    max_train_records: int | None = Field(default=None, gt=0)
+    subset_seed: int = Field(default=0, ge=0)
     learning_rate: float = Field(default=2e-4, gt=0.0)
     weight_decay: float = Field(default=0.0, ge=0.0)
     batch_size: int = Field(default=8, gt=0, description="examples per device micro-batch")
@@ -109,6 +114,13 @@ def load_chat_records(paths: Sequence[Path]) -> list[dict[str, Any]]:
     if not out:
         raise ValueError(f"no training records in {[p.as_posix() for p in paths]}")
     return out
+
+
+def subsample(records: list[dict[str, Any]], limit: int | None, seed: int) -> list[dict[str, Any]]:
+    """At most ``limit`` records, a seeded random subset (all of them when the pool is smaller)."""
+    if limit is None or limit >= len(records):
+        return records
+    return random.Random(seed).sample(records, limit)
 
 
 def load_base_model(model_cfg: ModelConfig, settings: TrainSettings) -> Any:
@@ -225,7 +237,7 @@ def train(
         tokenizer = AutoTokenizer.from_pretrained(config.model.name)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    train_records = load_chat_records(s.train_files)
+    train_records = subsample(load_chat_records(s.train_files), s.max_train_records, s.subset_seed)
     val_paths = [p for p in s.val_files if p.is_file()]
     val_records = load_chat_records(val_paths) if val_paths else []
 
