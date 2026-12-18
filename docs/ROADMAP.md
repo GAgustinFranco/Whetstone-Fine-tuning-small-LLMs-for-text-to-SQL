@@ -148,7 +148,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     done around the generated block. Only the Quarry leakage audit is committed; the prose of
     sections 3 and 4 waits on the maintainer's GPU runs (RUNBOOK 3.1-3.8).
 
-- [ ] **T18 [core] Release and cross-links**
+- [x] **T18 [core] Release and cross-links**
   - Goal: polished README (problem, pipeline diagram, one-command CPU test setup, embedded figures
     and main table, links to Space and model card, decisions, limitations, next steps, honest use
     of Claude Code); "Part of a portfolio" section (Assay measures, Quarry uses the model,
@@ -157,3 +157,8 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     resume bullets.
   - Done when: all of the above are committed, and the exact "Part of a portfolio" text for the
     Assay and Quarry READMEs is delivered in chat for the maintainer to apply.
+  - Status: README rewritten (pipeline diagram, one-command CPU setup, generated summary block,
+    decisions, limitations, next steps, use of Claude Code, portfolio section); ADRs in
+    docs/adr/; video script and resume bullets in docs/PRESENTATION.md; model card generator
+    checked (`--strict` blocks publishing until results exist). HF user `GAgustinFranco` set in
+    README, RUNBOOK and docstrings. Code released under MIT (LICENSE).

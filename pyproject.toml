@@ -3,6 +3,8 @@ name = "whetstone"
 version = "0.1.0"
 description = "Sharpening small open LLMs for text-to-SQL"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 # Runtime ML dependencies (torch, transformers, peft, trl, ...) are added by the
 # tasks that need them, so the scaffold stays light and CPU-only.
