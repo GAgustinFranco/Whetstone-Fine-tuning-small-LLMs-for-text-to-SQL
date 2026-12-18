@@ -423,6 +423,111 @@ then start Quarry's API as its README says. Quarry sends its own prompts (its sy
 retrieved schema), not Whetstone's training format, so accuracy there must be measured, not
 assumed: Quarry's own harness does that in T13.
 
+### 3.6 Quarry's harness and Assay (T13)
+
+Runs on your machine (PowerShell), not on Colab: Quarry, its two PostgreSQL databases and Ollama
+run locally; a 0.5B Q4_K_M model is light enough for a CPU. **Official numbers for the model inside
+Quarry come only from Quarry's harness** (`quarry_api.evals.harness` / `ablations`); Whetstone
+only converts and explains them (docs/EVALUATION.md, "Quarry harness and Assay"). Prerequisites:
+3.5 step 10 done, Quarry set up once with `./scripts/setup.sh` (Git Bash; its README), and the T06
+and T08 metrics files in `results/` (3.1, 3.2). Paths below assume the three repos side by side;
+adjust `$W`, `$Q`, `$A`.
+
+```powershell
+# 1. Paths and the two models under test, served identically: same Whetstone Modelfile (template,
+# greedy) and quantization type (Q4_K_M); only the weights differ. The base GGUF is Qwen's own
+# (Apache-2.0, docs/DATA.md), quantized by Qwen, not by our llama.cpp pin: a known confound.
+$W = "$PWD"; $Q = "..\..\Quarry\Quarry-Safe-text-to-SQL-analytics-agent"; $A = "..\..\Assay\Assay-Evaluation-and-regression-testing-for-LLM-apps"
+$W = (Resolve-Path $W).Path; $Q = (Resolve-Path $Q).Path; $A = (Resolve-Path $A).Path
+uv run hf download Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --local-dir outputs/qwen-base
+uv run python -m whetstone.export modelfile --gguf qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --out outputs/qwen-base/Modelfile
+ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
+ollama create qwen05b-base -f outputs/qwen-base/Modelfile
+# Quarry's prompts (JSON schema + retrieved schema + rules) are longer than Whetstone's: derive
+# both models with an 8k context so Ollama does not truncate them (same setting for both).
+foreach ($m in "whetstone-sql", "qwen05b-base") {
+  Set-Content -Encoding utf8 outputs/Modelfile.$m.quarry "FROM $m`nPARAMETER num_ctx 8192"
+  ollama create "$m-quarry" -f outputs/Modelfile.$m.quarry
+}
+ollama pull nomic-embed-text
+ollama list
+```
+
+```powershell
+# 2. Quarry: real embedder for schema retrieval (fixed for every run: it changes what the model
+# sees), catalog rebuilt for it, then the harness sanity check (oracle LLM, expect 100%).
+# Environment variables override Quarry's .env (pydantic-settings).
+cd "$Q\apps\api"
+$env:EMBEDDING_PROVIDER = "ollama"; $env:EMBEDDING_MODEL = "nomic-embed-text"
+$env:OLLAMA_BASE_URL = "http://localhost:11434"; $env:LLM_PROVIDER = "ollama"
+docker compose -f "$Q\docker-compose.yml" up -d --wait
+uv run python -m quarry_api.catalog.refresh
+uv run python -m quarry_api.evals.harness --oracle --out "$W\results\quarry\oracle"
+```
+
+```powershell
+# 3. The models x prompts grid inside Quarry: each model through Quarry's agent variants on all
+# 113 items (text_to_sql_gold + text_to_sql_adapted). baseline = production agent (retrieval +
+# up to 3 repairs); no_repair = one shot; few_shot = Quarry's 3 demo examples. One repetition each
+# (temperature 0). If a run stops early, re-run the same command with --resume.
+foreach ($m in "whetstone-sql", "qwen05b-base") {
+  $env:LLM_MODEL = "$m-quarry"
+  uv run python -m quarry_api.evals.ablations --variant baseline --variant no_repair --variant few_shot --out "$W\results\quarry\$m"
+}
+Select-String -Path "$env:LOCALAPPDATA\Ollama\server*.log" -Pattern "truncat" | Select-Object -Last 5
+```
+
+The last line must print nothing: a "truncating input prompt" line means a prompt exceeded 8192
+tokens; then raise `num_ctx` for both models and re-run step 3 (not `--resume`).
+
+```powershell
+# 4. Assay format. Quarry runs: Quarry's own exporter. Whetstone runs (its prompts, its harness,
+# same 113 item ids): whetstone.assay_export. Then the stage breakdown of each Quarry run.
+cd "$Q\apps\api"
+foreach ($m in "whetstone-sql", "qwen05b-base") {
+  foreach ($v in "baseline", "no_repair", "few_shot") {
+    uv run python -m quarry_api.evals.assay results "$W\results\quarry\$m\$v\execution_accuracy.json" --label "quarry-$v-$m" --out "$W\results\assay"
+  }
+}
+cd $W
+uv run python -m whetstone.assay_export results results/baselines/quarry_gold_zero_shot.json results/baselines/quarry_adapted_zero_shot.json --label whetstone-zero_shot-base --model Qwen/Qwen2.5-Coder-0.5B-Instruct --prompt zero_shot
+uv run python -m whetstone.assay_export results results/baselines/quarry_gold_few_shot.json results/baselines/quarry_adapted_few_shot.json --label whetstone-few_shot-base --model Qwen/Qwen2.5-Coder-0.5B-Instruct --prompt few_shot
+uv run python -m whetstone.assay_export results results/train/lora-qwen05b/quarry_gold.json results/train/lora-qwen05b/quarry_adapted.json --label whetstone-zero_shot-lora-qwen05b --model Qwen/Qwen2.5-Coder-0.5B-Instruct+lora-qwen05b --prompt zero_shot
+foreach ($m in "whetstone-sql", "qwen05b-base") {
+  foreach ($v in "baseline", "no_repair", "few_shot") {
+    uv run python -m whetstone.assay_export breakdown "results/quarry/$m/$v/execution_accuracy.json" --label "$m-$v"
+  }
+}
+```
+
+```powershell
+# 5. Paired comparisons with Assay's own statistics engine (Quarry's assay_compare.py, run in
+# Assay's environment). Whetstone exports have null latency/cost (not measured): apply the 3-line
+# change to assay_compare.py from docs/EVALUATION.md first, or the Whetstone pairs fail.
+cd "$A\apps\api"
+$C = "$Q\apps\api\evals\assay_compare.py"; $R = "$W\results\assay"
+$pairs = @(
+  @("quarry-baseline-qwen05b-base", "quarry-baseline-whetstone-sql"),    # fine-tuning, inside Quarry
+  @("quarry-no_repair-qwen05b-base", "quarry-no_repair-whetstone-sql"),
+  @("quarry-few_shot-qwen05b-base", "quarry-few_shot-whetstone-sql"),
+  @("quarry-no_repair-whetstone-sql", "quarry-baseline-whetstone-sql"),  # what the repair loop adds
+  @("whetstone-zero_shot-lora-qwen05b", "quarry-baseline-whetstone-sql"),# bare model vs agent
+  @("whetstone-zero_shot-base", "whetstone-zero_shot-lora-qwen05b")      # Whetstone's own harness
+)
+foreach ($p in $pairs) {
+  uv run python $C "$R\assay_results_$($p[0]).json" "$R\assay_results_$($p[1]).json" --out "$R\compare_$($p[0])__vs__$($p[1]).md"
+}
+cd $W
+```
+
+Bring back nothing: everything was written into this repo. Commit `results/quarry/` (harness
+reports with every item's SQL and miss reason, `ablations.json`, `breakdown.json`) and
+`results/assay/` (exports and `compare_*.md`); never `outputs/` (GGUF files). Before quoting a
+number, read `breakdown.json`: if `understand_json` or `sql_json` dominate the misses, the model
+failed Quarry's JSON protocol, not the SQL; say so instead of calling it an accuracy gap. A
+difference whose CI includes 0 (`Significant: no`) is not a difference. The import of these runs
+into Assay's database and UI needs the Assay change described in docs/EVALUATION.md.
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,

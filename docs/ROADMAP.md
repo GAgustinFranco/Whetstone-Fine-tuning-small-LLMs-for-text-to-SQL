@@ -103,12 +103,16 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     runbook (RUNBOOK 3.5) done; GGUF, parity results and the published card come from the
     maintainer's run.
 
-- [ ] **T13 [core] Integration with Quarry and Assay**
+- [x] **T13 [core] Integration with Quarry and Assay**
   - Goal: run Quarry's execution-accuracy harness with the fine-tuned model via Ollama; export
     results in a format Assay imports for a models x prompts comparison.
   - Done when: official numbers come from Quarry's harness and appear in Assay; any change needed
     in those projects is documented as a minimal proposed change; duplicated eval logic is
     documented honestly.
+  - Status: code (`whetstone.assay_export`), tests, runbook (RUNBOOK 3.6) and docs (EVALUATION.md:
+    official numbers, duplicated logic, proposed Quarry diff and Assay import text) done; Quarry
+    reports, exports and comparisons come from the maintainer's local run. Import into Assay's
+    database/UI waits on the proposed Assay change.
 
 - [ ] **T14 [core] The main comparison**
   - Goal: base zero-shot vs few-shot vs retrieval + repair loop (Quarry) vs fine-tuned vs
