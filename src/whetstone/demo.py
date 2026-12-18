@@ -4,7 +4,7 @@ Usage::
 
     # 1. Stage the Space folder: precomputed examples from real metrics files + the app files.
     uv run python -m whetstone.demo build --engine postgres --db-url URL \
-        --adapter-repo <hf-user>/whetstone-sql-qwen05b --out outputs/space
+        --adapter-repo GAgustinFranco/whetstone-sql-qwen05b --out outputs/space
     # 2. Run it locally (CPU is fine for 0.5B), or upload outputs/space to a Space (RUNBOOK 3.7).
     uv run python -m whetstone.demo serve --examples outputs/space/examples.json [--no-live]
 

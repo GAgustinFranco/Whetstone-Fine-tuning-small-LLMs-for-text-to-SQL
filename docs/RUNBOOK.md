@@ -379,12 +379,12 @@ ls -l $R
 # README.md; the real card replaces it in step 9), then the GGUF files, their Modelfiles and the
 # base model's Apache-2.0 license (the GGUF files contain the base weights).
 !uv run hf auth login --token $HF_TOKEN
-!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/adapter . --repo-type model
-!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf gguf --repo-type model --include "whetstone-sql-q*.gguf"
-!uv run hf upload <hf-user>/whetstone-sql-qwen05b ollama/Modelfile gguf/Modelfile --repo-type model
-!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf/Modelfile.q8_0 gguf/Modelfile.q8_0 --repo-type model
+!uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/lora-qwen05b/adapter . --repo-type model
+!uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf gguf --repo-type model --include "whetstone-sql-q*.gguf"
+!uv run hf upload GAgustinFranco/whetstone-sql-qwen05b ollama/Modelfile gguf/Modelfile --repo-type model
+!uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf/Modelfile.q8_0 gguf/Modelfile.q8_0 --repo-type model
 !uv run hf download Qwen/Qwen2.5-Coder-0.5B-Instruct LICENSE --local-dir outputs/qwen-license
-!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/qwen-license/LICENSE gguf/LICENSE-Qwen2.5-Coder-0.5B-Instruct --repo-type model
+!uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/qwen-license/LICENSE gguf/LICENSE-Qwen2.5-Coder-0.5B-Instruct --repo-type model
 ```
 
 Bring back `results/export/lora-qwen05b/` (`parity_q8_0_raw.json`, `parity_q4_k_m_raw.json`,
@@ -402,18 +402,18 @@ upload it (log in with a write token when asked).
 
 ```powershell
 uv run python -m whetstone.report
-uv run python -m whetstone.model_card --repo-id <hf-user>/whetstone-sql-qwen05b --run lora-qwen05b --strict
+uv run python -m whetstone.model_card --repo-id GAgustinFranco/whetstone-sql-qwen05b --run lora-qwen05b --strict
 uv run hf auth login
-uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/model_card . --repo-type model --commit-message "Add model card"
+uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/model_card . --repo-type model --commit-message "Add model card"
 ```
 
 After T15 (section 3.7), re-run the last two commands with
-`--space-url https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo` added to `model_card`.
+`--space-url https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo` added to `model_card`.
 
 **10. Run the GGUF in Ollama locally**:
 
 ```powershell
-uv run hf download <hf-user>/whetstone-sql-qwen05b gguf/whetstone-sql-q4_k_m.gguf gguf/Modelfile --local-dir outputs/whetstone-sql
+uv run hf download GAgustinFranco/whetstone-sql-qwen05b gguf/whetstone-sql-q4_k_m.gguf gguf/Modelfile --local-dir outputs/whetstone-sql
 ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
 ollama run whetstone-sql "Database schema: CREATE TABLE singer (name TEXT, age INT); Question: How many singers are there?"
 ```
@@ -570,25 +570,25 @@ when a visitor's quota is used up or the Space is waking up. Re-check these limi
 docker compose up -d
 uv run python -m whetstone.quarry_db --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce
 # 2. Stage the Space: examples.json (seeded sample per outcome, real counts and CIs) + app files.
-uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --adapter-repo <hf-user>/whetstone-sql-qwen05b --out outputs/space
+uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --adapter-repo GAgustinFranco/whetstone-sql-qwen05b --out outputs/space
 # 3. Try it locally (CPU; first run downloads ~1 GB). --no-live = precomputed tab only.
 uv run python -m whetstone.demo serve --examples outputs/space/examples.json
 ```
 
-4. Create the Space in the browser at <https://huggingface.co/new-space>: owner `<hf-user>`, name
+4. Create the Space in the browser at <https://huggingface.co/new-space>: owner `GAgustinFranco`, name
    `whetstone-sql-demo`, license `cc-by-sa-4.0`, SDK **Gradio**, hardware **ZeroGPU**, public.
 5. Upload the staged folder (write token when asked) and wait for the build in the Space's logs:
 
 ```powershell
 uv run hf auth login
-uv run hf upload <hf-user>/whetstone-sql-demo outputs/space . --repo-type space --commit-message "Deploy Whetstone demo"
+uv run hf upload GAgustinFranco/whetstone-sql-demo outputs/space . --repo-type space --commit-message "Deploy Whetstone demo"
 ```
 
-6. Check <https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo>: the precomputed tab
+6. Check <https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo>: the precomputed tab
    matches `outputs/space/examples.json`, and one live question returns two SQL queries. Live
    generation can be switched off with the Space variable `WHETSTONE_LIVE=0` (Settings ->
    Variables); `WHETSTONE_ADAPTER` overrides the adapter repo.
-7. Link it: re-run 3.5 steps 8–9 with `--space-url https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo`
+7. Link it: re-run 3.5 steps 8–9 with `--space-url https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo`
    (model card), and replace the placeholder link in README.md ("Demo" section).
 
 Commit nothing from `outputs/space/` (it is rebuilt from `results/` and `space/`). If results
@@ -628,7 +628,7 @@ export CUDA_VISIBLE_DEVICES=0                                   # Kaggle T4 x2: 
 DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
 # Only if the adapter is not already there (Hub repo from section 5 / 3.5):
 [ -f outputs/lora-qwen05b/adapter/adapter_config.json ] || \
-  uv run hf download <hf-user>/whetstone-sql-qwen05b --local-dir outputs/lora-qwen05b/adapter --exclude "gguf/*"
+  uv run hf download GAgustinFranco/whetstone-sql-qwen05b --local-dir outputs/lora-qwen05b/adapter --exclude "gguf/*"
 # Measure first: one chunk of 64 prompts, then read the printed "chunk 0: 64 prompts in Ns".
 uv run python -m whetstone.preference pairs --config configs/dpo.yaml --split train --db-url $DB --max-chunks 1
 ```
@@ -693,7 +693,7 @@ same path. `results/train/lora-qwen05b/` (3.2) must be there too. Then, on your 
 `uv run python -m whetstone.report` adds the "DPO vs SFT" table: the paired EX difference per
 eval set with its CI, from those files only. Never bring back `outputs/dpo-qwen05b/`
 (checkpoints, adapter) or the candidate/pair JSONL files. Upload the DPO adapter to the Hub
-(section 5, e.g. `<hf-user>/whetstone-sql-qwen05b-dpo`) only if you want to publish it.
+(section 5, e.g. `GAgustinFranco/whetstone-sql-qwen05b-dpo`) only if you want to publish it.
 
 **Dropped instead?** If the budget check or the pair counts say it does not fit, bring back only
 `data/processed/preference/train_stats.json` (if it exists) and the first chunk's printed time,
@@ -722,7 +722,7 @@ in `results/` (T09): `uv run python -m whetstone.report`. It writes `docs/figure
 
 ```bash
 !uv run hf auth login --token $HF_TOKEN
-!uv run hf upload <hf-user>/<repo-name> outputs/<run_name>/adapter . --repo-type model
+!uv run hf upload GAgustinFranco/<repo-name> outputs/<run_name>/adapter . --repo-type model
 ```
 
 (`hf` ships with `huggingface_hub`, which the training dependencies install.) Upload only the

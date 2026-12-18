@@ -2,7 +2,7 @@
 
 Usage (after ``uv run python -m whetstone.report``; see docs/RUNBOOK.md section 3.5)::
 
-    uv run python -m whetstone.model_card --repo-id <hf-user>/whetstone-sql-qwen05b \
+    uv run python -m whetstone.model_card --repo-id GAgustinFranco/whetstone-sql-qwen05b \
         --run lora-qwen05b --out outputs/model_card [--space-url URL] [--strict]
 
 Writes ``<out>/README.md`` (the card) and ``<out>/figures/*.png`` (copied from

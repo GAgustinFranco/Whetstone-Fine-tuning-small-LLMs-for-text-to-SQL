@@ -141,3 +141,11 @@ interview question with a short answer.
   quietly drifts from the tables when the numbers arrive.
 - Q: How do you keep a report honest? A: Generate tables from metrics files, quote only gaps
   whose paired CI excludes 0, and list every confound and unmeasured quantity next to the result.
+
+## T18 — Release and cross-links
+- Concepts: ADRs (context, decision, consequences) to make trade-offs reviewable; README as an
+  index into generated results; placeholders over invented numbers in pitches and resumes.
+- Trade-off: releasing before GPU results gives a complete, honest repo now, but the README and
+  pitch carry "no results yet" slots until the runs are committed.
+- Q: Why write ADRs for a solo project? A: They show why an option was rejected (full FT, random
+  split), which is what reviewers ask, and they keep later changes consistent with the decisions.
