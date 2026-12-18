@@ -22,8 +22,8 @@ train:
     - data/processed/spider/val.jsonl
   learning_rate: 2.0e-4
   weight_decay: 0.0
-  batch_size: 8
-  grad_accum_steps: 2          # effective batch 16
+  batch_size: 4                # same micro-batch as lora.yaml (8 ran out of memory there)
+  grad_accum_steps: 4          # effective batch 16
   num_epochs: 1
   max_steps: null              # set to cap a run (overrides num_epochs)
   warmup_ratio: 0.03
