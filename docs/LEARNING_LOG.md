@@ -149,3 +149,11 @@ interview question with a short answer.
   pitch carry "no results yet" slots until the runs are committed.
 - Q: Why write ADRs for a solo project? A: They show why an option was rejected (full FT, random
   split), which is what reviewers ask, and they keep later changes consistent with the decisions.
+
+## T19 — Cloud-only runs
+- Concepts: hosted APIs serve only their own models, so a custom adapter needs your own (free)
+  GPU VM; reference rows from another project's runs, with provenance (source, date, hash).
+- Trade-off: the hash embedder keeps retrieval identical to Quarry's published runs, at the cost
+  of BM25-only retrieval for every model.
+- Q: Can you compare your model with runs you did not make? A: Only on the same items, harness
+  and agent, with the differences (code version, latency source) stated next to the result.

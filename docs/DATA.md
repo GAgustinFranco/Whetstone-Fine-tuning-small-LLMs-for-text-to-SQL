@@ -51,7 +51,7 @@ Export and serving (T12), checked on GitHub/PyPI on 2026-12-17. None is a projec
 | llama.cpp (`convert_hf_to_gguf.py`, `llama-quantize`) | tag `v1.2.0` (2026-12-16) | MIT | HF -> GGUF f16, Q8_0, Q4_K_M; cloned at the pinned tag |
 | gguf-py (`gguf`, inside llama.cpp) | 0.19.0 | MIT | GGUF writer used by the converter, in its own venv |
 | Ollama | v0.40.23 (latest on 2026-12-17) | MIT | serves the GGUF (parity check, local use, Quarry) |
-| [Qwen2.5-Coder-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF) | `qwen2.5-coder-0.5b-instruct-q4_k_m.gguf` | Apache-2.0 (Hub metadata + LICENSE file, checked 2026-12-17) | T13 only: the base model in Ollama for Quarry's harness; downloaded locally, never redistributed |
+| [Qwen2.5-Coder-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF) | `qwen2.5-coder-0.5b-instruct-q4_k_m.gguf` | Apache-2.0 (Hub metadata + LICENSE file, checked 2026-12-17) | T13 only: the base model in Ollama for Quarry's harness; downloaded on the GPU VM (RUNBOOK 3.6), never redistributed |
 
 The GGUF files are the merged model, so they contain the base model's weights: they are
 published with the adapter's CC BY-SA 4.0 terms plus a copy of Qwen's Apache-2.0 LICENSE

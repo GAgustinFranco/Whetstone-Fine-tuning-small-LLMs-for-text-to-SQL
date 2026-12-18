@@ -32,6 +32,7 @@ Pydantic v2, numpy/scipy, matplotlib, Gradio. Not used: LangChain, vLLM (optiona
 ## Non-negotiable rules
 - NEVER invent, estimate or "expect" metrics. Only report numbers from files the user provides.
 - Claude cannot use a GPU: write code, configs and an exact runbook; the user runs Colab/Kaggle.
+- Cloud-only inference: no model runs on the user's machine (Colab/Kaggle VMs, HF ZeroGPU).
 - No data leakage: never train on eval questions/DBs, split by database, contamination check
   against Quarry's eval set. Report seeds and bootstrap CIs; say when a difference is not significant.
 - Verify current licenses of every model/dataset; document in docs/DATA.md and the model card.

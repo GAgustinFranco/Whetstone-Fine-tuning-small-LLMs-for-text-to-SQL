@@ -1,0 +1,2399 @@
+{
+  "format": "quarry-assay-results/v1",
+  "run": {
+    "label": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "cases": 113,
+    "repetitions": 1,
+    "checks": [
+      {
+        "name": "execution_match",
+        "type": "execution_match"
+      }
+    ],
+    "source_generated_at": [
+      "2026-12-13T19:10:47+00:00"
+    ],
+    "exported_at": "2026-12-13T19:13:40+00:00"
+  },
+  "results": [
+    {
+      "key": "q001",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM customers LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1074,
+      "output_tokens": 54,
+      "latency_ms": 12577.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q002",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_products FROM products LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1097,
+      "output_tokens": 55,
+      "latency_ms": 18814.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q003",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM products WHERE is_active = TRUE LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1094,
+      "output_tokens": 60,
+      "latency_ms": 17213.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q004",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM products WHERE is_active = FALSE LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1070,
+      "output_tokens": 50,
+      "latency_ms": 18606.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q005",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1082,
+      "output_tokens": 55,
+      "latency_ms": 17330.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q006",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1097,
+      "output_tokens": 55,
+      "latency_ms": 18786.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q007",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM customers WHERE segment = 'business' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1076,
+      "output_tokens": 52,
+      "latency_ms": 17070.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q008",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM customers WHERE marketing_opt_in = TRUE LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1104,
+      "output_tokens": 66,
+      "latency_ms": 18716.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q009",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT country FROM customers ORDER BY country LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1149,
+      "output_tokens": 74,
+      "latency_ms": 17531.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q010",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT name, unit_price FROM products ORDER BY unit_price DESC LIMIT 1",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 956,
+      "output_tokens": 77,
+      "latency_ms": 17881.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q011",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(unit_price) FROM products LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1095,
+      "output_tokens": 61,
+      "latency_ms": 17838.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q012",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT name, unit_price FROM products WHERE is_active = TRUE ORDER BY unit_price ASC LIMIT 5",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1193,
+      "output_tokens": 114,
+      "latency_ms": 18253.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q013",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, COUNT(*) AS total_orders FROM orders GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1143,
+      "output_tokens": 86,
+      "latency_ms": 18492.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q014",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1179,
+      "output_tokens": 104,
+      "latency_ms": 17383.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q015",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT country, COUNT(customer_id) AS customer_count FROM customers GROUP BY country ORDER BY customer_count DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1270,
+      "output_tokens": 129,
+      "latency_ms": 18024.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q016",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(total_amount) AS total_revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1139,
+      "output_tokens": 85,
+      "latency_ms": 17811.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q017",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM payments WHERE status = 'failed' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1093,
+      "output_tokens": 57,
+      "latency_ms": 17975.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q018",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT method, COUNT(*) AS total_payments FROM payments GROUP BY method LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1171,
+      "output_tokens": 88,
+      "latency_ms": 18018.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q019",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT carrier FROM shipments ORDER BY carrier ASC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1107,
+      "output_tokens": 67,
+      "latency_ms": 18053.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q020",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM shipments WHERE status = 'in_transit' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1109,
+      "output_tokens": 58,
+      "latency_ms": 18132.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q021",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM shipments WHERE status = 'returned' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1100,
+      "output_tokens": 64,
+      "latency_ms": 17719.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q022",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM categories WHERE parent_id IS NULL LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1095,
+      "output_tokens": 61,
+      "latency_ms": 18657.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q023",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT name FROM categories WHERE parent_id IS NULL ORDER BY name LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 973,
+      "output_tokens": 71,
+      "latency_ms": 17305.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q024",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_orders FROM orders WHERE DATE_PART('year', order_date) = 2024 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1124,
+      "output_tokens": 86,
+      "latency_ms": 18632.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q025",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_customers FROM customers WHERE EXTRACT(YEAR FROM signup_date) = 2025 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1129,
+      "output_tokens": 85,
+      "latency_ms": 17299.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q026",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(discount_amount) FROM orders LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1097,
+      "output_tokens": 62,
+      "latency_ms": 18692.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q027",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT MAX(total_amount) FROM orders LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1091,
+      "output_tokens": 60,
+      "latency_ms": 17454.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q028",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE shipping_fee = 0 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1092,
+      "output_tokens": 59,
+      "latency_ms": 23791.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q029",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM products WHERE EXTRACT(YEAR FROM created_at) = 2025 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1122,
+      "output_tokens": 76,
+      "latency_ms": 18416.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q030",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT customer_id) AS total_customers FROM orders LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1117,
+      "output_tokens": 78,
+      "latency_ms": 18341.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q031",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM order_items WHERE quantity >= 2 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1110,
+      "output_tokens": 71,
+      "latency_ms": 17966.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q032",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(quantity) FROM order_items LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1097,
+      "output_tokens": 62,
+      "latency_ms": 17897.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q033",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM customers WHERE country = 'Germany' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1088,
+      "output_tokens": 52,
+      "latency_ms": 17313.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q034",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE channel = 'marketplace' AND order_id IN (SELECT order_id FROM payments) AND DATE_TRUNC('MONTH', (SELECT paid_at FROM payments WHERE payments.order_id = orders.order_id LIMIT 1)) = '2025-12-01 00:00:00+00' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1196,
+      "output_tokens": 145,
+      "latency_ms": 17968.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q035",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(amount) AS total_refunded_amount FROM payments WHERE status = 'refunded' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1116,
+      "output_tokens": 72,
+      "latency_ms": 18147.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q036",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE total_amount > 1000 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1123,
+      "output_tokens": 81,
+      "latency_ms": 17659.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q037",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT o.channel, SUM(o.total_amount) AS revenue FROM orders AS o JOIN payments AS p ON o.order_id = p.order_id WHERE p.status = 'succeeded' AND NOT EXISTS(SELECT 1 FROM payments AS r WHERE r.order_id = o.order_id AND r.status = 'refunded') GROUP BY o.channel ORDER BY revenue DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1234,
+      "output_tokens": 183,
+      "latency_ms": 19010.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q038",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT TO_CHAR(order_date, 'YYYY-MM') AS month, SUM(subtotal_amount - discount_amount) AS revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM order_date) = 2025 GROUP BY TO_CHAR(order_date, 'YYYY-MM') ORDER BY month LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1495,
+      "output_tokens": 162,
+      "latency_ms": 17163.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q039",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DATE_TRUNC('MONTH', order_date) AS month, COUNT(*) AS total_orders FROM orders GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1967,
+      "output_tokens": 145,
+      "latency_ms": 18926.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q040",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id LEFT JOIN shipments AS s ON o.order_id = s.order_id WHERE (s.status IS NULL OR s.status <> 'returned') GROUP BY c.country ORDER BY revenue DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1347,
+      "output_tokens": 258,
+      "latency_ms": 17222.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q041",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.segment AS customer_type, SUM(o.total_amount) AS total_revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1199,
+      "output_tokens": 132,
+      "latency_ms": 17721.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q042",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c2.name AS department_name, COUNT(p.product_id) AS product_count FROM categories AS c1 JOIN products AS p ON c1.category_id = p.category_id JOIN categories AS c2 ON c1.parent_id = c2.category_id GROUP BY c2.category_id, c2.name LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1100,
+      "output_tokens": 160,
+      "latency_ms": 18679.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q043",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT t1.name, COUNT(t2.product_id) FROM categories AS t1 LEFT JOIN products AS t2 ON t1.category_id = t2.category_id GROUP BY t1.category_id, t1.name ORDER BY COUNT(t2.product_id) DESC, t1.name ASC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1738,
+      "output_tokens": 206,
+      "latency_ms": 23338.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 27 != gold 21"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q044",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT t1.customer_id, t1.first_name, t1.last_name, t1.email, SUM(t2.total_amount) AS total_revenue FROM customers AS t1 JOIN orders AS t2 ON t1.customer_id = t2.customer_id WHERE NOT t2.status IN ('cancelled', 'refunded') GROUP BY t1.customer_id, t1.first_name, t1.last_name, t1.email ORDER BY total_revenue DESC LIMIT 10",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2238,
+      "output_tokens": 276,
+      "latency_ms": 23983.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 5 != gold 4"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q045",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT oi.product_id, SUM(oi.quantity) AS total_units_sold FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY oi.product_id ORDER BY total_units_sold DESC LIMIT 10",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1821,
+      "output_tokens": 208,
+      "latency_ms": 24576.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q046",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.name AS product_name, SUM(T2.quantity * T2.unit_price) AS total_revenue FROM products AS T1 INNER JOIN order_items AS T2 ON T1.product_id = T2.product_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id WHERE NOT T3.status IN ('cancelled', 'refunded') GROUP BY T1.product_id, T1.name ORDER BY total_revenue DESC LIMIT 5",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1399,
+      "output_tokens": 261,
+      "latency_ms": 17309.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q047",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, AVG(subtotal_amount - discount_amount + shipping_fee) AS avg_order_value FROM orders WHERE NOT status IN ('cancelled', 'refunded') GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1209,
+      "output_tokens": 108,
+      "latency_ms": 18273.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q048",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT method, 100.0 * SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) / COUNT(*) AS failure_rate FROM payments GROUP BY method ORDER BY failure_rate DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1301,
+      "output_tokens": 138,
+      "latency_ms": 18294.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q049",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT carrier, AVG(EXTRACT(EPOCH FROM (delivered_at - shipped_at)) / 86400.0) AS avg_delivery_days FROM shipments WHERE status = 'delivered' GROUP BY carrier LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1217,
+      "output_tokens": 128,
+      "latency_ms": 17234.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q050",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM customers WHERE NOT customer_id IN (SELECT customer_id FROM orders) LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1087,
+      "output_tokens": 68,
+      "latency_ms": 18736.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q051",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, 100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*) AS cancellation_percentage FROM orders GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1199,
+      "output_tokens": 106,
+      "latency_ms": 17530.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q052",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT TO_CHAR(order_date, 'Day') AS day_of_week, COUNT(*) AS total_orders FROM orders GROUP BY TO_CHAR(order_date, 'Day'), EXTRACT(ISODOW FROM order_date) ORDER BY EXTRACT(ISODOW FROM order_date) LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1318,
+      "output_tokens": 180,
+      "latency_ms": 18537.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q053",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.customer_id, c.first_name, c.last_name, c.email, c.city, c.segment, c.marketing_opt_in, c.signup_date, COUNT(o.order_id) AS order_count FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.first_name, c.last_name, c.email, c.city, c.segment, c.marketing_opt_in, c.signup_date HAVING COUNT(o.order_id) > 80 ORDER BY order_count DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2425,
+      "output_tokens": 280,
+      "latency_ms": 23235.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 9 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q054",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(CASE WHEN orders.order_date >= '2024-10-01' AND orders.order_date < '2025-01-01' THEN orders.total_amount ELSE 0 END) AS revenue_q4_2024, SUM(CASE WHEN orders.order_date >= '2025-10-01' AND orders.order_date < '2026-01-01' THEN orders.total_amount ELSE 0 END) AS revenue_q4_2025 FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1299,
+      "output_tokens": 234,
+      "latency_ms": 17898.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q055",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(item_count) FROM (SELECT COUNT(order_item_id) AS item_count FROM order_items GROUP BY order_id) AS t LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1144,
+      "output_tokens": 79,
+      "latency_ms": 17788.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q056",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(discount_amount / subtotal_amount) * 100 AS avg_discount_percentage FROM orders WHERE discount_amount > 0 AND subtotal_amount > 0 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1170,
+      "output_tokens": 105,
+      "latency_ms": 18039.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q057",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT s.carrier, COUNT(s.order_id) AS total_orders FROM shipments AS s WHERE EXTRACT(YEAR FROM s.shipped_at) = 2025 GROUP BY s.carrier LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1218,
+      "output_tokens": 140,
+      "latency_ms": 18141.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q058",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT TO_CHAR(signup_date, 'YYYY-MM') AS month, COUNT(*) AS new_customers_count FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01' GROUP BY TO_CHAR(signup_date, 'YYYY-MM') ORDER BY month LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1499,
+      "output_tokens": 177,
+      "latency_ms": 17967.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q059",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT country, segment, COUNT(*) AS customer_count FROM customers GROUP BY country, segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1916,
+      "output_tokens": 130,
+      "latency_ms": 24884.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q060",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT city, COUNT(*) AS customer_count FROM customers WHERE city IS NOT NULL GROUP BY city ORDER BY customer_count DESC, city ASC LIMIT 10",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1289,
+      "output_tokens": 153,
+      "latency_ms": 17829.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q061",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM (SELECT order_id FROM payments GROUP BY order_id HAVING COUNT(*) > 1) AS t LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1114,
+      "output_tokens": 77,
+      "latency_ms": 16968.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q062",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(EXTRACT(EPOCH FROM (shipments.shipped_at - orders.order_date)) / 86400.0) AS avg_days_to_ship FROM orders JOIN shipments ON orders.order_id = shipments.order_id WHERE shipments.shipped_at IS NOT NULL LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1186,
+      "output_tokens": 128,
+      "latency_ms": 19018.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q063",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT method, COUNT(*) * 100.0 / SUM(COUNT(*)) OVER () AS percentage_share FROM payments WHERE status = 'succeeded' GROUP BY method LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1242,
+      "output_tokens": 130,
+      "latency_ms": 17349.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q064",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT parent_cat.name AS department, AVG(p.unit_price) AS average_list_price FROM products AS p JOIN categories AS c ON p.category_id = c.category_id JOIN categories AS parent_cat ON c.parent_id = parent_cat.category_id GROUP BY parent_cat.category_id, parent_cat.name LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1361,
+      "output_tokens": 181,
+      "latency_ms": 17894.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q065",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT EXTRACT(YEAR FROM orders.order_date) AS order_year, SUM(orders.total_amount) AS total_revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY EXTRACT(YEAR FROM orders.order_date) ORDER BY order_year LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1611,
+      "output_tokens": 166,
+      "latency_ms": 23712.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q066",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.segment, AVG(o.subtotal_amount - o.discount_amount + o.shipping_fee) AS avg_order_value FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1218,
+      "output_tokens": 134,
+      "latency_ms": 18303.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q067",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(DATE_TRUNC('MONTH', order_date) AS DATE) AS order_month, COUNT(DISTINCT customer_id) AS distinct_customers FROM orders WHERE order_date >= CAST('2025-01-01 00:00:00' AS TIMESTAMP) AND order_date < CAST('2026-01-01 00:00:00' AS TIMESTAMP) GROUP BY CAST(DATE_TRUNC('MONTH', order_date) AS DATE) ORDER BY order_month LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1544,
+      "output_tokens": 216,
+      "latency_ms": 17728.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q068",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT segment, 100.0 * SUM(CASE WHEN marketing_opt_in THEN 1 ELSE 0 END) / COUNT(*) AS marketing_opt_in_percentage FROM customers GROUP BY segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1207,
+      "output_tokens": 111,
+      "latency_ms": 18073.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q069",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, AVG(discount_amount) AS avg_discount FROM orders WHERE EXTRACT(YEAR FROM order_date) = 2025 GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1225,
+      "output_tokens": 120,
+      "latency_ms": 17824.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q070",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(customer_revenue) FROM (SELECT c.customer_id, SUM(o.total_amount) AS customer_revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.customer_id) AS t LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1217,
+      "output_tokens": 143,
+      "latency_ms": 18084.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q071",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT t1.segment, COUNT(t2.order_id) FROM customers AS t1 INNER JOIN orders AS t2 ON t1.customer_id = t2.customer_id WHERE t2.order_date >= '2025-12-01 00:00:00' AND t2.order_date < '2026-01-01 00:00:00' GROUP BY t1.segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1220,
+      "output_tokens": 182,
+      "latency_ms": 17796.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q072",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.method, SUM(p.amount) AS total_amount FROM payments AS p JOIN orders AS o ON p.order_id = o.order_id WHERE o.channel = 'web' AND p.status = 'succeeded' GROUP BY p.method LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1257,
+      "output_tokens": 162,
+      "latency_ms": 18889.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q073",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM shipments WHERE delivered_at IS NULL LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1006,
+      "output_tokens": 68,
+      "latency_ms": 17796.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q074",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.customer_id, c.first_name, c.last_name, SUM(o.total_amount) AS total_spending FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM o.order_date) = 2025 GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spending DESC LIMIT 5",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1848,
+      "output_tokens": 266,
+      "latency_ms": 28892.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 4 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q075",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH monthly_revenue AS (SELECT DATE_TRUNC('MONTH', order_date) AS month_start, SUM(total_amount) AS revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') AND order_date >= CAST('2025-01-01 00:00:00' AS TIMESTAMP) AND order_date < CAST('2026-01-01 00:00:00' AS TIMESTAMP) GROUP BY DATE_TRUNC('MONTH', order_date)), lagged_revenue AS (SELECT month_start, revenue, LAG(revenue) OVER (ORDER BY month_start) AS prev_revenue FROM monthly_revenue) SELECT month_start, revenue, prev_revenue, CASE WHEN prev_revenue IS NULL OR prev_revenue = 0 THEN NULL ELSE (revenue - prev_revenue) / prev_revenue * 100.0 END AS mom_growth_percentage FROM lagged_revenue ORDER BY month_start LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2448,
+      "output_tokens": 308,
+      "latency_ms": 12763.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 4 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q076",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH monthly_revenue AS (SELECT DATE_TRUNC('MONTH', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM order_date) = 2025 GROUP BY 1) SELECT month, SUM(revenue) OVER (ORDER BY month) AS cumulative_revenue FROM monthly_revenue ORDER BY month LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1763,
+      "output_tokens": 199,
+      "latency_ms": 18370.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q077",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT NULL AS department, NULL AS product_id, NULL AS total_units WHERE FALSE LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1133,
+      "output_tokens": 89,
+      "latency_ms": 17333.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 0 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q078",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_revenue AS (SELECT c.country, c.customer_id, c.first_name, c.last_name, SUM(o.total_amount) AS total_revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.country, c.customer_id, c.first_name, c.last_name), ranked_customers AS (SELECT country, customer_id, first_name, last_name, total_revenue, DENSE_RANK() OVER (PARTITION BY country ORDER BY total_revenue DESC) AS rnk FROM customer_revenue) SELECT country, customer_id, first_name, last_name, total_revenue FROM ranked_customers WHERE rnk <= 3 ORDER BY country, total_revenue DESC, customer_id LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2689,
+      "output_tokens": 313,
+      "latency_ms": 24941.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 5 != gold 4"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q079",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_orders AS (SELECT customer_id, COUNT(order_id) AS order_count FROM orders GROUP BY customer_id) SELECT (CAST(SUM(CASE WHEN order_count > 1 THEN 1 ELSE 0 END) AS DECIMAL) / COUNT(*)) * 100 AS percentage FROM customer_orders LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1186,
+      "output_tokens": 128,
+      "latency_ms": 18096.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q080",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM (SELECT customer_id FROM orders GROUP BY customer_id HAVING MIN(order_date) >= '2025-01-01' AND MIN(order_date) < '2026-01-01') AS t LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1127,
+      "output_tokens": 117,
+      "latency_ms": 17755.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q081",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH ordered_orders AS (SELECT customer_id, order_date, LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_order_date FROM orders) SELECT customer_id, AVG(EXTRACT(EPOCH FROM (order_date - prev_order_date)) / 86400.0) AS avg_days_between_orders FROM ordered_orders WHERE prev_order_date IS NOT NULL GROUP BY customer_id LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2416,
+      "output_tokens": 209,
+      "latency_ms": 23208.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: agent result was truncated"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q082",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, SUM(total_amount) * 100.0 / SUM(SUM(total_amount)) OVER () AS percentage_share FROM orders WHERE NOT status IN ('cancelled', 'refunded') GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1257,
+      "output_tokens": 127,
+      "latency_ms": 17994.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q083",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH dept_sales AS (SELECT d.category_id AS department_id, d.name AS department_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM categories AS d JOIN categories AS c ON c.parent_id = d.category_id JOIN order_items AS oi ON oi.product_id = c.category_id JOIN orders AS o ON o.order_id = oi.order_id WHERE d.parent_id IS NULL AND NOT o.status IN ('cancelled', 'refunded') GROUP BY d.category_id, d.name) SELECT department_name FROM dept_sales WHERE total_sales > (SELECT AVG(total_sales) FROM dept_sales) LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1227,
+      "output_tokens": 222,
+      "latency_ms": 18551.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q084",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE EXTRACT(YEAR FROM order_date) = 2024 AND NOT customer_id IN (SELECT customer_id FROM orders WHERE EXTRACT(YEAR FROM order_date) = 2025) LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1177,
+      "output_tokens": 146,
+      "latency_ms": 17317.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q085",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT o.customer_id) FROM payments AS p JOIN orders AS o ON p.order_id = o.order_id WHERE p.status = 'succeeded' AND p.method IN ('card', 'paypal') GROUP BY o.customer_id HAVING COUNT(DISTINCT p.method) = 2 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1206,
+      "output_tokens": 130,
+      "latency_ms": 18685.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: agent result was truncated"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q086",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(EXTRACT(YEAR FROM c.signup_date) AS INT) AS signup_year, COUNT(DISTINCT c.customer_id) AS total_customers, COALESCE(SUM(o.total_amount), 0) AS total_revenue FROM customers AS c LEFT JOIN orders AS o ON c.customer_id = o.customer_id AND NOT o.status IN ('cancelled', 'refunded') GROUP BY EXTRACT(YEAR FROM c.signup_date) ORDER BY signup_year LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1744,
+      "output_tokens": 276,
+      "latency_ms": 23491.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q087",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT TO_CHAR(order_date, 'YYYY-MM') AS month, SUM(total_amount) AS revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') GROUP BY TO_CHAR(order_date, 'YYYY-MM') ORDER BY revenue DESC LIMIT 3",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1256,
+      "output_tokens": 168,
+      "latency_ms": 18435.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q088",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name AS department, SUM(oi.quantity * oi.unit_price - oi.quantity * p.unit_cost) AS gross_margin FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id JOIN categories AS c ON p.category_id = c.category_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.name LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1713,
+      "output_tokens": 217,
+      "latency_ms": 17261.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 21 != gold 6"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q089",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY (subtotal_amount - discount_amount + shipping_fee)) AS median_order_value FROM orders WHERE NOT status IN ('cancelled', 'refunded') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1134,
+      "output_tokens": 105,
+      "latency_ms": 17842.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q090",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM (SELECT o.customer_id FROM orders AS o WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY o.customer_id HAVING COUNT(DISTINCT EXTRACT(MONTH FROM o.order_date)) = 12) AS t LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1094,
+      "output_tokens": 150,
+      "latency_ms": 18087.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q091",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH yearly_revenue AS (SELECT c.country, CAST(EXTRACT(YEAR FROM o.order_date) AS INT) AS order_year, SUM(o.subtotal_amount - o.discount_amount + o.shipping_fee) AS revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM o.order_date) IN (2024, 2025) GROUP BY c.country, EXTRACT(YEAR FROM o.order_date)), rev_2024 AS (SELECT country, revenue AS rev_24 FROM yearly_revenue WHERE order_year = 2024), rev_2025 AS (SELECT country, revenue AS rev_25 FROM yearly_revenue WHERE order_year = 2025) SELECT COALESCE(y24.country, y25.country) AS country, y24.rev_24 AS revenue_2024, y25.rev_25 AS revenue_2025, CASE WHEN y24.rev_24 IS NULL OR y24.rev_24 = 0 THEN NULL ELSE ROUND(((y25.rev_25 - y24.rev_24) * 100.0) / y24.rev_24, 2) END AS yoy_growth_percentage FROM rev_2024 AS y24 FULL OUTER JOIN rev_2025 AS y25 ON y24.country = y25.country ORDER BY country LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2022,
+      "output_tokens": 492,
+      "latency_ms": 18101.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q092",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_revenue AS (SELECT c.customer_id, SUM(o.total_amount) AS revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.customer_id), ranked_customers AS (SELECT revenue, PERCENT_RANK() OVER (ORDER BY revenue DESC) AS p_rank FROM customer_revenue), total_rev AS (SELECT SUM(revenue) AS total FROM customer_revenue), top_rev AS (SELECT SUM(revenue) AS top_total FROM ranked_customers WHERE p_rank <= 0.10) SELECT ROUND((top_rev.top_total * 100.0) / total_rev.total, 2) AS percentage FROM total_rev, top_rev LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1304,
+      "output_tokens": 242,
+      "latency_ms": 18526.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q093",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT carrier, 100.0 * SUM(CASE WHEN delivered_at > shipped_at + INTERVAL '4 DAYS' THEN 1 ELSE 0 END) / COUNT(*) AS percentage_over_4_days FROM shipments WHERE status = 'delivered' GROUP BY carrier LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1295,
+      "output_tokens": 149,
+      "latency_ms": 17468.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q094",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH dept_cat_sales AS (SELECT d.name AS department_name, c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS total_sales, RANK() OVER (PARTITION BY d.category_id ORDER BY SUM(oi.quantity * oi.unit_price) DESC) AS rnk FROM orders AS o JOIN order_items AS oi ON o.order_id = oi.order_id JOIN products AS p ON oi.product_id = p.product_id JOIN categories AS c ON p.category_id = c.category_id JOIN categories AS d ON c.parent_id = d.category_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY d.category_id, d.name, c.category_id, c.name) SELECT department_name, category_name, total_sales FROM dept_cat_sales WHERE rnk = 1 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2431,
+      "output_tokens": 408,
+      "latency_ms": 30556.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q095",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH ranked_orders AS (SELECT o.customer_id, o.order_id, (o.subtotal_amount - o.discount_amount + o.shipping_fee) AS order_value, ROW_NUMBER() OVER (PARTITION BY o.customer_id ORDER BY o.order_date, o.order_id) AS rn FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded')) SELECT CASE WHEN rn = 1 THEN 'first order' ELSE 'repeat order' END AS order_type, AVG(order_value) AS average_order_value FROM ranked_orders GROUP BY CASE WHEN rn = 1 THEN 'first order' ELSE 'repeat order' END LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1314,
+      "output_tokens": 220,
+      "latency_ms": 17043.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q096",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT t1.name, COALESCE(SUM(t2.quantity), 0) AS total_units_sold FROM products AS t1 LEFT JOIN order_items AS t2 ON t1.product_id = t2.product_id WHERE EXTRACT(YEAR FROM t1.created_at) = 2025 GROUP BY t1.product_id, t1.name ORDER BY total_units_sold DESC LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1665,
+      "output_tokens": 195,
+      "latency_ms": 18127.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q097",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM products AS p WHERE p.unit_price > (SELECT AVG(p2.unit_price) FROM products AS p2 WHERE p2.category_id = p.category_id) LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1129,
+      "output_tokens": 99,
+      "latency_ms": 17710.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q098",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT o.order_id) FROM orders AS o JOIN payments AS p ON o.order_id = p.order_id WHERE o.status IN ('paid', 'delivered', 'shipped') AND EXISTS(SELECT 1 FROM payments AS p2 WHERE p2.order_id = o.order_id AND p2.status = 'failed') AND EXISTS(SELECT 1 FROM payments AS p3 WHERE p3.order_id = o.order_id AND p3.status = 'succeeded') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1232,
+      "output_tokens": 174,
+      "latency_ms": 18457.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q099",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH quarterly_revenue AS (SELECT DATE_TRUNC('YEAR', order_date) + CAST((CAST(DATE_PART('quarter', order_date) AS TEXT) || ' month') AS INTERVAL) - CAST('1 month' AS INTERVAL) AS quarter_start, EXTRACT(YEAR FROM order_date) AS yr, EXTRACT(QUARTER FROM order_date) AS qtr, SUM(total_amount) AS revenue FROM orders WHERE NOT status IN ('cancelled', 'refunded') GROUP BY 1, 2, 3), with_lag AS (SELECT quarter_start, yr, qtr, revenue, LAG(revenue, 4) OVER (ORDER BY quarter_start) AS prev_year_revenue FROM quarterly_revenue) SELECT quarter_start, revenue, CASE WHEN prev_year_revenue IS NOT NULL AND prev_year_revenue <> 0 THEN revenue - prev_year_revenue END AS yoy_change, CASE WHEN prev_year_revenue IS NOT NULL AND prev_year_revenue <> 0 THEN (revenue - prev_year_revenue) / prev_year_revenue * 100 END AS yoy_percentage_change FROM with_lag ORDER BY quarter_start LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2035,
+      "output_tokens": 373,
+      "latency_ms": 18383.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 4 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q100",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, ROUND(CAST(100.0 * SUM(CASE WHEN EXTRACT(ISODOW FROM order_date) IN (6, 7) THEN 1 ELSE 0 END) / COUNT(*) AS DECIMAL), 2) AS weekend_order_percentage FROM orders WHERE EXTRACT(YEAR FROM order_date) = 2025 GROUP BY channel LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1240,
+      "output_tokens": 162,
+      "latency_ms": 17929.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(o.total_amount) AS average_total, MIN(o.total_amount) AS minimum_total, MAX(o.total_amount) AS maximum_total FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.country = 'France' LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1202,
+      "output_tokens": 144,
+      "latency_ms": 17248.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT sku, name, unit_price FROM products WHERE is_active = TRUE ORDER BY unit_price DESC LIMIT 10",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1916,
+      "output_tokens": 138,
+      "latency_ms": 24102.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name FROM products AS p WHERE NOT p.product_id IN (SELECT oi.product_id FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id WHERE o.channel = 'marketplace') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1172,
+      "output_tokens": 125,
+      "latency_ms": 17818.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT country FROM customers WHERE segment = 'business' AND EXTRACT(YEAR FROM created_at) = 2024 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3261,
+      "output_tokens": 222,
+      "latency_ms": 30060.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"created_at\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT s.carrier, AVG(o.total_amount) AS avg_order_total FROM shipments AS s JOIN orders AS o ON s.order_id = o.order_id GROUP BY s.carrier ORDER BY avg_order_total DESC LIMIT 1",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1197,
+      "output_tokens": 120,
+      "latency_ms": 17892.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city HAVING COUNT(*) >= 40 LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1882,
+      "output_tokens": 128,
+      "latency_ms": 24138.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s07",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE channel = 'mobile' AND NOT customer_id IN (SELECT customer_id FROM orders WHERE channel = 'web') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1116,
+      "output_tokens": 106,
+      "latency_ms": 17871.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT dept.name AS department_name, AVG((p.unit_price - p.unit_cost) / p.unit_price * 100) AS avg_gross_margin_percentage FROM products AS p JOIN categories AS c ON p.category_id = c.category_id JOIN categories AS dept ON c.parent_id = dept.category_id WHERE p.is_active = TRUE AND p.unit_price > 0 GROUP BY dept.category_id, dept.name LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1547,
+      "output_tokens": 241,
+      "latency_ms": 24686.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_late_deliveries, ROUND(CAST(100.0 * COUNT(CASE WHEN delivered_at > shipped_at + INTERVAL '4 DAYS' THEN 1 END) / NULLIF(COUNT(*), 0) AS DECIMAL), 2) AS percentage_late FROM shipments WHERE EXTRACT(YEAR FROM shipped_at) = 2025 AND delivered_at IS NOT NULL LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1225,
+      "output_tokens": 185,
+      "latency_ms": 23463.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_revenue AS (SELECT c.segment, c.customer_id, SUM(o.total_amount) AS lifetime_revenue FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.segment, c.customer_id) SELECT segment, COUNT(customer_id) AS vip_customer_count FROM customer_revenue WHERE lifetime_revenue > 5000 GROUP BY segment LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1305,
+      "output_tokens": 200,
+      "latency_ms": 31593.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT method, (CAST(SUM(CASE WHEN status = 'succeeded' THEN 1 ELSE 0 END) AS DECIMAL) / COUNT(*)) * 100 AS success_rate FROM payments WHERE EXTRACT(YEAR FROM paid_at) = 2025 GROUP BY method LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1396,
+      "output_tokens": 176,
+      "latency_ms": 12729.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT t1.customer_id) FROM orders AS t1 WHERE NOT t1.customer_id IN (SELECT t2.customer_id FROM orders AS t2 WHERE t2.order_date >= CAST('2025-12-31' AS TIMESTAMP) - INTERVAL '180 DAYS') LIMIT 1001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1310,
+      "output_tokens": 196,
+      "latency_ms": 18547.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, AVG(o.discount_amount / o.subtotal_amount * 100) AS avg_discount_rate FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM o.order_date) = 2025 AND o.subtotal_amount > 0 GROUP BY c.country ORDER BY avg_discount_rate DESC LIMIT 3",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1442,
+      "output_tokens": 225,
+      "latency_ms": 17455.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    }
+  ]
+}

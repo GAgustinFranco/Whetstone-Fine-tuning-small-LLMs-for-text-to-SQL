@@ -359,6 +359,21 @@ def test_comparison_never_pairs_rows_across_harnesses(comparison_results: Path) 
     assert [r[1] for r in rows] == ["Whetstone"] * 3 + ["Quarry"] * 2
 
 
+def test_reference_model_is_paired_with_the_finetuned_agent(comparison_results: Path) -> None:
+    # SYNTHETIC reference run, e.g. Quarry's own cloud free-tier run on the same items.
+    ref = comparison_results / "quarry" / "groq-reference" / "baseline" / "execution_accuracy.json"
+    _quarry_report(ref, "groq-reference", 10)
+    systems = comparison_systems(comparison_results, "lora-synthetic", QUARRY_BASE,
+                                 QUARRY_FINETUNED)  # fmt: skip
+    grid = discover_quarry(comparison_results)
+    titles = [t for t, _, _ in _pairs(systems, grid, QUARRY_BASE, QUARRY_FINETUNED)]
+    gap = "Gap to a hosted model (`baseline`): `whetstone-sql` vs `groq-reference`"
+    assert gap in titles
+    assert not any("qwen05b-base` vs `groq" in t or "Repair loop (`groq" in t for t in titles)
+    rows = pair_rows(_pairs(systems, grid, QUARRY_BASE, QUARRY_FINETUNED))
+    assert next(r for r in rows if r[0] == gap)[2] == pytest.approx(-0.2)  # 6/20 vs 10/20
+
+
 def test_partial_comparison_marks_missing_configurations(tmp_path: Path) -> None:
     results = tmp_path / "results"
     _quarry_grid(results)  # Quarry runs only: no Whetstone metrics yet

@@ -98,6 +98,19 @@ Quarry's `evals/assay_compare.py` compares two exports with Assay's statistics e
 (`app.services.stats.summarize` / `compare`, paired bootstrap per case). Whetstone never re-scores
 those runs. Procedure: RUNBOOK 3.6. Read from Quarry `main` and Assay `main` on 2026-12-17.
 
+**Where it runs (T19, cloud-only inference).** As in Quarry and Assay, no model runs on the
+maintainer's machine. Ollama, both GGUF models and Quarry's two PostgreSQL databases run on a
+Colab/Kaggle GPU VM; only file conversion and statistics run locally. Schema retrieval uses
+Quarry's hash embedder (`fake-hash-v1`) for every model, so only BM25 ranks tables (Quarry's
+docs/CASE_STUDY.md documents what that costs). Latency is measured on the VM's GPU.
+
+**Reference rows.** Quarry's own free-tier runs (Groq `openai/gpt-oss-120b`, Gemini
+`gemini-3.5-flash-lite`, same 113 items, same agent and embedder) are copied unchanged into
+`results/quarry/<model>/baseline/` with their provenance in `results/quarry/REFERENCE.md`.
+`whetstone.report` shows every extra model folder in the Quarry grid and pairs it with the
+fine-tuned model's `baseline` run ("Gap to a hosted model"), same harness and items. Caveats:
+their Quarry commit is not recorded, and their latency comes from the providers' APIs.
+
 **`results`**: Whetstone metrics files -> `results/assay/assay_results_<label>.json` in Quarry's
 `quarry-assay-results/v1` format, so a Whetstone prompt (zero-shot, few-shot, fine-tuned format,
 scored by Whetstone's harness) pairs case by case with a Quarry agent run: the models x prompts
