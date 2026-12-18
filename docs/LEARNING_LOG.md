@@ -92,3 +92,11 @@ interview question with a short answer.
   structural difference, not the cause, and miss semantically equivalent rewrites.
 - Q: Why audit leakage again after filtering in the pipeline? A: An independent check catches
   pipeline bugs and template-level overlap (same SQL skeleton) that exact filters let through.
+
+## T12 — Export, serving and model card
+- Concepts: LoRA merge (W + BA·alpha/r, done in fp32); GGUF + k-quants (Q8_0, Q4_K_M); Ollama
+  Modelfile (ChatML template, system prompt, greedy); parity raw vs chat; model card from files.
+- Trade-off: Q4_K_M stores ~4.5-5 bits per weight instead of 16, but may flip near-tie tokens;
+  ship it only if the paired EX difference vs the merged model is not significant (Q8_0 as backup).
+- Q: Why test parity in raw and chat mode? A: Raw isolates quantization error; chat also tests the
+  serving template, a common silent bug that changes outputs without touching the weights.

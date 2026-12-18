@@ -294,6 +294,135 @@ drop its `--model`. If the taxonomy skips a file, the message names the eval fil
 Read `forgetting.json` replies by hand before trusting a drop: matching is lenient (the answer
 anywhere as a whole phrase), so a verbose but right reply counts, a wrong number never does.
 
+### 3.5 Export, GGUF, Ollama, parity and the Hub (T12)
+
+Publishes the T08 run `lora-qwen05b` (set `RUN` to publish another). Prerequisites: sections 2
+and 3.1's Spider + T03 cell have run in this session (parity uses Spider dev on SQLite, no
+PostgreSQL needed), and `outputs/$RUN/adapter/` exists (Colab: on Drive since 3.2; Kaggle: add
+the 3.2 notebook version's output as an input and copy `outputs/$RUN/` back). Tools: llama.cpp
+`v1.2.0` and Ollama, both MIT (docs/DATA.md); neither is a project dependency.
+
+```bash
+%%bash
+# 1. Merge the adapter into the base model (fp32 merge, fp16 weights saved, ~1 GB).
+RUN=lora-qwen05b
+uv run python -m whetstone.export merge --adapter outputs/$RUN/adapter --out outputs/$RUN/merged
+```
+
+```bash
+%%bash
+# 2. llama.cpp at a pinned tag: the converter in its own venv (it pins its own torch), and
+# llama-quantize built for CPU only (a few minutes).
+git clone -q --depth 1 --branch v1.2.0 https://github.com/ggml-org/llama.cpp ../llama.cpp
+uv venv -q ../llama-venv
+uv pip install -q --python ../llama-venv -r ../llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+cmake -S ../llama.cpp -B ../llama.cpp/build -DGGML_CUDA=OFF -DLLAMA_CURL=OFF > /dev/null
+cmake --build ../llama.cpp/build --target llama-quantize -j > /dev/null
+ls ../llama.cpp/build/bin/llama-quantize
+```
+
+```bash
+%%bash
+# 3. Convert to GGUF f16, quantize to Q8_0 and Q4_K_M, one Ollama Modelfile per file.
+RUN=lora-qwen05b
+G=outputs/$RUN/gguf
+mkdir -p $G
+../llama-venv/bin/python ../llama.cpp/convert_hf_to_gguf.py outputs/$RUN/merged \
+  --outtype f16 --outfile $G/whetstone-sql-f16.gguf
+for Q in q8_0 q4_k_m; do
+  ../llama.cpp/build/bin/llama-quantize $G/whetstone-sql-f16.gguf $G/whetstone-sql-$Q.gguf ${Q^^}
+  uv run python -m whetstone.export modelfile --gguf whetstone-sql-$Q.gguf --out $G/Modelfile.$Q
+done
+ls -lh $G
+```
+
+```bash
+%%bash
+# 4. Install Ollama on the VM (official script).
+apt-get -qq install -y zstd pciutils > /dev/null
+curl -fsSL https://ollama.com/install.sh | sh > /dev/null
+```
+
+```python
+# 5. Start the Ollama server in the background (a Python cell keeps it alive between cells).
+import subprocess
+import time
+
+log = open("ollama.log", "w")
+ollama = subprocess.Popen(["ollama", "serve"], stdout=log, stderr=subprocess.STDOUT)
+time.sleep(5)
+```
+
+```bash
+%%bash
+# 6. Load both GGUF files into Ollama, then the parity check: merged HF model (fp16, greedy) vs
+# GGUF (temperature 0) on the same 100 seeded Spider dev prompts. raw = same rendered prompt
+# (conversion + quantization only); chat = through the Modelfile template (how Quarry calls it).
+RUN=lora-qwen05b
+G=outputs/$RUN/gguf
+SP=data/raw/spider/spider_data
+R=results/export/$RUN
+for Q in q8_0 q4_k_m; do ollama create whetstone-sql:$Q -f $G/Modelfile.$Q; done
+ollama list
+X="uv run python -m whetstone.export parity --hf-model outputs/$RUN/merged --engine sqlite \
+  --database-dir $SP/database --eval-file $SP/dev.json --sample 100 --seed 0"
+for Q in q8_0 q4_k_m; do
+  $X --ollama-model whetstone-sql:$Q --gguf $G/whetstone-sql-$Q.gguf --out $R/parity_${Q}_raw.json
+done
+$X --ollama-model whetstone-sql:q4_k_m --gguf $G/whetstone-sql-q4_k_m.gguf --mode chat \
+  --out $R/parity_q4_k_m_chat.json
+ls -l $R
+```
+
+```bash
+# 7. Publish to the Hub (secrets as in section 1). The adapter first (PEFT writes a placeholder
+# README.md; the real card replaces it in step 9), then the GGUF files, their Modelfiles and the
+# base model's Apache-2.0 license (the GGUF files contain the base weights).
+!uv run hf auth login --token $HF_TOKEN
+!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/adapter . --repo-type model
+!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf gguf --repo-type model --include "whetstone-sql-q*.gguf"
+!uv run hf upload <hf-user>/whetstone-sql-qwen05b ollama/Modelfile gguf/Modelfile --repo-type model
+!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/lora-qwen05b/gguf/Modelfile.q8_0 gguf/Modelfile.q8_0 --repo-type model
+!uv run hf download Qwen/Qwen2.5-Coder-0.5B-Instruct LICENSE --local-dir outputs/qwen-license
+!uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/qwen-license/LICENSE gguf/LICENSE-Qwen2.5-Coder-0.5B-Instruct --repo-type model
+```
+
+Bring back `results/export/lora-qwen05b/` (`parity_q8_0_raw.json`, `parity_q4_k_m_raw.json`,
+`parity_q4_k_m_chat.json`) into the repo at the same path. Never bring back `merged/`, `gguf/`
+or `ollama.log`. Before trusting a parity gap, read a few `items` where `same_result` is false:
+greedy decoding on quantized weights can pick another token at a near tie, and the gap that
+matters is `ex_diff` (whether its CI includes 0). If `chat` agrees much less than `raw` on the
+same file, the Modelfile template differs from the HF chat template: fix
+`whetstone.export.OLLAMA_TEMPLATE`, not the results.
+
+**8–9. Back on your machine** (PowerShell; Ollama for Windows installed): regenerate tables and
+figures, write the card with `--strict` (it refuses placeholders: training metrics, main table,
+at least 2 figures and parity results must exist), review `outputs/model_card/README.md`, then
+upload it (log in with a write token when asked).
+
+```powershell
+uv run python -m whetstone.report
+uv run python -m whetstone.model_card --repo-id <hf-user>/whetstone-sql-qwen05b --run lora-qwen05b --strict
+uv run hf auth login
+uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/model_card . --repo-type model --commit-message "Add model card"
+```
+
+After T15, re-run the last two commands with `--space-url <space URL>` added to `model_card`.
+
+**10. Run the GGUF in Ollama locally**:
+
+```powershell
+uv run hf download <hf-user>/whetstone-sql-qwen05b gguf/whetstone-sql-q4_k_m.gguf gguf/Modelfile --local-dir outputs/whetstone-sql
+ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
+ollama run whetstone-sql "Database schema: CREATE TABLE singer (name TEXT, age INT); Question: How many singers are there?"
+```
+
+**11. Use it in Quarry**: in Quarry's `.env` (from its `.env.example`) set
+`LLM_PROVIDER=ollama`, `LLM_MODEL=whetstone-sql` and `OLLAMA_BASE_URL=http://localhost:11434`,
+then start Quarry's API as its README says. Quarry sends its own prompts (its system prompt and
+retrieved schema), not Whetstone's training format, so accuracy there must be measured, not
+assumed: Quarry's own harness does that in T13.
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,
@@ -322,6 +451,9 @@ in `results/` (T09): `uv run python -m whetstone.report`. It writes `docs/figure
 
 (`hf` ships with `huggingface_hub`, which the training dependencies install.) Upload only the
 LoRA adapter, its config and the tokenizer files, never the base model.
+
+The full T12 publication (GGUF files, Modelfiles, base license and the model card) is section
+3.5, steps 7 to 9.
 
 ## 6. Resuming after a disconnect
 

@@ -43,13 +43,28 @@ Error analysis (T11): sqlglot 30.41.0, MIT (checked on PyPI on 2026-12-17), SQL 
 `data/general_check.json` (forgetting check) is authored for this project: 40 short questions
 with factual answers, no third-party source, released with the repository.
 
+Export and serving (T12), checked on GitHub/PyPI on 2026-12-17. None is a project dependency
+(nothing added to `pyproject.toml`); they run on the GPU VM or the maintainer's machine only.
+
+| Tool | Version | License | Use |
+|---|---|---|---|
+| llama.cpp (`convert_hf_to_gguf.py`, `llama-quantize`) | tag `v1.2.0` (2026-12-16) | MIT | HF -> GGUF f16, Q8_0, Q4_K_M; cloned at the pinned tag |
+| gguf-py (`gguf`, inside llama.cpp) | 0.19.0 | MIT | GGUF writer used by the converter, in its own venv |
+| Ollama | v0.40.23 (latest on 2026-12-17) | MIT | serves the GGUF (parity check, local use, Quarry) |
+
+The GGUF files are the merged model, so they contain the base model's weights: they are
+published with the adapter's CC BY-SA 4.0 terms plus a copy of Qwen's Apache-2.0 LICENSE
+(`gguf/LICENSE-Qwen2.5-Coder-0.5B-Instruct` in the Hub repo), which Apache-2.0 section 4(a)
+requires when redistributing the weights.
+
 ## Chosen combination and adapter license
 
 Qwen2.5-Coder-0.5B-Instruct (Apache-2.0) fine-tuned on Spider train (CC BY-SA 4.0) plus our own
 Quarry-domain synthetic data (T04). Publishing the LoRA adapter is allowed by both licenses.
 Because it is unsettled whether trained weights are an "adaptation" of the data under CC BY-SA,
 the adapter is released conservatively under **CC BY-SA 4.0** with attribution to Spider (Yu et
-al., 2018) and a pointer to the Apache-2.0 base model. The model card (T12) repeats this.
+al., 2018) and a pointer to the Apache-2.0 base model. The model card (`whetstone.model_card`,
+T12) repeats this.
 
 ## Download
 

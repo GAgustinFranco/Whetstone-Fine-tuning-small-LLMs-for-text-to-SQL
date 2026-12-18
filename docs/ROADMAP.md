@@ -91,7 +91,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: taxonomy counts are produced from real predictions; forgetting check and leakage
     audit results are documented.
 
-- [ ] **T12 [core][GPU] Export, serving and model card**
+- [x] **T12 [core][GPU] Export, serving and model card**
   - Goal: merge adapter, convert and quantize to GGUF (llama.cpp), Ollama Modelfile, parity check
     (merged HF vs GGUF on a sample), publish adapter to the HF Hub, instructions to use it in Quarry.
   - Done when: the GGUF runs in Ollama; parity results are recorded; the COMPLETE model card is on
@@ -99,6 +99,9 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     procedure and hyperparameters, main comparison table, 2-3 figures from docs/figures/, eval
     methodology and CIs, limitations and out-of-scope use, how to run (transformers and Ollama),
     links to the Space (after T15), repo, Quarry and Assay.
+  - Status: code (`whetstone.export`, `whetstone.model_card`), `ollama/Modelfile`, tests and
+    runbook (RUNBOOK 3.5) done; GGUF, parity results and the published card come from the
+    maintainer's run.
 
 - [ ] **T13 [core] Integration with Quarry and Assay**
   - Goal: run Quarry's execution-accuracy harness with the fine-tuned model via Ollama; export
