@@ -5,14 +5,17 @@ analytics schema as well as (or better than) prompting the same model or wrappin
 retrieval + repair agent? This report describes how Whetstone answers that question, the results
 the committed metrics files support, how the model fails, and what the setup cannot show.
 
-> **Status (2026-12-18).** Committed result files: the Quarry leakage audit
-> (`results/analysis/leakage_quarry.json`) and two reference runs copied from Quarry (hosted
-> models inside Quarry's agent, `results/quarry/REFERENCE.md`). No Whetstone GPU run has been
-> committed yet: there are **no accuracy, training, sweep, comparison, DPO or forgetting results
-> for the base or fine-tuned model**, and this report states no conclusion about them. Each missing result names the RUNBOOK section that produces it
-> ([Traceability](#7-traceability-every-number-and-its-file)). The results section is regenerated
-> from `results/` by `uv run python -m whetstone.report`; the prose answer to "fine-tuning vs RAG
-> vs prompting" is written only after those files exist.
+> **Status (2026-12-18).** Committed result files: base-model baselines (RUNBOOK 3.1,
+> `results/baselines/`, code at `9ba76ff`), the LoRA and QLoRA runs (RUNBOOK 3.2,
+> `results/train/{lora,qlora}-qwen05b/`, code at `bdcdaaf`: the only change from `9ba76ff` is
+> micro-batch 4 x accumulation 4 instead of 8 x 2, same effective batch 16, after micro-batch 8 ran
+> out of memory on a Colab T4), the Quarry leakage audit and two reference runs copied from Quarry
+> (`results/quarry/REFERENCE.md`). The 3.2 files are flagged `git_dirty` because the 3.1 result
+> files were untracked in the same checkout. **Not run yet:** sweeps (3.3), taxonomy, overfitting,
+> forgetting and Spider leakage (3.4), GGUF parity (3.5), the Quarry runs of the base and
+> fine-tuned model (3.6) and DPO (3.8), so the retrieval + repair part of the question has no
+> answer yet ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
+> regenerated from `results/` by `uv run python -m whetstone.report`.
 
 ## 1. Method
 
@@ -103,16 +106,29 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 
 | System | Harness | Items | Seeds / reps | EX % [CI] | Valid SQL % [CI] | Latency | Tokens / item | GPU cost | Serving footprint | Complexity |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Base, zero-shot | Whetstone | - | - | not run yet | - | - | - | - | none | - | lowest: one prompt template |
-| Base, few-shot (3 demos) | Whetstone | - | - | not run yet | - | - | - | - | none | - | low: + demo pool and leakage filter |
+| Base, zero-shot | Whetstone | 113 | 1 | 15.0 [8.8, 22.1] | 41.6 [32.7, 50.4] | 0.38 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | lowest: one prompt template |
+| Base, few-shot (3 demos) | Whetstone | 113 | 3 | 21.5 [15.0, 29.2] | 50.7 [43.4, 58.7] | 0.51 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | low: + demo pool and leakage filter |
 | Base + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | none | - | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
-| Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | - | - | not run yet | - | - | - | - | not recorded yet | - | medium: data pipeline, GPU training, adapter/GGUF export |
-| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | not recorded yet | - | highest: training pipeline + Quarry agent |
+| Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | 113 | 1 | 33.6 [24.8, 43.4] | 76.1 [68.1, 83.2] | 0.68 s/item (batched) | not measured | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | transformers, unquantized (outputs/lora-qwen05b/adapter) | medium: data pipeline, GPU training, adapter/GGUF export |
+| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | - | highest: training pipeline + Quarry agent |
 
-Not run yet (expected files): `results/baselines/quarry_gold_zero_shot.json`, `results/baselines/quarry_adapted_zero_shot.json`, `results/baselines/quarry_gold_few_shot.json`, `results/baselines/quarry_adapted_few_shot.json`, `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/train/lora-qwen05b/quarry_gold.json`, `results/train/lora-qwen05b/quarry_adapted.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+
+![Main comparison by harness](figures/comparison.png)
+
+**Paired differences** (same harness, same items; a CI that includes 0 means the gap is not significant).
+
+| Question | Harness | Paired items | Δ EX pp [CI] | CI level | Significant |
+|---|---|---|---|---|---|
+| Prompting: few-shot vs zero-shot | Whetstone | 113 | +6.5 [+2.7, +10.9] | 95% | yes |
+| Fine-tuning: fine-tuned vs base zero-shot | Whetstone | 113 | +18.6 [+11.5, +27.4] | 95% | yes |
+| Fine-tuning vs prompting: fine-tuned vs base few-shot | Whetstone | 113 | +12.1 [+6.2, +19.5] | 95% | yes |
 
 **Findings** (generated from the tables above).
 
+- Prompting: few-shot vs zero-shot (Whetstone harness, 113 paired items): +6.5 pp [+2.7, +10.9], significant at 95%.
+- Fine-tuning: fine-tuned vs base zero-shot (Whetstone harness, 113 paired items): +18.6 pp [+11.5, +27.4], significant at 95%.
+- Fine-tuning vs prompting: fine-tuned vs base few-shot (Whetstone harness, 113 paired items): +12.1 pp [+6.2, +19.5], significant at 95%.
 - Rows from the Whetstone harness and rows from the Quarry harness are different measurements (prompt, schema input, validator; docs/EVALUATION.md): no row of one is compared with a row of the other, and latency units differ (batched generation vs end-to-end agent).
 
 **Inside Quarry: models x agent variants** (Quarry's harness; misses by the agent stage that lost them, `whetstone.assay_export.stage`).
@@ -121,6 +137,66 @@ Not run yet (expected files): `results/baselines/quarry_gold_zero_shot.json`, `r
 |---|---|---|---|---|---|---|---|---|---|---|
 | gemini-3.5-flash-lite | baseline | 113 | 68.1 [59.3, 77.0] | 99.1 [96.5, 100.0] | 35 | 0 | 1 | 0 | p50 18053 / p95 24884 ms per question (agent) | 1501 (API $0.0000 total) |
 | groq-gpt-oss-120b | baseline | 113 | 71.7 [63.7, 79.6] | 94.7 [90.3, 98.2] | 26 | 0 | 0 | 6 | p50 12948 / p95 19510 ms per question (agent) | 2071 (API $0.0000 total) |
+
+**Execution accuracy** (mean over seeds; percentile bootstrap over items).
+
+| Eval set | System | n | Seeds | EX % [95% CI] | Seed std | Valid SQL % [95% CI] |
+|---|---|---|---|---|---|---|
+| quarry_gold | zero_shot | 100 | 42 | 17.0 [10.0, 25.0] | - | 45.0 [36.0, 54.0] |
+| quarry_gold | few_shot | 100 | 1, 2, 3 | 23.7 [16.0, 31.3] | 2.3 | 51.3 [42.7, 59.7] |
+| quarry_gold | lora-qwen05b | 100 | 42 | 35.0 [26.0, 46.0] | - | 78.0 [69.0, 86.0] |
+| quarry_gold | qlora-qwen05b | 100 | 42 | 34.0 [25.0, 44.0] | - | 76.0 [67.0, 84.0] |
+| quarry_adapted | zero_shot | 13 | 42 | 0.0 [0.0, 0.0] | - | 15.4 [0.0, 38.5] |
+| quarry_adapted | few_shot | 13 | 1, 2, 3 | 5.1 [0.0, 12.8] | 4.4 | 46.2 [25.6, 64.1] |
+| quarry_adapted | lora-qwen05b | 13 | 42 | 23.1 [0.0, 46.2] | - | 61.5 [38.5, 84.6] |
+| quarry_adapted | qlora-qwen05b | 13 | 42 | 23.1 [0.0, 46.2] | - | 61.5 [38.5, 84.6] |
+| spider_dev | zero_shot | 1034 | 42 | 44.0 [41.0, 47.3] | - | 61.3 [58.4, 64.3] |
+| spider_dev | few_shot | 1034 | 1, 2, 3 | 45.7 [43.2, 48.4] | 3.5 | 66.5 [64.2, 69.1] |
+| spider_dev | lora-qwen05b | 1034 | 42 | 57.6 [54.4, 60.7] | - | 75.1 [72.3, 77.6] |
+| spider_dev | qlora-qwen05b | 1034 | 42 | 54.9 [51.8, 57.9] | - | 73.0 [70.1, 75.6] |
+
+![Execution accuracy with CIs](figures/accuracy.png)
+
+**Paired difference vs zero-shot** (same items; a CI that includes 0 means the gap is not significant).
+
+| Eval set | Comparison | Paired items | Δ EX pp [95% CI] | Significant |
+|---|---|---|---|---|
+| quarry_gold | few_shot - zero_shot | 100 | +6.7 [+2.3, +12.0] | yes |
+| quarry_gold | lora-qwen05b - zero_shot | 100 | +18.0 [+10.0, +28.0] | yes |
+| quarry_gold | qlora-qwen05b - zero_shot | 100 | +17.0 [+10.0, +26.0] | yes |
+| quarry_adapted | few_shot - zero_shot | 13 | +5.1 [+0.0, +12.8] | no (CI includes 0) |
+| quarry_adapted | lora-qwen05b - zero_shot | 13 | +23.1 [+0.0, +46.2] | no (CI includes 0) |
+| quarry_adapted | qlora-qwen05b - zero_shot | 13 | +23.1 [+0.0, +46.2] | no (CI includes 0) |
+| spider_dev | few_shot - zero_shot | 1034 | +1.7 [-0.6, +4.0] | no (CI includes 0) |
+| spider_dev | lora-qwen05b - zero_shot | 1034 | +13.6 [+10.5, +16.3] | yes |
+| spider_dev | qlora-qwen05b - zero_shot | 1034 | +10.9 [+7.8, +13.6] | yes |
+
+**By difficulty** (Quarry labels).
+
+| Eval set | System | easy | medium | hard |
+|---|---|---|---|---|
+| quarry_gold | zero_shot | 41.7 [25.0, 58.3] (n=36) | 5.3 [0.0, 13.2] (n=38) | 0.0 [0.0, 0.0] (n=26) |
+| quarry_gold | few_shot | 61.1 [48.1, 74.1] (n=36) | 4.4 [0.0, 10.5] (n=38) | 0.0 [0.0, 0.0] (n=26) |
+| quarry_gold | lora-qwen05b | 75.0 [61.1, 88.9] (n=36) | 18.4 [7.9, 31.6] (n=38) | 3.8 [0.0, 11.5] (n=26) |
+| quarry_gold | qlora-qwen05b | 75.0 [61.1, 88.9] (n=36) | 18.4 [7.9, 31.6] (n=38) | 0.0 [0.0, 0.0] (n=26) |
+
+| Eval set | System | easy | medium | hard |
+|---|---|---|---|---|
+| quarry_adapted | zero_shot | 0.0 [0.0, 0.0] (n=2) | 0.0 [0.0, 0.0] (n=6) | 0.0 [0.0, 0.0] (n=5) |
+| quarry_adapted | few_shot | 33.3 [33.3, 33.3] (n=2) | 0.0 [0.0, 0.0] (n=6) | 0.0 [0.0, 0.0] (n=5) |
+| quarry_adapted | lora-qwen05b | 100.0 [100.0, 100.0] (n=2) | 16.7 [0.0, 50.0] (n=6) | 0.0 [0.0, 0.0] (n=5) |
+| quarry_adapted | qlora-qwen05b | 100.0 [100.0, 100.0] (n=2) | 16.7 [0.0, 50.0] (n=6) | 0.0 [0.0, 0.0] (n=5) |
+
+![Execution accuracy by difficulty](figures/by_difficulty.png)
+
+**Training runs** (from `train_metrics.json`).
+
+| Run | Method | Steps | Runtime (min) | Peak GPU mem (GB) | GPU | Final train loss | Best eval loss |
+|---|---|---|---|---|---|---|---|
+| lora-qwen05b | lora | 497 | 20.9 | 7.97 | Tesla T4 | 0.1060 | 0.1887 (step 497) |
+| qlora-qwen05b | qlora | 497 | 38.0 | 1.74 | Tesla T4 | 0.1067 | 0.1973 (step 497) |
+
+![Training and eval loss curves](figures/training_curves.png)
 
 ### Error analysis and checks (T11)
 
@@ -133,9 +209,34 @@ Not run yet (expected files): `results/baselines/quarry_gold_zero_shot.json`, `r
 
 ## 3. Fine-tuning vs RAG vs prompting (T14)
 
-**Status: no results yet.** This answer may only restate the generated "Findings" of the main
-comparison above; it is written once the runs of RUNBOOK 3.1, 3.2 and 3.6 are committed, and every
-claim must name its row of the paired-differences table. Until then nothing below is a result.
+**Status: partial (RUNBOOK 3.1 and 3.2 committed; 3.6 not run).** Every number below is quoted
+from the generated tables in section 2; one training seed (42) per fine-tuned run.
+
+- **Prompting** (main comparison, "Prompting: few-shot vs zero-shot", Whetstone harness, 113
+  paired items, few-shot over seeds 1-3): +6.5 pp [+2.7, +10.9], significant at 95%. By eval set,
+  Quarry gold gains +6.7 pp [+2.3, +12.0] (100 items, significant), while Quarry adapted (+5.1 pp
+  [+0.0, +12.8], 13 items) and Spider dev (+1.7 pp [-0.6, +4.0], 1034 items) show **no significant
+  difference**.
+- **Fine-tuning vs prompting** (main comparison, Whetstone harness, 113 paired items): fine-tuned
+  `lora-qwen05b` vs base zero-shot +18.6 pp [+11.5, +27.4] and vs base few-shot +12.1 pp [+6.2,
+  +19.5], both significant at 95%. EX goes from 15.0% [8.8, 22.1] (zero-shot) and 21.5% [15.0,
+  29.2] (few-shot) to 33.6% [24.8, 43.4]; valid SQL from 41.6% to 76.1% [68.1, 83.2]. On Spider dev
+  (unseen databases) LoRA vs zero-shot is +13.6 pp [+10.5, +16.3] and QLoRA vs zero-shot +10.9 pp
+  [+7.8, +13.6] (1034 items, both significant). On Quarry adapted (13 items) both adapters show
+  +23.1 pp [+0.0, +46.2]: **not significant**.
+- **LoRA vs QLoRA**: on Quarry gold 35.0% [26.0, 46.0] vs 34.0% [25.0, 44.0], on Spider dev 57.6%
+  [54.4, 60.7] vs 54.9% [51.8, 57.9]. No paired LoRA-vs-QLoRA test is generated, so no difference
+  is claimed. From the training table: QLoRA peaked at 1.74 GB of GPU memory vs 7.97 GB for LoRA,
+  and took 38.0 vs 20.9 min on a T4 (497 steps each).
+- **Retrieval + repair, fine-tuning inside the agent, gap to hosted models**: not answered yet
+  (RUNBOOK 3.6 not run). The two hosted reference rows (68.1% and 71.7% EX) are on Quarry's
+  harness and are not compared with any Whetstone-harness row.
+- **Cost**: base zero-shot 0.38 s/item, few-shot 0.51 s/item, fine-tuned 0.68 s/item (batched
+  generation on a T4, Whetstone harness); fine-tuning adds 20.9 min of T4 training for LoRA.
+
+Caveats: one training seed, so seed variance of the fine-tuned runs is not measured; `q034` is an
+in-template eval item for the fine-tuned model (leakage audit); Quarry's eval set runs on the
+training database by design, so Spider dev is the only unseen-database measure.
 
 How each part of the question is answered, and by which measurement:
 
@@ -185,6 +286,17 @@ How failures are analysed (`whetstone.analysis`, rules in docs/EVALUATION.md, "E
   the same template as training items with other dates; informational, not a leak by the rules,
   but `q034` is in-template for the fine-tuned model). The shared database is expected by design
   (docs/DATA.md). The Spider audit (training splits vs Spider dev) is RUNBOOK 3.4. **Not run yet.**
+
+What the committed files already show (generated "By difficulty" and "Execution accuracy" tables):
+
+- **Difficulty** (Quarry gold, Quarry's labels; easy n=36, medium n=38, hard n=26): base
+  zero-shot 41.7% / 5.3% / 0.0%, few-shot 61.1% / 4.4% / 0.0%, LoRA 75.0% / 18.4% / 3.8%, QLoRA
+  75.0% / 18.4% / 0.0%. Hard items stay at 0.0-3.8% EX for every system, and the medium CIs of
+  the adapters ([7.9, 31.6]) are wide: the gains in section 3 come from easy and medium questions.
+- **Invalid SQL**: on the 113 Quarry items, valid SQL rises from 41.6% [32.7, 50.4] (base
+  zero-shot) to 76.1% [68.1, 83.2] (LoRA), yet LoRA's EX is 33.6%: most of its valid queries
+  still return a wrong result. Why each item fails (schema, syntax, semantics) needs the taxonomy
+  of RUNBOOK 3.4.
 
 What the failure analysis should answer once the files exist, and nothing is claimed before:
 which labels dominate for each system, whether fine-tuning moves errors from
@@ -245,8 +357,8 @@ rates, seeds, steps) are quoted from the config files named in section 1.
 |---|---|---|---|
 | Leakage audit, Quarry (405 records, 113 items, 1 skeleton overlap) | `results/analysis/leakage_quarry.json` | `whetstone.analysis leakage` | yes |
 | Quarry eval set size (113 items) | `data/external/quarry/text_to_sql_{gold,adapted}.json` | copied from Quarry | yes |
-| Baselines EX / valid SQL, paired differences | `results/baselines/*.json` | RUNBOOK 3.1 | no |
-| LoRA / QLoRA EX, training runs, loss curves | `results/train/<run>/` | RUNBOOK 3.2 | no |
+| Baselines EX / valid SQL, paired differences | `results/baselines/*.json` | RUNBOOK 3.1 | yes |
+| LoRA / QLoRA EX, training runs, loss curves | `results/train/<run>/` | RUNBOOK 3.2 | yes |
 | Sweeps | `results/sweeps/<sweep>/` | RUNBOOK 3.3 | no |
 | Taxonomy, overfitting, forgetting, Spider leakage | `results/analysis/*.json` | RUNBOOK 3.4 | no |
 | GGUF parity | `results/export/<run>/parity_*.json` | RUNBOOK 3.5 | no |

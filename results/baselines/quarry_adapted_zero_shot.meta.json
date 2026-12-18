@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "9ba76ffb7e9b512a1d8bb1587195b9c0b7a76f70",
+    "git_dirty": false,
+    "config_hash": "32495a724e569460aec402a58cc3d0db84a6c92245aa1be4217db4396b9c8df2",
+    "seed": 42,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T14:29:15+00:00"
+  },
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "shots": 0,
+    "shot_file": null,
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 42,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 13,
+  "n_empty_sql": 0,
+  "generation_seconds": 6.2,
+  "shots": [],
+  "replies": [
+    {
+      "id": "s01",
+      "raw": "SELECT AVG(total_amount) AS average_total, MIN(total_amount) AS min_total, MAX(total_amount) AS max_total FROM orders WHERE country = 'France'"
+    },
+    {
+      "id": "s02",
+      "raw": "SELECT p.sku, p.name, p.unit_price FROM products p JOIN order_items oi ON p.product_id = oi.product_id WHERE oi.quantity > 0 AND oi.status = 'active' ORDER BY p.unit_price DESC LIMIT 10"
+    },
+    {
+      "id": "s03",
+      "raw": "SELECT T2.name FROM products AS T1 INNER JOIN orders AS T2 ON T1.product_id = T2.product_id WHERE T2.channel != 'marketplace'"
+    },
+    {
+      "id": "s04",
+      "raw": "SELECT DISTINCT T1.country FROM customers AS T1 INNER JOIN orders AS T2 ON T1.customer_id = T2.customer_id WHERE T2.status = 'active' AND T1.signup_date BETWEEN '2024-01-01' AND '2025-12-31'"
+    },
+    {
+      "id": "s05",
+      "raw": "SELECT AVG(p.amount) AS average_order_total, s.carrier FROM orders o JOIN shipments s ON o.order_id = s.order_id GROUP BY s.carrier ORDER BY AVG(o.amount) DESC LIMIT 1"
+    },
+    {
+      "id": "s06",
+      "raw": "SELECT T2.city, COUNT(T1.customer_id) FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T2.city HAVING COUNT(T1.customer_id) >= 40"
+    },
+    {
+      "id": "s07",
+      "raw": "SELECT COUNT(T1.customer_id) FROM orders AS T1 INNER JOIN order_items AS T2 ON T1.order_id = T2.order_id WHERE T1.channel = 'mobile' AND T2.method != 'web'"
+    },
+    {
+      "id": "b01",
+      "raw": "SELECT T2.department_name, AVG(T3.gross_margin_percentage) AS average_gross_margin_percentage\nFROM categories AS T1\nJOIN products AS T2 ON T1.category_id = T2.category_id\nJOIN order_items AS T3 ON T2.product_id = T3.product_id\nWHERE T3.is_active = 1\nGROUP BY T2.department_name"
+    },
+    {
+      "id": "b02",
+      "raw": "SELECT COUNT(T1.order_id) AS late_deliveries, CAST(SUM(CASE WHEN T2.status = 'Late' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.order_id) FROM orders AS T1 INNER JOIN order_items AS T2 ON T1.order_id = T2.order_id WHERE YEAR(T1.order_date) = 2025"
+    },
+    {
+      "id": "b03",
+      "raw": "SELECT COUNT(T1.customer_id) AS vip_customers, T2.segment FROM customers AS T1 JOIN segments AS T2 ON T1.segment = T2.segment GROUP BY T2.segment"
+    },
+    {
+      "id": "b04",
+      "raw": "SELECT p.method, COUNT(p.payment_id) AS payment_count, CAST(SUM(CASE WHEN p.status = 'success' THEN 1 ELSE 0 END) AS REAL) / payment_count * 100 AS success_rate\nFROM payments p\nJOIN orders o ON p.order_id = o.order_id\nWHERE YEAR(o.order_date) = 2025\nGROUP BY p.method"
+    },
+    {
+      "id": "b05",
+      "raw": "SELECT COUNT(customer_id) FROM customers WHERE marketing_opt_in = FALSE"
+    },
+    {
+      "id": "b06",
+      "raw": "SELECT c.country FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'revenue' AND YEAR(o.order_date) = 2025 GROUP BY c.country ORDER BY AVG(o.discount_amount) DESC LIMIT 3"
+    }
+  ]
+}

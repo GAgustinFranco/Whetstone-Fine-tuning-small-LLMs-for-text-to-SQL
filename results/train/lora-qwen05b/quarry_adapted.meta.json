@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "bdcdaafab9bc03ab41382315b2c1b86f3dd6b686",
+    "git_dirty": true,
+    "config_hash": "1c7f75a4156bb1ed42ad67764acef49f3ef1ff2928b54a5865ec95b89efc93f3",
+    "seed": 42,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T16:56:49+00:00"
+  },
+  "settings": {
+    "model": "outputs/lora-qwen05b/adapter",
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "shots": 0,
+    "shot_file": null,
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 42,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 13,
+  "n_empty_sql": 0,
+  "generation_seconds": 13.9,
+  "shots": [],
+  "replies": [
+    {
+      "id": "s01",
+      "raw": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_total, MIN(o.total_amount) AS min_total, MAX(o.total_amount) AS max_total FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'France'"
+    },
+    {
+      "id": "s02",
+      "raw": "SELECT sku , name , unit_price FROM products WHERE is_active = true ORDER BY unit_price DESC LIMIT 10"
+    },
+    {
+      "id": "s03",
+      "raw": "SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items WHERE channel = 'marketplace')"
+    },
+    {
+      "id": "s04",
+      "raw": "SELECT DISTINCT country FROM customers WHERE segment = 'business' AND signup_date >= '2024-01-01' AND signup_date < '2025-01-01' INTERSECT SELECT DISTINCT country FROM customers WHERE segment = 'business' AND signup_date >= '2025-01-01' AND signup_date < '2026-01-01'"
+    },
+    {
+      "id": "s05",
+      "raw": "SELECT carrier, AVG(total_amount) AS avg_total FROM orders AS o JOIN shipments AS s ON o.order_id = s.order_id GROUP BY carrier ORDER BY avg_total DESC LIMIT 1"
+    },
+    {
+      "id": "s06",
+      "raw": "SELECT city, COUNT(*) AS customers FROM customers GROUP BY city HAVING COUNT(*) >= 40"
+    },
+    {
+      "id": "s07",
+      "raw": "SELECT COUNT(*) AS customers FROM orders WHERE channel = 'mobile' AND status NOT IN ('cancelled', 'refunded')"
+    },
+    {
+      "id": "b01",
+      "raw": "SELECT cat.name AS department, ROUND(avg(100.0 * (p.unit_price - p.unit_cost)) OVER (PARTITION BY cat.category_id ORDER BY cat.category_id), 2) AS avg_gross_margin FROM categories AS cat JOIN products AS p ON p.category_id = cat.category_id WHERE p.is_active GROUP BY cat.category_id, cat.name"
+    },
+    {
+      "id": "b02",
+      "raw": "SELECT ROUND(COUNT(*) FILTER (WHERE o.status = 'cancelled') / NULLIF(COUNT(*), 0), 2) AS late_deliveries, 100.0 * COUNT(*) FILTER (WHERE o.status = 'cancelled') / NULLIF(COUNT(*), 0) / 2025 AS late_delivery_share_pct FROM orders AS o WHERE o.shipped_at < o.delivered_at AND o.shipped_date >= '2025-01-01' AND o.shipped_date < '2026-01-01'"
+    },
+    {
+      "id": "b03",
+      "raw": "SELECT segment, COUNT(*) AS customers FROM customers WHERE segment = 'VIP' GROUP BY segment"
+    },
+    {
+      "id": "b04",
+      "raw": "SELECT method, ROUND(100.0 * COUNT(*) FILTER (WHERE o.status = 'success') / NULLIF(COUNT(*), 0), 2) AS success_rate FROM payments AS p JOIN orders AS o ON o.order_id = p.order_id WHERE p.status NOT IN ('cancelled', 'refunded') AND p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method"
+    },
+    {
+      "id": "b05",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE marketing_opt_in = false AND signup_date < date('now', '-30 days')"
+    },
+    {
+      "id": "b06",
+      "raw": "WITH avg_discount AS (SELECT cd.customer_id, AVG(cd.discount_amount) AS avg_discount FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' AND cat.name = 'revenue' GROUP BY cd.customer_id) SELECT customer_id, avg_discount FROM avg_discount ORDER BY avg_discount DESC, customer_id LIMIT 3"
+    }
+  ]
+}

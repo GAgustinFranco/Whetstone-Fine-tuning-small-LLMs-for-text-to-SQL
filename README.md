@@ -8,11 +8,12 @@ and paired tests, against zero-shot prompting, few-shot prompting and
 [Quarry](https://github.com/GAgustinFranco/Quarry-Safe-text-to-SQL-analytics-agent)'s
 retrieval + repair agent.
 
-**Status:** the code, tests, configs and GPU runbook for every stage are done. **No Whetstone
-GPU results are committed yet.** The committed results are the Quarry leakage audit and two
-reference runs copied from Quarry (hosted models inside its agent). Every number in this README
-and in [docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`, so the tables
-below say "not run yet" until the runs are committed. The full plan is in
+**Status:** the code, tests, configs and GPU runbook for every stage are done. Committed GPU
+results: base-model baselines and the LoRA/QLoRA runs (RUNBOOK 3.1-3.2), plus the Quarry leakage
+audit and two reference runs copied from Quarry. Sweeps, error analysis, GGUF export, the Quarry
+runs of the base and fine-tuned model and DPO are not run yet. Every number in this README and in
+[docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
+"not run yet". The full plan is in
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## The problem
@@ -76,15 +77,50 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 
 | System | Harness | Items | Seeds / reps | EX % [CI] | Valid SQL % [CI] | Latency | Tokens / item | GPU cost | Serving footprint | Complexity |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Base, zero-shot | Whetstone | - | - | not run yet | - | - | - | - | none | - | lowest: one prompt template |
-| Base, few-shot (3 demos) | Whetstone | - | - | not run yet | - | - | - | - | none | - | low: + demo pool and leakage filter |
+| Base, zero-shot | Whetstone | 113 | 1 | 15.0 [8.8, 22.1] | 41.6 [32.7, 50.4] | 0.38 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | lowest: one prompt template |
+| Base, few-shot (3 demos) | Whetstone | 113 | 3 | 21.5 [15.0, 29.2] | 50.7 [43.4, 58.7] | 0.51 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | low: + demo pool and leakage filter |
 | Base + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | none | - | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
-| Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | - | - | not run yet | - | - | - | - | not recorded yet | - | medium: data pipeline, GPU training, adapter/GGUF export |
-| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | not recorded yet | - | highest: training pipeline + Quarry agent |
+| Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | 113 | 1 | 33.6 [24.8, 43.4] | 76.1 [68.1, 83.2] | 0.68 s/item (batched) | not measured | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | transformers, unquantized (outputs/lora-qwen05b/adapter) | medium: data pipeline, GPU training, adapter/GGUF export |
+| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | - | highest: training pipeline + Quarry agent |
 
-Not run yet (expected files): `results/baselines/quarry_gold_zero_shot.json`, `results/baselines/quarry_adapted_zero_shot.json`, `results/baselines/quarry_gold_few_shot.json`, `results/baselines/quarry_adapted_few_shot.json`, `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/train/lora-qwen05b/quarry_gold.json`, `results/train/lora-qwen05b/quarry_adapted.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+
+![Main comparison by harness](docs/figures/comparison.png)
 
 Paired differences, findings and the Quarry grid are in docs/REPORT.md.
+
+**Execution accuracy** (mean over seeds; percentile bootstrap over items).
+
+| Eval set | System | n | Seeds | EX % [95% CI] | Seed std | Valid SQL % [95% CI] |
+|---|---|---|---|---|---|---|
+| quarry_gold | zero_shot | 100 | 42 | 17.0 [10.0, 25.0] | - | 45.0 [36.0, 54.0] |
+| quarry_gold | few_shot | 100 | 1, 2, 3 | 23.7 [16.0, 31.3] | 2.3 | 51.3 [42.7, 59.7] |
+| quarry_gold | lora-qwen05b | 100 | 42 | 35.0 [26.0, 46.0] | - | 78.0 [69.0, 86.0] |
+| quarry_gold | qlora-qwen05b | 100 | 42 | 34.0 [25.0, 44.0] | - | 76.0 [67.0, 84.0] |
+| quarry_adapted | zero_shot | 13 | 42 | 0.0 [0.0, 0.0] | - | 15.4 [0.0, 38.5] |
+| quarry_adapted | few_shot | 13 | 1, 2, 3 | 5.1 [0.0, 12.8] | 4.4 | 46.2 [25.6, 64.1] |
+| quarry_adapted | lora-qwen05b | 13 | 42 | 23.1 [0.0, 46.2] | - | 61.5 [38.5, 84.6] |
+| quarry_adapted | qlora-qwen05b | 13 | 42 | 23.1 [0.0, 46.2] | - | 61.5 [38.5, 84.6] |
+| spider_dev | zero_shot | 1034 | 42 | 44.0 [41.0, 47.3] | - | 61.3 [58.4, 64.3] |
+| spider_dev | few_shot | 1034 | 1, 2, 3 | 45.7 [43.2, 48.4] | 3.5 | 66.5 [64.2, 69.1] |
+| spider_dev | lora-qwen05b | 1034 | 42 | 57.6 [54.4, 60.7] | - | 75.1 [72.3, 77.6] |
+| spider_dev | qlora-qwen05b | 1034 | 42 | 54.9 [51.8, 57.9] | - | 73.0 [70.1, 75.6] |
+
+![Execution accuracy with CIs](docs/figures/accuracy.png)
+
+**Paired difference vs zero-shot** (same items; a CI that includes 0 means the gap is not significant).
+
+| Eval set | Comparison | Paired items | Δ EX pp [95% CI] | Significant |
+|---|---|---|---|---|
+| quarry_gold | few_shot - zero_shot | 100 | +6.7 [+2.3, +12.0] | yes |
+| quarry_gold | lora-qwen05b - zero_shot | 100 | +18.0 [+10.0, +28.0] | yes |
+| quarry_gold | qlora-qwen05b - zero_shot | 100 | +17.0 [+10.0, +26.0] | yes |
+| quarry_adapted | few_shot - zero_shot | 13 | +5.1 [+0.0, +12.8] | no (CI includes 0) |
+| quarry_adapted | lora-qwen05b - zero_shot | 13 | +23.1 [+0.0, +46.2] | no (CI includes 0) |
+| quarry_adapted | qlora-qwen05b - zero_shot | 13 | +23.1 [+0.0, +46.2] | no (CI includes 0) |
+| spider_dev | few_shot - zero_shot | 1034 | +1.7 [-0.6, +4.0] | no (CI includes 0) |
+| spider_dev | lora-qwen05b - zero_shot | 1034 | +13.6 [+10.5, +16.3] | yes |
+| spider_dev | qlora-qwen05b - zero_shot | 1034 | +10.9 [+7.8, +13.6] | yes |
 
 Error analysis and checks (T11) are in docs/REPORT.md.
 <!-- report:summary:end -->

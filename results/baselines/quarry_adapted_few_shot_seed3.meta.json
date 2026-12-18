@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "9ba76ffb7e9b512a1d8bb1587195b9c0b7a76f70",
+    "git_dirty": false,
+    "config_hash": "333d0fadc9992f4739b4439fa886435fa7c451d3c956c7ec4d63e7b08a520c4c",
+    "seed": 3,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T14:30:15+00:00"
+  },
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "shots": 3,
+    "shot_file": "data/processed/quarry/quarry_domain.jsonl",
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 3,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 13,
+  "n_empty_sql": 0,
+  "generation_seconds": 10.5,
+  "shots": [
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "How many customers in United Kingdom have more than 1000 USD of lifetime revenue?"
+    },
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "What is the average order value for business customers in Spain, excluding cancelled and refunded orders?"
+    },
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "List the id and name of Women's Clothing products that were ordered in 2025 but not in 2024."
+    }
+  ],
+  "replies": [
+    {
+      "id": "s01",
+      "raw": "SELECT AVG(o.total_amount) AS avg_order_total, MIN(o.total_amount) AS min_order_total, MAX(o.total_amount) AS max_order_total FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'France'"
+    },
+    {
+      "id": "s02",
+      "raw": "SELECT p.sku, p.name, p.unit_price FROM products AS p JOIN order_items AS oi ON p.product_id = oi.product_id JOIN orders AS o ON oi.order_id = o.order_id WHERE p.is_active = TRUE ORDER BY p.unit_price DESC LIMIT 10"
+    },
+    {
+      "id": "s03",
+      "raw": "SELECT DISTINCT p.name FROM products AS p JOIN order_items AS oi ON p.product_id = oi.product_id JOIN orders AS o ON oi.order_id = o.order_id WHERE o.channel != 'marketplace'"
+    },
+    {
+      "id": "s04",
+      "raw": "SELECT DISTINCT c.country FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE c.segment = 'business' AND o.signup_date BETWEEN '2024-01-01' AND '2025-01-01'"
+    },
+    {
+      "id": "s05",
+      "raw": "SELECT c.carrier, AVG(o.total_amount) AS avg_order_total FROM orders AS o JOIN shipments AS s ON o.order_id = s.order_id JOIN customers AS c ON s.customer_id = c.customer_id GROUP BY c.carrier ORDER BY avg_order_total DESC LIMIT 1"
+    },
+    {
+      "id": "s06",
+      "raw": "SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*) >= 40"
+    },
+    {
+      "id": "s07",
+      "raw": "SELECT COUNT(DISTINCT c.customer_id) FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id JOIN order_items AS oi ON o.order_id = oi.order_id JOIN payments AS p ON oi.order_id = p.order_id WHERE p.channel = 'mobile' AND p.status NOT IN ('cancelled', 'refunded') EXCEPT SELECT COUNT(DISTINCT c.customer_id) FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id JOIN order_items AS oi ON o.order_id = oi.order_id JOIN payments AS p ON oi.order_id = p.order_id WHERE p.channel = 'web'"
+    },
+    {
+      "id": "b01",
+      "raw": "SELECT c.department_name, AVG(pg.gross_margin_percentage) AS avg_gross_margin_percentage FROM categories AS c JOIN products AS p ON c.category_id = p.category_id JOIN order_items AS oi ON p.product_id = oi.product_id JOIN payments AS pg ON oi.payment_id = pg.payment_id WHERE p.is_active = TRUE GROUP BY c.department_name"
+    },
+    {
+      "id": "b02",
+      "raw": "SELECT COUNT(DISTINCT o.order_id) AS late_deliveries, CAST(SUM(CASE WHEN o.paid_at < o.order_date THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT o.order_id) AS late_percentage FROM orders AS o WHERE o.order_date >= '2025-01-01'"
+    },
+    {
+      "id": "b03",
+      "raw": "SELECT segment, COUNT(customer_id) AS vip_customers FROM customers WHERE segment = 'VIP' GROUP BY segment"
+    },
+    {
+      "id": "b04",
+      "raw": "SELECT p.method, CAST(SUM(CASE WHEN o.payment_status = 'success' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) AS success_rate FROM orders AS o JOIN payments AS p ON o.payment_id = p.payment_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY p.method"
+    },
+    {
+      "id": "b05",
+      "raw": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE marketing_opt_in = FALSE"
+    },
+    {
+      "id": "b06",
+      "raw": "SELECT c.first_name, c.last_name, AVG(p.discount_amount) AS avg_discount_rate FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id JOIN order_items AS oi ON o.order_id = oi.order_id JOIN products AS p ON oi.product_id = p.product_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY c.customer_id ORDER BY avg_discount_rate DESC LIMIT 3"
+    }
+  ]
+}
