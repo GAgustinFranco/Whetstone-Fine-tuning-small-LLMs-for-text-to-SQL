@@ -124,3 +124,12 @@ interview question with a short answer.
   create a Gradio Space, so the precomputed tab carries the demo when quota runs out.
 - Q: How do you avoid a cherry-picked demo? A: Sample a fixed number per outcome with a seed and
   show the true counts of every outcome and the CIs next to the examples.
+
+
+## T16 — Preference tuning with execution feedback (DPO)
+- Concepts: DPO (sigmoid loss on log-ratio margins vs a frozen reference, beta = KL strength);
+  on-policy pairs from SFT samples labelled by execution; reference = frozen copy of the adapter.
+- Trade-off: pairs need a mixed prompt (some right, some wrong samples), so easy and hopeless
+  prompts are wasted GPU time; more samples per prompt yield more pairs but cost linearly more.
+- Q: Why not just do more SFT on the correct samples? A: SFT only pushes up good outputs; DPO
+  also pushes down the model's own typical mistakes (wrong joins, invalid SQL) relative to SFT.

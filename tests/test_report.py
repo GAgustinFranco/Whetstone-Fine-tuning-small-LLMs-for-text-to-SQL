@@ -384,3 +384,21 @@ def test_invalid_quarry_report_is_rejected(tmp_path: Path) -> None:
     path.write_text('{"meta": {}}', encoding="utf-8")
     with pytest.raises(ValueError, match="not a Quarry harness report"):
         discover_quarry(tmp_path)
+
+
+def test_dpo_run_is_compared_with_its_sft_run(tmp_path: Path, synthetic_results: Path) -> None:
+    run = synthetic_results / "train" / "dpo-synthetic"
+    _write_train(run)
+    metrics = json.loads((run / "train_metrics.json").read_text(encoding="utf-8"))
+    metrics["settings"] = {"dpo": {"sft_run": "lora-synthetic"}}
+    metrics["n_train_pairs"] = 123
+    (run / "train_metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
+    _write_eval(run / "quarry_gold.json", 30, {42: set(range(24))})
+    readme, report, _ = _run(tmp_path, synthetic_results)
+    full = report.read_text(encoding="utf-8")
+    # Synthetic: 24/30 vs 27/30 on the same items -> -10.0 pp.
+    assert "| quarry_gold | dpo-synthetic - lora-synthetic | 123 | 30 | -10.0 [" in full
+    assert "| dpo-synthetic | dpo | 30 |" in full
+    assert "Preference tuning (T16, DPO vs SFT) is in docs/REPORT.md." in readme.read_text(
+        encoding="utf-8"
+    )

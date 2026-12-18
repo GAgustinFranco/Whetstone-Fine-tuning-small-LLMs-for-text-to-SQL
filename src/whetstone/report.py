@@ -9,6 +9,7 @@ Reads only real result files written by the T05/T08 commands (RUNBOOK 3.1 and 3.
 - ``results/baselines/<eval_set>_<system>.json``: T05 metrics, e.g. ``quarry_gold_few_shot.json``
 - ``results/train/<run_name>/<eval_set>.json``: T05 metrics of a trained adapter
 - ``results/train/<run_name>/train_metrics.json``: T08 training summary with ``log_history``
+  (a T16 DPO run has a ``settings.dpo`` section naming the SFT run it is compared with)
 - ``results/sweeps/<sweep>/sweep.json`` + ``<run>/{<eval>.json,train_metrics.json}``: T10 sweeps
 - ``results/analysis/{taxonomy,overfitting,forgetting,leakage_<name>}.json``: T11 analysis
 - ``results/quarry/<model>/<variant>/execution_accuracy.json``: Quarry harness reports (T13,
@@ -338,9 +339,44 @@ def difference_table(evals: list[EvalEntry]) -> str | None:
     return _table([*header, "Significant"], rows)
 
 
+def preference_table(evals: list[EvalEntry], trains: list[TrainEntry]) -> str | None:
+    """Paired EX difference of each DPO run (T16) against the SFT run it started from."""
+    rows = []
+    for t in trains:
+        dpo = t.data.get("settings", {}).get("dpo")
+        if not isinstance(dpo, dict):
+            continue
+        sft = str(dpo.get("sft_run"))
+        for eval_set, entries in _by_set(evals).items():
+            mine = next((e for e in entries if e.system == t.run), None)
+            ref = next((e for e in entries if e.system == sft), None)
+            if mine is None or ref is None:
+                continue
+            mean, low, high, n = paired_difference(mine, ref)
+            significant = "yes" if low > 0 or high < 0 else "no (CI includes 0)"
+            rows.append(
+                [
+                    eval_set,
+                    f"{t.run} - {sft}",
+                    str(t.data.get("n_train_pairs", "?")),
+                    str(n),
+                    f"{100 * mean:+.1f} [{100 * low:+.1f}, {100 * high:+.1f}]",
+                    significant,
+                ]
+            )
+    if not rows:
+        return None
+    header = ["Eval set", "Comparison", "Train pairs", "Paired items"]
+    return _table([*header, f"Δ EX pp [{_confidence(evals)} CI]", "Significant"], rows)
+
+
 def _final(history: list[dict[str, Any]], key: str) -> dict[str, Any] | None:
     hits = [h for h in history if key in h]
     return hits[-1] if hits else None
+
+
+def _method(settings: dict[str, Any]) -> str:
+    return "dpo" if "dpo" in settings else str(settings.get("train", {}).get("method", "?"))
 
 
 def training_table(trains: list[TrainEntry]) -> str:
@@ -355,7 +391,7 @@ def training_table(trains: list[TrainEntry]) -> str:
         rows.append(
             [
                 t.run,
-                str(d.get("settings", {}).get("train", {}).get("method", "?")),
+                _method(d.get("settings", {})),
                 str(d.get("global_step", "?")),
                 "n/a" if runtime is None else f"{runtime / 60:.1f}",
                 "n/a" if peak is None else f"{peak:.2f}",
@@ -600,6 +636,8 @@ def plot_training(trains: list[TrainEntry], path: Path) -> bool:
     """Train and eval loss by step, one line per run; False without any logged loss."""
     series = []
     for t in trains:
+        if _method(t.data.get("settings", {})) == "dpo":
+            continue  # the DPO loss is a preference loss, not on the same scale
         history = t.data["log_history"]
         train = [(h["step"], h["loss"]) for h in history if "loss" in h and "step" in h]
         val = [(h["step"], h["eval_loss"]) for h in history if "eval_loss" in h and "step" in h]
@@ -1164,6 +1202,9 @@ def build(
         diff = difference_table(evals)
         if diff:
             sections["difference"] = diff
+    preference = preference_table(evals, trains)
+    if preference:
+        sections["preference"] = preference
     if trains:
         sections["training"] = training_table(trains)
         plot_training(trains, figures_dir / "training_curves.png")
@@ -1202,6 +1243,18 @@ def render(sections: dict[str, str], figures_dir: Path, prefix: str, *, full: bo
     if "difference" in sections:
         out += ["**Paired difference vs zero-shot** (same items; a CI that includes 0 means the "
                 "gap is not significant).", "", sections["difference"], ""]  # fmt: skip
+    if full and "preference" in sections:
+        out += [
+            "**Preference tuning (T16): DPO vs SFT** (DPO continues the SFT adapter on pairs of "
+            "its own sampled candidates, one that executes to the gold result and one that does "
+            "not; one training seed; paired bootstrap over items, a CI that includes 0 means "
+            "the gap is not significant).",
+            "",
+            sections["preference"],
+            "",
+        ]
+    elif "preference" in sections:
+        out += ["Preference tuning (T16, DPO vs SFT) is in docs/REPORT.md.", ""]
     if full and "difficulty" in sections:
         out += ["**By difficulty** (Quarry labels).", "", sections["difficulty"], ""]
         if "by_difficulty.png" in has:
