@@ -157,3 +157,10 @@ interview question with a short answer.
   of BM25-only retrieval for every model.
 - Q: Can you compare your model with runs you did not make? A: Only on the same items, harness
   and agent, with the differences (code version, latency source) stated next to the result.
+
+## Results integration — Colab notebook
+- Concepts: idempotent pipeline steps (skip when the `.meta.json` written last exists) make
+  "Run all" safe to repeat after a disconnect; outputs on Drive outlive the VM.
+- Trade-off: one notebook for 3.1 + 3.2 is simple to run, but may need several sessions.
+- Q: How do you make a long job survive preemption? A: Persist checkpoints and finished outputs
+  off the VM, mark completion atomically (write the marker last), and resume by skipping done work.

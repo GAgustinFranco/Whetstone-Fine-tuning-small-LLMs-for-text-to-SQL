@@ -73,6 +73,10 @@ Quarry's eval sets need PostgreSQL, so the cells install one on the VM and rebui
 DB and the T04 domain data exactly as locally (deterministic generators). Run each cell in
 order; `%%bash` cells work on Colab and Kaggle.
 
+Shortcut (Colab): `notebooks/colab_baselines_lora.ipynb` runs sections 2, 3.1 and 3.2 with
+"Run all", keeps outputs on Drive, skips finished steps after a disconnect and downloads
+`whetstone_results.zip` (`results/baselines/` + `results/train/`) at the end.
+
 ```bash
 %%bash
 # PostgreSQL on the VM (port 5432), seeded with Quarry's data; then T04 domain data (few-shot pool).
