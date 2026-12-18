@@ -39,6 +39,10 @@ Checked on PyPI on 2026-12-16; versions are pinned in `uv.lock`.
 Reporting (T09): matplotlib 3.11.2, Matplotlib License (PSF-based, permissive; checked on PyPI
 on 2026-12-16). Figures only, Agg backend; pulls in pillow, numpy, kiwisolver and friends.
 
+Error analysis (T11): sqlglot 30.41.0, MIT (checked on PyPI on 2026-12-17), SQL parsing only.
+`data/general_check.json` (forgetting check) is authored for this project: 40 short questions
+with factual answers, no third-party source, released with the repository.
+
 ## Chosen combination and adapter license
 
 Qwen2.5-Coder-0.5B-Instruct (Apache-2.0) fine-tuned on Spider train (CC BY-SA 4.0) plus our own
@@ -105,3 +109,9 @@ Run on 2026-12-16 (`data/processed/quarry/stats.json`, no paraphrasing): 616 can
 0 removed as contaminated, 616/616 executed without error, 27 empty results dropped,
 405 kept = 135 easy / 135 medium / 135 hard (hard is the smallest pool), 542-740 tokens per
 record under the Qwen2.5-Coder chat template.
+
+Leakage audit (T11, `results/analysis/leakage_quarry.json`, run locally on 2026-12-17 on the
+files above): 405 training records vs 113 eval items (gold + adapted): 0 question exact, 0
+question fuzzy, 0 SQL exact; shared database `quarry_ecommerce` by design; 1 SQL-skeleton
+overlap (`q034`: orders per channel in a date range, the same template as training items with
+other periods). Not a leak by the rules above, but `q034` is in-template for the model.

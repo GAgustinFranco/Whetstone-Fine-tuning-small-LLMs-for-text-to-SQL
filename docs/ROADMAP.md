@@ -84,7 +84,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: sweep runner skips completed runs and resumes; the maintainer's sweep results are
     committed and summarized by T09 scripts.
 
-- [ ] **T11 [core] Error analysis and checks**
+- [x] **T11 [core] Error analysis and checks**
   - Goal: failure taxonomy (wrong joins, aggregation, date logic, hallucinated columns),
     overfitting diagnosis from curves, catastrophic-forgetting sanity check on a small
     general-capability set, leakage audit.

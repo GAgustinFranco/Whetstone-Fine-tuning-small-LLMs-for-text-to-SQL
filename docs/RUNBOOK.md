@@ -255,6 +255,45 @@ Bring back the whole `results/sweeps/t10/` folder (`sweep.json`, and per run
 are fine: the report summarizes the runs that exist. Never bring back `outputs/sweeps/`
 (adapters and predictions).
 
+### 3.4 Error analysis and checks (T11)
+
+Taxonomy, overfitting diagnosis and leakage audit run on CPU from files already in the repo
+plus the eval/training data; only the forgetting check loads models. Run on the GPU VM after
+3.1 and 3.2 (the data cells of 3.1 must have run in this session, and `results/` must hold the
+metrics files brought back or produced in this session).
+
+```bash
+%%bash
+A="uv run python -m whetstone.analysis"
+SP=data/raw/spider/spider_data
+# Failure taxonomy of every metrics file in results/baselines/ and results/train/<run>/.
+$A taxonomy --eval-file quarry_gold=data/external/quarry/text_to_sql_gold.json \
+  --eval-file quarry_adapted=data/external/quarry/text_to_sql_adapted.json \
+  --eval-file spider_dev=$SP/dev.json
+# Overfitting diagnosis of every train_metrics.json (T08 runs and T10 sweep runs).
+$A overfitting
+# Leakage audits: Spider training splits vs Spider dev, and Quarry-domain data vs Quarry's eval
+# sets (same database by design, so it is declared expected).
+$A leakage --name spider --train data/processed/spider/train.jsonl data/processed/spider/val.jsonl \
+  --eval $SP/dev.json
+$A leakage --name quarry --train data/processed/quarry/quarry_domain.jsonl \
+  --eval data/external/quarry/text_to_sql_gold.json data/external/quarry/text_to_sql_adapted.json \
+  --expected-shared-db quarry_ecommerce
+# Catastrophic forgetting: base model first, then each adapter (40 short general questions,
+# greedy, 64 new tokens; a few minutes on a T4). RUN as in 3.2.
+export CUDA_VISIBLE_DEVICES=0
+$A forgetting --model Qwen/Qwen2.5-Coder-0.5B-Instruct \
+  --model outputs/lora-qwen05b/adapter --model outputs/qlora-qwen05b/adapter
+ls -l results/analysis
+```
+
+Bring back `results/analysis/` (`taxonomy.json`, `overfitting.json`, `leakage_spider.json`,
+`leakage_quarry.json`, `forgetting.json`) into the repo at the same path, then run
+`uv run python -m whetstone.report` locally. If an adapter is missing (e.g. QLoRA not trained),
+drop its `--model`. If the taxonomy skips a file, the message names the eval file to pass.
+Read `forgetting.json` replies by hand before trusting a drop: matching is lenient (the answer
+anywhere as a whole phrase), so a verbose but right reply counts, a wrong number never does.
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,
