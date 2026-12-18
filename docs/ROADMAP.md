@@ -131,9 +131,13 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     ZeroGPU, so the Space targets ZeroGPU. Deploy, live URL and the model card re-upload with
     `--space-url` come from the maintainer's run (RUNBOOK 3.7).
 
-- [ ] **T16 [opt] Preference tuning with execution feedback**
+- [x] **T16 [opt] Preference tuning with execution feedback**
   - Goal: build preference pairs (executes correctly vs not) and try DPO; compare with SFT.
   - Done when: DPO vs SFT results with CIs are reported, or the attempt is documented as dropped.
+  - Status: code (`whetstone.preference` pairs/train, `configs/dpo.yaml`), tests, the report's
+    "DPO vs SFT" paired-CI table and the runbook (RUNBOOK 3.8, with a budget check and a
+    documented "dropped" path) are done. Pairs, DPO training and the numbers come from the
+    maintainer's GPU run; no DPO result exists yet.
 
 - [ ] **T17 [core] Case study and report**
   - Goal: docs/REPORT.md with method, results (embedded figures and tables from docs/figures/),

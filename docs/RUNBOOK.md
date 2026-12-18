@@ -594,6 +594,111 @@ uv run hf upload <hf-user>/whetstone-sql-demo outputs/space . --repo-type space 
 Commit nothing from `outputs/space/` (it is rebuilt from `results/` and `space/`). If results
 change, re-run steps 2 and 5.
 
+### 3.8 Preference tuning with execution feedback: DPO vs SFT (T16, optional)
+
+`whetstone.preference` (config `configs/dpo.yaml`) runs in two GPU steps, then the usual
+evaluation:
+
+1. `pairs`: the SFT adapter from 3.2 samples 4 candidates (temperature 0.8, top-p 0.95) for each
+   of 2000 seeded **training** prompts (Spider train split + T04 Quarry-domain data) and 200
+   prompts of the held-out Spider training DBs (`val`). Every candidate and the gold SQL run on
+   the record's own training database. A prompt yields one pair when it has a candidate with the
+   gold result (chosen) and one with a wrong result or an error (rejected). Before sampling, every
+   prompt is checked against Spider dev/test and Quarry's eval sets (questions and databases),
+   and the run stops on any hit.
+2. `train`: TRL `DPOTrainer` (sigmoid loss, beta 0.1, LR 1e-5, effective batch 16 pairs, 1 epoch)
+   continues the SFT adapter; the reference policy is a frozen copy of the SFT adapter, so only
+   one 0.5B model is in memory. Checkpoints every 25 steps; re-running resumes.
+
+Prerequisites: sections 2 and 3.1's PostgreSQL + T04 and Spider + T03 cells have run in this
+session (same commit), and the SFT adapter is in `outputs/lora-qwen05b/adapter` (from Drive or
+the Kaggle input, or from the Hub as below).
+
+```python
+# Colab only: keep checkpoints AND sampled candidates on Drive (both resume across sessions).
+from google.colab import drive; drive.mount("/content/drive")
+!mkdir -p /content/drive/MyDrive/whetstone/outputs /content/drive/MyDrive/whetstone/preference
+!rm -rf outputs && ln -s /content/drive/MyDrive/whetstone/outputs outputs
+!mkdir -p data/processed && rm -rf data/processed/preference && ln -s /content/drive/MyDrive/whetstone/preference data/processed/preference
+```
+
+```bash
+%%bash
+export CUDA_VISIBLE_DEVICES=0                                   # Kaggle T4 x2: one GPU
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+# Only if the adapter is not already there (Hub repo from section 5 / 3.5):
+[ -f outputs/lora-qwen05b/adapter/adapter_config.json ] || \
+  uv run hf download <hf-user>/whetstone-sql-qwen05b --local-dir outputs/lora-qwen05b/adapter --exclude "gguf/*"
+# Measure first: one chunk of 64 prompts, then read the printed "chunk 0: 64 prompts in Ns".
+uv run python -m whetstone.preference pairs --config configs/dpo.yaml --split train --db-url $DB --max-chunks 1
+```
+
+**Budget check before going on** (planning rule: every step under 3 h, saved progress at least
+every 30 min). The train split has 32 chunks and val 4, so the sampling time is about 36 times
+the first chunk's time. A chunk is appended to `<split>_candidates.jsonl` as soon as it ends, so
+a disconnect loses at most one chunk. Sampling may span several sessions. If the projected time
+does not fit your quota, lower `pairs.max_train_prompts` in `configs/dpo.yaml`, delete
+`data/processed/preference/`, and start again: a changed config refuses to mix with old
+candidates. If it cannot fit at all, stop here and record T16 as dropped (see below).
+
+```bash
+%%bash
+export CUDA_VISIBLE_DEVICES=0
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+# Same commands in every session until both print their pair counts (done chunks are skipped).
+uv run python -m whetstone.preference pairs --config configs/dpo.yaml --split train --db-url $DB
+uv run python -m whetstone.preference pairs --config configs/dpo.yaml --split val --db-url $DB
+cat data/processed/preference/train_stats.json | head -40
+# DPO. Watch the progress bar's ETA during the first minutes (under 3 h, as in 3.2).
+uv run python -m whetstone.preference train --config configs/dpo.yaml
+```
+
+`train_stats.json` reports how many prompts gave a pair and why the others did not
+(`none_correct`: every candidate wrong; `no_incorrect`: no wrong candidate; `gold_error`). If
+there are very few training pairs (for example under 300), DPO has too little signal for this
+budget: record T16 as dropped with that file instead of training. If `train` would not finish
+within the session, set `dpo.max_steps` to fit and restart with `--no-resume`. After a
+disconnect, re-run the same command: it resumes from the newest checkpoint. If it runs out of
+memory, halve `dpo.batch_size` and double `dpo.grad_accum_steps`, or set
+`dpo.gradient_checkpointing: true`, then `--no-resume`.
+
+Evaluate the DPO adapter exactly like the SFT one (same prompts, same harness, seed label 42),
+so the report can pair the items:
+
+```bash
+%%bash
+RUN=dpo-qwen05b
+DB=postgresql://whetstone:whetstone@localhost:5432/ecommerce
+SP=data/raw/spider/spider_data
+O=outputs/$RUN/predictions
+R=results/train/$RUN
+P="uv run python -m whetstone.predict --config configs/base.yaml --model outputs/$RUN/adapter"
+E="uv run python -m whetstone.evaluate"
+for SET in gold adapted; do
+  EVAL=data/external/quarry/text_to_sql_$SET.json
+  $P --engine postgres --db-url $DB --eval-file $EVAL --out $O/quarry_$SET.jsonl
+  $E --engine postgres --db-url $DB --eval-file $EVAL --run 42 $O/quarry_$SET.jsonl --out $R/quarry_$SET.json
+done
+$P --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --out $O/spider_dev.jsonl
+$E --engine sqlite --database-dir $SP/database --eval-file $SP/dev.json --run 42 $O/spider_dev.jsonl --out $R/spider_dev.json
+cp outputs/$RUN/train_metrics.json outputs/$RUN/train_log.jsonl $O/*.meta.json $R/
+cp data/processed/preference/train_stats.json $R/pairs_train_stats.json
+cp data/processed/preference/val_stats.json $R/pairs_val_stats.json
+ls -l $R
+```
+
+Bring back the whole `results/train/dpo-qwen05b/` folder (`train_metrics.json`,
+`train_log.jsonl`, 3 metrics JSON, 3 `.meta.json`, 2 `pairs_*_stats.json`) into the repo at the
+same path. `results/train/lora-qwen05b/` (3.2) must be there too. Then, on your machine,
+`uv run python -m whetstone.report` adds the "DPO vs SFT" table: the paired EX difference per
+eval set with its CI, from those files only. Never bring back `outputs/dpo-qwen05b/`
+(checkpoints, adapter) or the candidate/pair JSONL files. Upload the DPO adapter to the Hub
+(section 5, e.g. `<hf-user>/whetstone-sql-qwen05b-dpo`) only if you want to publish it.
+
+**Dropped instead?** If the budget check or the pair counts say it does not fit, bring back only
+`data/processed/preference/train_stats.json` (if it exists) and the first chunk's printed time,
+and say so: the next session documents T16 as dropped in docs/REPORT.md with that reason.
+
 ## 4. Save outputs
 
 Every result JSON is written by `whetstone.metadata.write_result`, which embeds the git SHA,
