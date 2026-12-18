@@ -114,7 +114,7 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     reports, exports and comparisons come from the maintainer's local run. Import into Assay's
     database/UI waits on the proposed Assay change.
 
-- [ ] **T14 [core] The main comparison**
+- [x] **T14 [core] The main comparison**
   - Goal: base zero-shot vs few-shot vs retrieval + repair loop (Quarry) vs fine-tuned vs
     fine-tuned + retrieval + repair loop.
   - Done when: table with accuracy (CIs), valid-SQL rate, latency, token/GPU cost, hardware

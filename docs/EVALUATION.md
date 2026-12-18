@@ -163,6 +163,49 @@ with a new `RunTarget.EXTERNAL`. Text to add to that proposal (issue or PR descr
 > scores. Store `checks` as given, so metrics, compare and the CI gate work unchanged; Assay
 > needs no SQL execution check, because execution matching stays in the system under test.
 
+## Main comparison (T14, `whetstone.report`)
+
+Five configurations of the same base model on Quarry's eval items (`text_to_sql_gold` +
+`text_to_sql_adapted`, 113 items), generated into docs/REPORT.md and docs/figures/comparison.png
+by `uv run python -m whetstone.report` (RUNBOOK 3.6 step 6):
+
+| Configuration | Harness | Source file(s) |
+|---|---|---|
+| Base, zero-shot | Whetstone | `results/baselines/quarry_{gold,adapted}_zero_shot.json` |
+| Base, few-shot (3 demos) | Whetstone | `results/baselines/quarry_{gold,adapted}_few_shot.json` |
+| Base + Quarry agent | Quarry | `results/quarry/qwen05b-base/baseline/execution_accuracy.json` |
+| Fine-tuned, zero-shot | Whetstone | `results/train/<run>/quarry_{gold,adapted}.json` |
+| Fine-tuned + Quarry agent | Quarry | `results/quarry/whetstone-sql/baseline/execution_accuracy.json` |
+
+A row stays "not run yet" until all its files exist (gold and adapted together, so every
+Whetstone row has the same items as the Quarry rows). Names are flags of `whetstone.report`
+(`--finetuned-run`, `--quarry-base`, `--quarry-finetuned`).
+
+- **EX and valid SQL**: per-item mean over seeds (Whetstone) or repetitions (Quarry), mean and
+  percentile bootstrap CI over items (each file's bootstrap settings; Quarry files: 1000 samples,
+  95%, seed 0). Valid SQL is each harness's own definition: executed without a DB error
+  (Whetstone) or passed Quarry's validator and executed (Quarry).
+- **Paired differences** only within one harness, on shared item ids: few-shot vs zero-shot,
+  fine-tuned vs zero-shot, fine-tuned vs few-shot (Whetstone); fine-tuned vs base per Quarry
+  variant, and per model the repair loop (`baseline` vs `no_repair`), schema retrieval
+  (`baseline` vs `no_retrieval`) and Quarry's demos (`few_shot` vs `baseline`). There is no
+  Quarry variant without both retrieval and repair, so "RAG vs bare prompting" is answered by
+  those ablations, not by comparing a Quarry row with a Whetstone row. Assay's own comparisons
+  (`results/assay/compare_*.md`) are listed as a cross-check (its resamples and seed).
+- **Latency**: Whetstone: batched generation seconds per item on the eval machine, from each
+  predictions `.meta.json` (`generation_seconds / n_items`, summed over seeds); Quarry: p50 / p95
+  end-to-end agent time per question (every LLM call, retrieval, validation, repairs) from its
+  report. Different hardware and units: never compared across harnesses.
+- **Tokens / cost**: Quarry's recorded tokens per item and API cost (Ollama: 0). Whetstone does not
+  count tokens: "not measured". **GPU cost**: the fine-tuned run's `train_metrics.json` (runtime,
+  GPU, peak memory); inference GPU time is the latency above.
+- **Serving footprint**: from the files (Whetstone: unquantized transformers + the model id in
+  `.meta.json`; Quarry: provider, Ollama model and embedder from the report meta). **Complexity**
+  is a fixed description of the moving parts each configuration needs, not a measurement.
+- **Findings** are generated sentences from the paired table (significant or "not significant")
+  and from Quarry's stage counts (share of misses that are JSON-protocol failures); the written
+  answer in docs/REPORT.md may only restate them.
+
 ## Result JSON (schema_version 1)
 
 Written through `whetstone.metadata.write_result`; validated by `EvalResult` (pydantic).

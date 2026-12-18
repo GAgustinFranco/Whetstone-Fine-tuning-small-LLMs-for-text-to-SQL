@@ -14,9 +14,15 @@ from whetstone.evaluate import EvalCase, EvalSettings, QueryResult, Run, evaluat
 from whetstone.metadata import collect_metadata, write_result
 from whetstone.report import (
     NO_RESULTS,
+    QUARRY_BASE,
+    QUARRY_FINETUNED,
+    _pairs,
+    comparison_systems,
     discover,
+    discover_quarry,
     discover_sweeps,
     main,
+    pair_rows,
     paired_difference,
     replace_block,
 )
@@ -28,6 +34,8 @@ class FakeExecutor:
     """SQL ``good_<i>`` returns the gold rows of item i; anything else returns other rows."""
 
     def run(self, sql: str, db_id: str, max_rows: int | None = None) -> QueryResult:
+        if sql == "broken":
+            raise RuntimeError("synthetic syntax error")
         rows = [(sql.removeprefix("gold_").removeprefix("good_"),)]
         if not sql.startswith(("gold_", "good_")):
             rows = [("wrong",)]
@@ -37,28 +45,41 @@ class FakeExecutor:
         pass
 
 
-def _cases(n: int, quarry: bool) -> list[EvalCase]:
+def _cases(n: int, quarry: bool, prefix: str = "") -> list[EvalCase]:
     levels = ["easy", "medium", "hard"]
     return [
         EvalCase(
-            id=str(i),
+            id=f"{prefix}{i}",
             db_id="db",
             question=f"{SYNTHETIC} {i}",
-            sql=f"gold_{i}",
+            sql=f"gold_{prefix}{i}",
             difficulty=levels[i % 3] if quarry else "unknown",
         )
         for i in range(n)
     ]
 
 
-def _write_eval(path: Path, n: int, correct: dict[int, set[int]], quarry: bool = True) -> None:
-    """Synthetic metrics file: ``correct[seed]`` is the set of item indices predicted right."""
+def _write_eval(
+    path: Path,
+    n: int,
+    correct: dict[int, set[int]],
+    quarry: bool = True,
+    prefix: str = "",
+    invalid: set[int] | None = None,
+    source: str | None = None,
+) -> None:
+    """Synthetic metrics file: ``correct[seed]`` is the set of item indices predicted right;
+    ``invalid`` items get SQL that fails to execute; ``source`` names the predictions file."""
     settings = EvalSettings(eval_file=SYNTHETIC, engine="sqlite", bootstrap_samples=200)
+
+    def sql(i: int, ok: set[int]) -> str:
+        return f"good_{prefix}{i}" if i in ok else "broken" if i in (invalid or ()) else "bad"
+
     runs = [
-        Run(seed, {str(i): f"good_{i}" if i in ok else "bad" for i in range(n)})
+        Run(seed, {f"{prefix}{i}": sql(i, ok) for i in range(n)}, source)
         for seed, ok in correct.items()
     ]
-    result = evaluate(_cases(n, quarry), runs, FakeExecutor(), settings)
+    result = evaluate(_cases(n, quarry, prefix), runs, FakeExecutor(), settings)
     write_result(path, result.model_dump(mode="json"), collect_metadata(settings, 0))
 
 
@@ -226,3 +247,140 @@ def test_sweep_results_are_discovered_and_summarized(tmp_path: Path) -> None:
     # Without sweep results, the sweep figure is removed on the next run.
     _run(tmp_path, tmp_path / "empty")
     assert not (figures / "sweep_synthetic.png").exists()
+
+
+# --- main comparison (T14), SYNTHETIC fixtures ---------------------------------------------------
+
+IDS = [f"{p}{i}" for p in ("g", "a") for i in range(10)]  # synthetic "gold" + "adapted" ids
+
+
+def _quarry_report(path: Path, model: str, correct: int, json_fail: int = 0) -> None:
+    """A SYNTHETIC Quarry harness report (quarry_api.evals.harness layout): the first ``correct``
+    items match, the next ``json_fail`` lose the Understanding JSON, the rest answer wrongly."""
+    items = []
+    for k, item_id in enumerate(IDS):
+        ok, lost = k < correct, correct <= k < correct + json_fail
+        reason = None if ok else "invalid Understanding JSON: synthetic" if lost else "differs"
+        items.append({"id": item_id, "dataset": SYNTHETIC, "difficulty": "easy",
+                      "category": "x", "status": "error" if lost else "answered", "correct": ok,
+                      "valid_sql": not lost, "repairs": 0, "latency_ms": 100.0,
+                      "input_tokens": 100, "output_tokens": 20, "cost_usd": 0.0, "sql": None,
+                      "reason": reason})  # fmt: skip
+    n = len(items)
+    overall = {"items": n, "execution_accuracy": correct / n, "valid_sql_rate": 0.0,
+               "latency_ms_p50": 100.0, "latency_ms_p95": 250.0, "tokens_per_item": 120.0,
+               "cost_usd": 0.0}  # fmt: skip
+    meta = {"provider": "ollama", "model": f"{model}-quarry", "embedder": "synthetic-embedder",
+            "datasets": [SYNTHETIC], "items": n, "max_repairs": 3, "pending": 0}  # fmt: skip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"meta": meta, "overall": overall, "by_difficulty": {}, "items": items}
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _quarry_grid(results: Path) -> None:
+    q = results / "quarry"
+    _quarry_report(q / "qwen05b-base" / "baseline" / "execution_accuracy.json", "base", 6, 4)
+    _quarry_report(q / "whetstone-sql" / "baseline" / "execution_accuracy.json", "ft", 6)
+    _quarry_report(q / "whetstone-sql" / "no_repair" / "execution_accuracy.json", "ft", 2)
+    _quarry_report(q / "oracle" / "execution_accuracy.json", "oracle", 20)  # ignored: not a model
+    (q / "whetstone-sql-baseline").mkdir()
+    (q / "whetstone-sql-baseline" / "breakdown.json").write_text("{}", encoding="utf-8")
+
+
+@pytest.fixture
+def comparison_results(tmp_path: Path) -> Path:
+    results = tmp_path / "results"
+    base, run = results / "baselines", results / "train" / "lora-synthetic"
+    for s, prefix in (("gold", "g"), ("adapted", "a")):
+        source = f"outputs/baselines/quarry_{s}_zero_shot.jsonl"
+        _write_eval(base / f"quarry_{s}_zero_shot.json", 10, {42: {0, 1}}, prefix=prefix,
+                    invalid={9} if s == "gold" else None, source=source)  # fmt: skip
+        meta = {"generation_seconds": 5.0 if s == "gold" else 15.0, "n_items": 10,
+                "settings": {"model": "synthetic/model"}}  # fmt: skip
+        (base / f"quarry_{s}_zero_shot.meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        _write_eval(base / f"quarry_{s}_few_shot.json", 10, {1: set(range(3)), 2: set(range(5))},
+                    prefix=prefix)  # fmt: skip
+        _write_eval(run / f"quarry_{s}.json", 10, {42: set(range(9))}, prefix=prefix)
+    _write_train(run / "unused")  # the helper creates the folder; move its file up
+    (run / "unused" / "train_metrics.json").replace(run / "train_metrics.json")
+    (run / "unused").rmdir()
+    _quarry_grid(results)
+    return results
+
+
+def _run_comparison(tmp_path: Path, results: Path) -> tuple[str, str, Path]:
+    readme, report = _pages(tmp_path)
+    figures = tmp_path / "docs" / "figures"
+    args = ["--results-dir", str(results), "--figures-dir", str(figures), "--readme", str(readme)]
+    main([*args, "--report", str(report), "--finetuned-run", "lora-synthetic"])
+    return readme.read_text(encoding="utf-8"), report.read_text(encoding="utf-8"), figures
+
+
+def test_main_comparison_table_figure_and_findings(
+    tmp_path: Path, comparison_results: Path
+) -> None:
+    summary, full, figures = _run_comparison(tmp_path, comparison_results)
+    assert (figures / "comparison.png").read_bytes().startswith(b"\x89PNG")
+    # Whetstone rows: gold + adapted merged (20 items); 4/20 right, item g9 fails to execute.
+    assert "| Base, zero-shot | Whetstone | 20 | 1 | 20.0 [" in full
+    assert "| 95.0 [" in full
+    assert "| 1.00 s/item (batched) | not measured | none | transformers, unquantized " in full
+    assert "| Base, few-shot (3 demos) | Whetstone | 20 | 2 | 40.0 [" in full  # mean(6, 10)/20
+    assert "| Fine-tuned `lora-synthetic`, zero-shot | Whetstone | 20 | 1 | 90.0 [" in full
+    assert "training: 10.0 min on synthetic-gpu peak 5.50 GB (`lora-synthetic`)" in full
+    # Quarry rows: Quarry's own verdicts; latency and tokens as its report records them.
+    assert "| Base + Quarry agent (retrieval + repair) | Quarry | 20 | 1 | 30.0 [" in full
+    assert "p50 100 / p95 250 ms per question (agent) | 120 (API $0.0000 total)" in full
+    # Paired differences, within one harness only.
+    assert "| Fine-tuning: fine-tuned vs base zero-shot | Whetstone | 20 | +70.0 [" in full
+    inside = "Fine-tuning inside Quarry (`baseline`): `whetstone-sql` vs `qwen05b-base`"
+    assert f"| {inside} | Quarry | 20 | +0.0 [+0.0, +0.0] | 95% | no (CI includes 0) |" in full
+    assert (
+        "| Repair loop (`whetstone-sql`): `baseline` vs `no_repair` | Quarry | 20 | +20.0" in full
+    )
+    assert "**not significant**" in full
+    assert "4 of 14 misses are JSON-protocol failures" in full
+    # Grid: misses by stage (wrong result, JSON protocol, blocked/failed, other); oracle ignored.
+    assert "| qwen05b-base | baseline | 20 | 30.0 [" in full and "| 10 | 4 | 0 | 0 |" in full
+    assert "| oracle |" not in full
+    assert "Not run yet" not in full
+    # README: main table and figure only.
+    assert "Main comparison (T14)" in summary and "(docs/figures/comparison.png)" in summary
+    assert "Paired differences**" not in summary and "docs/REPORT.md" in summary
+
+
+def test_comparison_never_pairs_rows_across_harnesses(comparison_results: Path) -> None:
+    systems = comparison_systems(comparison_results, "lora-synthetic", QUARRY_BASE,
+                                 QUARRY_FINETUNED)  # fmt: skip
+    grid = discover_quarry(comparison_results)
+    assert sorted(grid) == [("qwen05b-base", "baseline"), ("whetstone-sql", "baseline"),
+                            ("whetstone-sql", "no_repair")]  # fmt: skip
+    rows = pair_rows(_pairs(systems, grid, QUARRY_BASE, QUARRY_FINETUNED))
+    assert [r[1] for r in rows] == ["Whetstone"] * 3 + ["Quarry"] * 2
+
+
+def test_partial_comparison_marks_missing_configurations(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    _quarry_grid(results)  # Quarry runs only: no Whetstone metrics yet
+    _, full, figures = _run_comparison(tmp_path, results)
+    assert "| Base, zero-shot | Whetstone | - | - | not run yet |" in full
+    assert "Not run yet (expected files): `" in full and "quarry_gold_zero_shot.json`" in full
+    assert "Fine-tuning: fine-tuned" not in full  # no Whetstone pair without its files
+    assert (figures / "comparison.png").is_file()
+
+
+def test_no_results_has_no_comparison(tmp_path: Path) -> None:
+    figures = tmp_path / "docs" / "figures"
+    figures.mkdir(parents=True)
+    (figures / "comparison.png").write_bytes(b"stale")
+    _, full, _ = _run_comparison(tmp_path, tmp_path / "missing")
+    assert NO_RESULTS in full and "Main comparison" not in full
+    assert not (figures / "comparison.png").exists()
+
+
+def test_invalid_quarry_report_is_rejected(tmp_path: Path) -> None:
+    path = tmp_path / "quarry" / "m" / "baseline" / "execution_accuracy.json"
+    path.parent.mkdir(parents=True)
+    path.write_text('{"meta": {}}', encoding="utf-8")
+    with pytest.raises(ValueError, match="not a Quarry harness report"):
+        discover_quarry(tmp_path)
