@@ -1,0 +1,375 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "bdcdaafab9bc03ab41382315b2c1b86f3dd6b686",
+    "git_dirty": true,
+    "config_hash": "a736e2e8d9e87687872762a6f1ca349a3cac886d87f80e34c108267543001862",
+    "seed": 0,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T16:56:51+00:00"
+  },
+  "schema_version": 1,
+  "settings": {
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "bootstrap_samples": 1000,
+    "confidence": 0.95,
+    "bootstrap_seed": 0,
+    "timeout_s": 30.0
+  },
+  "n_items": 13,
+  "runs": [
+    {
+      "seed": 42,
+      "source": "outputs/lora-qwen05b/predictions/quarry_adapted.jsonl",
+      "n_scored": 13,
+      "n_gold_errors": 0,
+      "execution_accuracy": {
+        "value": 0.23076923076923078,
+        "ci_low": 0.0,
+        "ci_high": 0.46153846153846156
+      },
+      "valid_sql_rate": {
+        "value": 0.6153846153846154,
+        "ci_low": 0.38461538461538464,
+        "ci_high": 0.8461538461538461
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 2,
+          "execution_accuracy": {
+            "value": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "hard": {
+          "n": 5,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "medium": {
+          "n": 6,
+          "execution_accuracy": {
+            "value": 0.16666666666666666,
+            "ci_low": 0.0,
+            "ci_high": 0.5
+          }
+        }
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 1,
+          "execution_accuracy": {
+            "value": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "business_metric": {
+          "n": 3,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "grouping": {
+          "n": 1,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "ranking": {
+          "n": 2,
+          "execution_accuracy": {
+            "value": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        },
+        "ratio": {
+          "n": 2,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "set_operation": {
+          "n": 2,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "subquery": {
+          "n": 1,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "time_series": {
+          "n": 1,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "items": [
+        {
+          "id": "s01",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_total, MIN(o.total_amount) AS min_total, MAX(o.total_amount) AS max_total FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'France'"
+        },
+        {
+          "id": "s02",
+          "difficulty": "easy",
+          "category": "ranking",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT sku , name , unit_price FROM products WHERE is_active = true ORDER BY unit_price DESC LIMIT 10"
+        },
+        {
+          "id": "s03",
+          "difficulty": "medium",
+          "category": "subquery",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"channel\" does not exist",
+          "predicted_sql": "SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items WHERE channel = 'marketplace')"
+        },
+        {
+          "id": "s04",
+          "difficulty": "hard",
+          "category": "set_operation",
+          "status": "mismatch",
+          "reason": "same rows, different order",
+          "predicted_sql": "SELECT DISTINCT country FROM customers WHERE segment = 'business' AND signup_date >= '2024-01-01' AND signup_date < '2025-01-01' INTERSECT SELECT DISTINCT country FROM customers WHERE segment = 'business' AND signup_date >= '2025-01-01' AND signup_date < '2026-01-01'"
+        },
+        {
+          "id": "s05",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT carrier, AVG(total_amount) AS avg_total FROM orders AS o JOIN shipments AS s ON o.order_id = s.order_id GROUP BY carrier ORDER BY avg_total DESC LIMIT 1"
+        },
+        {
+          "id": "s06",
+          "difficulty": "medium",
+          "category": "grouping",
+          "status": "mismatch",
+          "reason": "same rows, different order",
+          "predicted_sql": "SELECT city, COUNT(*) AS customers FROM customers GROUP BY city HAVING COUNT(*) >= 40"
+        },
+        {
+          "id": "s07",
+          "difficulty": "hard",
+          "category": "set_operation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM orders WHERE channel = 'mobile' AND status NOT IN ('cancelled', 'refunded')"
+        },
+        {
+          "id": "b01",
+          "difficulty": "medium",
+          "category": "business_metric",
+          "status": "invalid_sql",
+          "reason": "GroupingError: column \"p.unit_price\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "predicted_sql": "SELECT cat.name AS department, ROUND(avg(100.0 * (p.unit_price - p.unit_cost)) OVER (PARTITION BY cat.category_id ORDER BY cat.category_id), 2) AS avg_gross_margin FROM categories AS cat JOIN products AS p ON p.category_id = cat.category_id WHERE p.is_active GROUP BY cat.category_id, cat.name"
+        },
+        {
+          "id": "b02",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column o.shipped_at does not exist",
+          "predicted_sql": "SELECT ROUND(COUNT(*) FILTER (WHERE o.status = 'cancelled') / NULLIF(COUNT(*), 0), 2) AS late_deliveries, 100.0 * COUNT(*) FILTER (WHERE o.status = 'cancelled') / NULLIF(COUNT(*), 0) / 2025 AS late_delivery_share_pct FROM orders AS o WHERE o.shipped_at < o.delivered_at AND o.shipped_date >= '2025-01-01' AND o.shipped_date < '2026-01-01'"
+        },
+        {
+          "id": "b03",
+          "difficulty": "hard",
+          "category": "business_metric",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 2",
+          "predicted_sql": "SELECT segment, COUNT(*) AS customers FROM customers WHERE segment = 'VIP' GROUP BY segment"
+        },
+        {
+          "id": "b04",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT method, ROUND(100.0 * COUNT(*) FILTER (WHERE o.status = 'success') / NULLIF(COUNT(*), 0), 2) AS success_rate FROM payments AS p JOIN orders AS o ON o.order_id = p.order_id WHERE p.status NOT IN ('cancelled', 'refunded') AND p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method"
+        },
+        {
+          "id": "b05",
+          "difficulty": "hard",
+          "category": "time_series",
+          "status": "invalid_sql",
+          "reason": "UndefinedFunction: function date(unknown, unknown) does not exist",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE marketing_opt_in = false AND signup_date < date('now', '-30 days')"
+        },
+        {
+          "id": "b06",
+          "difficulty": "hard",
+          "category": "business_metric",
+          "status": "invalid_sql",
+          "reason": "UndefinedTable: missing FROM-clause entry for table \"cd\"",
+          "predicted_sql": "WITH avg_discount AS (SELECT cd.customer_id, AVG(cd.discount_amount) AS avg_discount FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' AND cat.name = 'revenue' GROUP BY cd.customer_id) SELECT customer_id, avg_discount FROM avg_discount ORDER BY avg_discount DESC, customer_id LIMIT 3"
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "seeds": [
+      42
+    ],
+    "execution_accuracy": {
+      "n": 13,
+      "mean": 0.23076923076923078,
+      "std": null,
+      "min": 0.23076923076923078,
+      "max": 0.23076923076923078,
+      "ci_low": 0.0,
+      "ci_high": 0.46153846153846156
+    },
+    "valid_sql_rate": {
+      "n": 13,
+      "mean": 0.6153846153846154,
+      "std": null,
+      "min": 0.6153846153846154,
+      "max": 0.6153846153846154,
+      "ci_low": 0.38461538461538464,
+      "ci_high": 0.8461538461538461
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 2,
+        "mean": 1.0,
+        "std": null,
+        "min": 1.0,
+        "max": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "hard": {
+        "n": 5,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "medium": {
+        "n": 6,
+        "mean": 0.16666666666666666,
+        "std": null,
+        "min": 0.16666666666666666,
+        "max": 0.16666666666666666,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      }
+    },
+    "by_category": {
+      "aggregation": {
+        "n": 1,
+        "mean": 1.0,
+        "std": null,
+        "min": 1.0,
+        "max": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "business_metric": {
+        "n": 3,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "grouping": {
+        "n": 1,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "ranking": {
+        "n": 2,
+        "mean": 1.0,
+        "std": null,
+        "min": 1.0,
+        "max": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "ratio": {
+        "n": 2,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "set_operation": {
+        "n": 2,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "subquery": {
+        "n": 1,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "time_series": {
+        "n": 1,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  }
+}

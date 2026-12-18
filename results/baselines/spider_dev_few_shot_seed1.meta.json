@@ -1,0 +1,4191 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "9ba76ffb7e9b512a1d8bb1587195b9c0b7a76f70",
+    "git_dirty": false,
+    "config_hash": "8ed237f8b6fba99dd98914c1ab70f7fe46b613637547f4de2af860e0b7623450",
+    "seed": 1,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T14:39:44+00:00"
+  },
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "eval_file": "data/raw/spider/spider_data/dev.json",
+    "engine": "sqlite",
+    "shots": 3,
+    "shot_file": "data/processed/spider/train.jsonl",
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 1,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 1034,
+  "n_empty_sql": 0,
+  "generation_seconds": 301.2,
+  "shots": [
+    {
+      "db_id": "county_public_safety",
+      "question": "What are the minimum and maximum crime rate of counties?"
+    },
+    {
+      "db_id": "program_share",
+      "question": "What is the total rating of channel for each channel owner?"
+    },
+    {
+      "db_id": "yelp",
+      "question": "list all the businesses which Niloofar rated 5"
+    }
+  ],
+  "replies": [
+    {
+      "id": "0",
+      "raw": "SELECT count(*) FROM singer"
+    },
+    {
+      "id": "1",
+      "raw": "SELECT count(*) FROM singer"
+    },
+    {
+      "id": "2",
+      "raw": "SELECT s.Name ,  s.Country ,  s.Age FROM singer AS s ORDER BY s.Age"
+    },
+    {
+      "id": "3",
+      "raw": "SELECT s.Name ,  s.Country ,  s.Age FROM singer AS s ORDER BY s.Age DESC"
+    },
+    {
+      "id": "4",
+      "raw": "SELECT avg(Age) , min(Age) , max(Age) FROM singer WHERE Country = \"France\""
+    },
+    {
+      "id": "5",
+      "raw": "SELECT avg(Age) , min(Age) , max(Age) FROM singer WHERE Country = \"France\""
+    },
+    {
+      "id": "6",
+      "raw": "SELECT s.Name ,  s.Song_release_year FROM singer AS s JOIN singer_in_concert AS si ON s.Singer_ID = si.Singer_ID ORDER BY si.Singer_ID ASC LIMIT 1"
+    },
+    {
+      "id": "7",
+      "raw": "SELECT s.Name ,  s.Song_release_year FROM singer AS s JOIN singer_in_concert AS si ON s.Singer_ID = si.Singer_ID JOIN concert AS c ON si.concert_id = c.concert_id ORDER BY s.Age ASC LIMIT 1"
+    },
+    {
+      "id": "8",
+      "raw": "SELECT DISTINCT country FROM singer WHERE age > 20"
+    },
+    {
+      "id": "9",
+      "raw": "SELECT DISTINCT country FROM singer WHERE age > 20"
+    },
+    {
+      "id": "10",
+      "raw": "SELECT T1.Country ,  COUNT(T2.Singer_ID) FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Country"
+    },
+    {
+      "id": "11",
+      "raw": "SELECT country ,  COUNT(*) FROM singer GROUP BY country"
+    },
+    {
+      "id": "12",
+      "raw": "SELECT s.Song_Name FROM singer s JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID JOIN concert c ON si.concert_ID = c.concert_ID WHERE s.Age > (SELECT AVG(Age) FROM singer)"
+    },
+    {
+      "id": "13",
+      "raw": "SELECT DISTINCT s.Song_Name FROM singer s JOIN singer_in_concert si ON s.Singer_ID = si.Singer_ID JOIN concert c ON si.concert_ID = c.concert_ID WHERE c.Year BETWEEN (SELECT AVG(Year) FROM concert) - 10 AND (SELECT AVG(Year) FROM concert)"
+    },
+    {
+      "id": "14",
+      "raw": "SELECT LOCATION ,  NAME FROM stadium WHERE capacity BETWEEN 5000 AND 10000"
+    },
+    {
+      "id": "15",
+      "raw": "SELECT LOCATION ,  NAME FROM stadium WHERE capacity BETWEEN 5000 AND 10000"
+    },
+    {
+      "id": "16",
+      "raw": "SELECT max(capacity) , avg(capacity) FROM stadium"
+    },
+    {
+      "id": "17",
+      "raw": "SELECT avg(capacity) , max(capacity) FROM stadium"
+    },
+    {
+      "id": "18",
+      "raw": "SELECT t1.Name ,  t1.Capacity FROM stadium AS t1 JOIN concert AS t2 ON t1.Stadium_ID = t2.Stadium_ID ORDER BY AVG(t2.Average) DESC LIMIT 1"
+    },
+    {
+      "id": "19",
+      "raw": "SELECT t1.Name ,  t1.Capacity FROM stadium AS t1 JOIN concert AS t2 ON t1.Stadium_ID = t2.Stadium_ID ORDER BY AVG(t2.Average) DESC LIMIT 1"
+    },
+    {
+      "id": "20",
+      "raw": "SELECT COUNT(*) FROM concert WHERE YEAR = '2014' OR YEAR = '2015'"
+    },
+    {
+      "id": "21",
+      "raw": "SELECT COUNT(*) FROM concert WHERE YEAR = 2014 OR YEAR = 2015"
+    },
+    {
+      "id": "22",
+      "raw": "SELECT s.Name ,  COUNT(*) FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID GROUP BY s.Name"
+    },
+    {
+      "id": "23",
+      "raw": "SELECT s.Name ,  COUNT(c.concert_id) FROM concert AS c JOIN stadium AS s ON c.Stadium_ID = s.Stadium_ID GROUP BY s.Name"
+    },
+    {
+      "id": "24",
+      "raw": "SELECT s.Name ,  s.Capacity FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID WHERE YEAR(c.Year) >= 2014 GROUP BY s.Name ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "25",
+      "raw": "SELECT s.Name ,  s.Capacity FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID WHERE YEAR(c.Year) > 2013 GROUP BY s.Stadium_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "26",
+      "raw": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "27",
+      "raw": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "28",
+      "raw": "SELECT T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.concert_id IS NULL"
+    },
+    {
+      "id": "29",
+      "raw": "SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT DISTINCT concert_ID FROM concert)"
+    },
+    {
+      "id": "30",
+      "raw": "SELECT country FROM singer WHERE age > 40 AND age < 30"
+    },
+    {
+      "id": "31",
+      "raw": "SELECT T1.Name FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T2.Year != 2014"
+    },
+    {
+      "id": "32",
+      "raw": "SELECT T1.Name FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T2.Year != 2014"
+    },
+    {
+      "id": "33",
+      "raw": "SELECT c.concert_name ,  c.theme ,  COUNT(s.Singer_ID) FROM concert AS c JOIN singer_in_concert AS s ON c.concert_id = s.concert_id GROUP BY c.concert_id"
+    },
+    {
+      "id": "34",
+      "raw": "SELECT c.concert_name ,  c.theme ,  COUNT(s.Singer_ID) FROM concert AS c JOIN singer_in_concert AS s ON c.concert_id = s.concert_id GROUP BY c.concert_id"
+    },
+    {
+      "id": "35",
+      "raw": "SELECT s.Name ,  COUNT(*) FROM singer_in_concert AS s IN concert GROUP BY s.Singer_ID"
+    },
+    {
+      "id": "36",
+      "raw": "SELECT s.Name ,  COUNT(*) FROM singer_in_concert AS s JOIN singer AS t ON s.Singer_ID = t.Singer_ID GROUP BY s.Singer_ID"
+    },
+    {
+      "id": "37",
+      "raw": "SELECT s.Name FROM singer AS s JOIN singer_in_concert AS si ON s.Singer_ID = si.Singer_ID JOIN concert AS c ON si.concert_ID = c.Concert_ID WHERE c.Year = 2014"
+    },
+    {
+      "id": "38",
+      "raw": "SELECT s.Name FROM singer_in_concert AS s JOIN singer AS t ON s.Singer_ID = t.Singer_ID JOIN concert AS c ON s.concert_ID = c.concert_ID WHERE c.Year = 2014"
+    },
+    {
+      "id": "39",
+      "raw": "SELECT s.Name ,  s.Country FROM singer AS s JOIN singer_in_concert AS si ON s.Singer_ID = si.Singer_ID JOIN concert AS c ON si.Concert_ID = c.Concert_ID JOIN song AS s ON c.Stadium_ID = s.Stadium_ID WHERE s.Song_Name LIKE '%Hey%'"
+    },
+    {
+      "id": "40",
+      "raw": "SELECT s.Name ,  s.Country FROM singer AS s JOIN singer_in_concert AS si ON s.Singer_ID = si.Singer_ID JOIN concert AS c ON si.Concert_ID = c.Concert_ID JOIN song AS s ON c.Stadium_ID = s.Stadium_ID WHERE s.Title LIKE '%Hey%'"
+    },
+    {
+      "id": "41",
+      "raw": "SELECT s.Name ,  s.Location FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID WHERE YEAR(c.Year) BETWEEN 2014 AND 2015"
+    },
+    {
+      "id": "42",
+      "raw": "SELECT s.Name ,  s.Location FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID WHERE YEAR(c.Year) = 2014 INTERSECT SELECT s.Name ,  s.Location FROM stadium AS s JOIN concert AS c ON s.Stadium_ID = c.Stadium_ID WHERE YEAR(c.Year) = 2015"
+    },
+    {
+      "id": "43",
+      "raw": "SELECT COUNT(*) FROM concert WHERE Stadium_ID = (SELECT Stadium_ID FROM stadium ORDER BY Capacity DESC LIMIT 1)"
+    },
+    {
+      "id": "44",
+      "raw": "SELECT COUNT(*) FROM concert WHERE Stadium_ID = (SELECT Stadium_ID FROM stadium ORDER BY Capacity DESC LIMIT 1)"
+    },
+    {
+      "id": "45",
+      "raw": "SELECT COUNT(*) FROM Pets WHERE weight > 10"
+    },
+    {
+      "id": "46",
+      "raw": "SELECT COUNT(*) FROM Pets WHERE weight > 10"
+    },
+    {
+      "id": "47",
+      "raw": "SELECT weight FROM Pets ORDER BY pet_age ASC LIMIT 1"
+    },
+    {
+      "id": "48",
+      "raw": "SELECT weight FROM Pets ORDER BY pet_age ASC LIMIT 1"
+    },
+    {
+      "id": "49",
+      "raw": "SELECT pet_type ,  MAX(weight) FROM pets GROUP BY pet_type"
+    },
+    {
+      "id": "50",
+      "raw": "SELECT pet_type ,  max(weight) FROM pets GROUP BY pet_type"
+    },
+    {
+      "id": "51",
+      "raw": "SELECT COUNT(*) FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE Age > 20)"
+    },
+    {
+      "id": "52",
+      "raw": "SELECT COUNT(*) FROM Pets WHERE PetID IN (SELECT PetID FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE Age > 20))"
+    },
+    {
+      "id": "53",
+      "raw": "SELECT COUNT(T1.PetID) FROM Has_Pet AS T1 JOIN Student AS T2 ON T1.StuID = T2.StuID WHERE T2.sex = 'F' AND T1.PetType = 'Dog'"
+    },
+    {
+      "id": "54",
+      "raw": "SELECT COUNT(T2.PetID) FROM Has_Pet AS T1 JOIN Pets AS T2 ON T1.PetID = T2.PetID WHERE T1.StuID IN (SELECT StuID FROM Student WHERE Sex = 'F' AND Major = 1)"
+    },
+    {
+      "id": "55",
+      "raw": "SELECT count(DISTINCT pet_type) FROM Pets"
+    },
+    {
+      "id": "56",
+      "raw": "SELECT count(DISTINCT pet_type) FROM Pets"
+    },
+    {
+      "id": "57",
+      "raw": "SELECT T1.fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type IN ('cat', 'dog')"
+    },
+    {
+      "id": "58",
+      "raw": "SELECT T1.fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type IN ('cat', 'dog')"
+    },
+    {
+      "id": "59",
+      "raw": "SELECT T1.fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat' AND T3.PetType = 'dog'"
+    },
+    {
+      "id": "60",
+      "raw": "SELECT T1.fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = 'cat' AND T3.pet_type = 'dog'"
+    },
+    {
+      "id": "61",
+      "raw": "SELECT major ,  age FROM student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetType = 'cat')"
+    },
+    {
+      "id": "62",
+      "raw": "SELECT T1.major ,  T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.stuid  =  T2.stuid JOIN Pets AS T3 ON T2.petid  =  T3.PetID WHERE T3.pet_type  =  \"cat\" AND T2.petid  IS NULL"
+    },
+    {
+      "id": "63",
+      "raw": "SELECT StuID FROM Has_Pet WHERE PetID NOT IN (SELECT PetID FROM Pets WHERE PetType = 'Cat')"
+    },
+    {
+      "id": "64",
+      "raw": "SELECT StuID FROM Has_Pet WHERE PetID NOT IN (SELECT PetID FROM Pets WHERE PetType = 'Cat')"
+    },
+    {
+      "id": "65",
+      "raw": "SELECT T1.fname ,  T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID  =  T2.StuID JOIN Pets AS T3 ON T2.PetID  =  T3.PetID WHERE T3.pet_type  =  \"Dog\" AND T3.pet_id  IS NULL"
+    },
+    {
+      "id": "66",
+      "raw": "SELECT T1.fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = 'Dog' AND T3.pet_age IS NULL"
+    },
+    {
+      "id": "67",
+      "raw": "SELECT PetType ,  weight FROM Pets ORDER BY pet_age ASC LIMIT 1"
+    },
+    {
+      "id": "68",
+      "raw": "SELECT PetType ,  weight FROM Pets ORDER BY pet_age ASC LIMIT 1"
+    },
+    {
+      "id": "69",
+      "raw": "SELECT PetID ,  weight FROM Pets WHERE pet_age > 1"
+    },
+    {
+      "id": "70",
+      "raw": "SELECT PetID ,  weight FROM Pets WHERE pet_age > 1"
+    },
+    {
+      "id": "71",
+      "raw": "SELECT avg(pet_age) ,  max(pet_age) FROM pets"
+    },
+    {
+      "id": "72",
+      "raw": "SELECT avg(pet_age) ,  max(pet_age) FROM pets"
+    },
+    {
+      "id": "73",
+      "raw": "SELECT pet_type ,  avg(weight) FROM pets GROUP BY pet_type"
+    },
+    {
+      "id": "74",
+      "raw": "SELECT pet_type ,  avg(weight) FROM pets GROUP BY pet_type"
+    },
+    {
+      "id": "75",
+      "raw": "SELECT T1.fname ,  T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID  =  T2.StuID JOIN Pets AS T3 ON T2.PetID  =  T3.PetID"
+    },
+    {
+      "id": "76",
+      "raw": "SELECT DISTINCT T1.fname ,  T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID  =  T2.StuID"
+    },
+    {
+      "id": "77",
+      "raw": "SELECT PetID FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE LName = 'Smith')"
+    },
+    {
+      "id": "78",
+      "raw": "SELECT PetID FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE LName = 'Smith')"
+    },
+    {
+      "id": "79",
+      "raw": "SELECT COUNT(*) ,  StuID FROM Has_Pet GROUP BY StuID"
+    },
+    {
+      "id": "80",
+      "raw": "SELECT s.StuID ,  COUNT(p.PetID) FROM Student AS s JOIN Has_Pet AS h ON s.StuID = h.StuID JOIN Pets AS p ON h.PetID = p.PetID GROUP BY s.StuID"
+    },
+    {
+      "id": "81",
+      "raw": "SELECT T1.fname ,  T1.sex FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID  =  T2.StuID GROUP BY T1.StuID HAVING count(*)  >  1"
+    },
+    {
+      "id": "82",
+      "raw": "SELECT T1.fname ,  T1.sex FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID  =  T2.StuID GROUP BY T1.StuID HAVING count(*)  >  1"
+    },
+    {
+      "id": "83",
+      "raw": "SELECT T2.lname FROM Has_Pet AS T1 JOIN Student AS T2 ON T1.stuid = T2.stuid JOIN Pets AS T3 ON T1.petid = T3.petid WHERE T3.pettype = 'cat' AND T1.petage = 3"
+    },
+    {
+      "id": "84",
+      "raw": "SELECT T2.lname FROM Has_Pet AS T1 JOIN Student AS T2 ON T1.stuid = T2.stuid JOIN Pets AS T3 ON T1.petid = T3.petid WHERE T3.pet_type = 'cat' AND T3.weight = 3 AND T2.age = 3"
+    },
+    {
+      "id": "85",
+      "raw": "SELECT avg(Age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)"
+    },
+    {
+      "id": "86",
+      "raw": "SELECT avg(Age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)"
+    },
+    {
+      "id": "87",
+      "raw": "SELECT count(*) FROM continents"
+    },
+    {
+      "id": "88",
+      "raw": "SELECT count(*) FROM continents"
+    },
+    {
+      "id": "89",
+      "raw": "SELECT T1.Continent ,  T1.CountryName ,  count(*) FROM continents AS T1 JOIN countries AS T2 ON T1.Continent  =  T2.Continent GROUP BY T1.Continent"
+    },
+    {
+      "id": "90",
+      "raw": "SELECT T1.Continent ,  T1.CountryName ,  COUNT(T2.CountryId) FROM continents AS T1 JOIN countries AS T2 ON T1.Continent  =  T2.Continent GROUP BY T1.Continent"
+    },
+    {
+      "id": "91",
+      "raw": "SELECT count(*) FROM countries"
+    },
+    {
+      "id": "92",
+      "raw": "SELECT count(*) FROM countries"
+    },
+    {
+      "id": "93",
+      "raw": "SELECT c.Maker ,  c.Id ,  COUNT(c.Make) FROM car_names AS c JOIN model_list AS m ON c.MakeId = m.MakeId GROUP BY c.Maker"
+    },
+    {
+      "id": "94",
+      "raw": "SELECT c.FullName , c.Id , COUNT(m.Make) FROM car_makers AS c JOIN model_list AS m ON c.Id = m.Maker GROUP BY c.FullName"
+    },
+    {
+      "id": "95",
+      "raw": "SELECT Model FROM car_names WHERE Horsepower = ( SELECT MIN(Horsepower) FROM car_names )"
+    },
+    {
+      "id": "96",
+      "raw": "SELECT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId ORDER BY T2.Horsepower ASC LIMIT 1"
+    },
+    {
+      "id": "97",
+      "raw": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Weight < (SELECT avg(Weight) FROM cars_data)"
+    },
+    {
+      "id": "98",
+      "raw": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Weight < (SELECT avg(Weight) FROM cars_data)"
+    },
+    {
+      "id": "99",
+      "raw": "SELECT T1.Maker FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T2.Year = 1970"
+    },
+    {
+      "id": "100",
+      "raw": "SELECT DISTINCT c.Maker FROM car_names AS c JOIN cars_data AS cd ON c.MakeId = cd.MakeId WHERE cd.Year = 1970"
+    },
+    {
+      "id": "101",
+      "raw": "SELECT T1.Make ,  T1.Year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T2.Year = ( SELECT MIN(Year) FROM cars_data )"
+    },
+    {
+      "id": "102",
+      "raw": "SELECT T1.Maker ,  T1.Year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId ORDER BY T2.Year ASC LIMIT 1"
+    },
+    {
+      "id": "103",
+      "raw": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T2.Year > 1980"
+    },
+    {
+      "id": "104",
+      "raw": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T2.Year > 1980"
+    },
+    {
+      "id": "105",
+      "raw": "SELECT T2.Continent ,  count(*) FROM car_makers AS T1 JOIN continents AS T2 ON T1.Country = T2.Continent GROUP BY T2.Continent"
+    },
+    {
+      "id": "106",
+      "raw": "SELECT T1.Continent ,  COUNT(T2.Maker) FROM continents AS T1 JOIN car_makers AS T2 ON T1.Continent  =  T2.Country GROUP BY T1.Continent"
+    },
+    {
+      "id": "107",
+      "raw": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "108",
+      "raw": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "109",
+      "raw": "SELECT COUNT(*) ,  FullName FROM car_names GROUP BY FullName"
+    },
+    {
+      "id": "110",
+      "raw": "SELECT c.Make ,  c.FullName ,  m.MakeId ,  m.FullName FROM car_names AS c JOIN model_list AS m ON c.MakeId = m.MakeId"
+    },
+    {
+      "id": "111",
+      "raw": "SELECT accelerate FROM cars_data WHERE Make = 'AMC' AND Model = 'Hornet Sportabout (SW)'"
+    },
+    {
+      "id": "112",
+      "raw": "SELECT SUM(Accelerate) FROM cars_data WHERE Model = 'AMC HornET SPORTABOUT' AND Make = 'SW'"
+    },
+    {
+      "id": "113",
+      "raw": "SELECT COUNT(DISTINCT maker) FROM car_makers WHERE country = 'France'"
+    },
+    {
+      "id": "114",
+      "raw": "SELECT COUNT(DISTINCT maker) FROM car_makers WHERE country = 'France'"
+    },
+    {
+      "id": "115",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE Make = 'USA'"
+    },
+    {
+      "id": "116",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE Make = 'Toyota' AND Country = 'United States'"
+    },
+    {
+      "id": "117",
+      "raw": "SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4"
+    },
+    {
+      "id": "118",
+      "raw": "SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4"
+    },
+    {
+      "id": "119",
+      "raw": "SELECT MIN(Weight) FROM cars_data WHERE Cylinders = 8 AND Year = 1974"
+    },
+    {
+      "id": "120",
+      "raw": "SELECT MIN(Weight) FROM cars_data WHERE Model = 'Toyota Corolla' AND Cylinders = 8 AND Year = 1974"
+    },
+    {
+      "id": "121",
+      "raw": "SELECT maker ,  model FROM car_makers"
+    },
+    {
+      "id": "122",
+      "raw": "SELECT maker ,  model FROM car_names"
+    },
+    {
+      "id": "123",
+      "raw": "SELECT c.CountryName ,  c.CountryId FROM car_makers AS c JOIN countries AS c1 ON c.Country = c1.CountryId"
+    },
+    {
+      "id": "124",
+      "raw": "SELECT c.CountryName , c.Id FROM countries AS c JOIN car_makers AS cm ON c.CountryId = cm.Country WHERE cm.Maker IS NOT NULL"
+    },
+    {
+      "id": "125",
+      "raw": "SELECT COUNT(Id) FROM cars_data WHERE Horsepower > 150"
+    },
+    {
+      "id": "126",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE horsepower > 150"
+    },
+    {
+      "id": "127",
+      "raw": "SELECT AVG(Weight) , YEAR FROM cars_data"
+    },
+    {
+      "id": "128",
+      "raw": "SELECT avg(Weight) ,  YEAR FROM cars_data GROUP BY YEAR"
+    },
+    {
+      "id": "129",
+      "raw": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T1.Country = 'Europe' GROUP BY T2.CountryName HAVING COUNT(T1.Id) >= 3"
+    },
+    {
+      "id": "130",
+      "raw": "SELECT DISTINCT c.CountryName FROM car_makers AS c JOIN country AS t ON c.Country = t.CountryId WHERE t.Continent = 'Europe' GROUP BY c.CountryName HAVING COUNT(DISTINCT m.Maker) >= 3"
+    },
+    {
+      "id": "131",
+      "raw": "SELECT MAX(Horsepower) ,  car_names.Make FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Cylinders = 3"
+    },
+    {
+      "id": "132",
+      "raw": "SELECT MAX(Horsepower) ,  car_names.Make FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.MakeId WHERE cars_data.Cylinders = 3"
+    },
+    {
+      "id": "133",
+      "raw": "SELECT Model FROM cars_data ORDER BY MPG DESC LIMIT 1"
+    },
+    {
+      "id": "134",
+      "raw": "SELECT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId ORDER BY T1.MPG DESC LIMIT 1"
+    },
+    {
+      "id": "135",
+      "raw": "SELECT avg(Horsepower) FROM cars_data WHERE Year < 1980"
+    },
+    {
+      "id": "136",
+      "raw": "SELECT avg(Horsepower) FROM cars_data WHERE YEAR < 1980"
+    },
+    {
+      "id": "137",
+      "raw": "SELECT avg(Edispl) FROM cars_data WHERE Model = 'Volvo'"
+    },
+    {
+      "id": "138",
+      "raw": "SELECT avg(Edispl) FROM car_names WHERE Model = 'Volvo'"
+    },
+    {
+      "id": "139",
+      "raw": "SELECT MAX(Accelerate) , COUNT(*) FROM cars_data GROUP BY COUNT(*)"
+    },
+    {
+      "id": "140",
+      "raw": "SELECT MAX(Accelerate) FROM cars_data"
+    },
+    {
+      "id": "141",
+      "raw": "SELECT Model FROM cars_data ORDER BY Horsepower DESC LIMIT 1"
+    },
+    {
+      "id": "142",
+      "raw": "SELECT COUNT(DISTINCT Model) FROM car_names"
+    },
+    {
+      "id": "143",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE cylinders > 4"
+    },
+    {
+      "id": "144",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE cylinders > 4"
+    },
+    {
+      "id": "145",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE YEAR = 1980"
+    },
+    {
+      "id": "146",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE YEAR = 1980"
+    },
+    {
+      "id": "147",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE Make = 'American Motor Company'"
+    },
+    {
+      "id": "148",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE MakeId IN (SELECT Id FROM car_makers WHERE FullName = 'American Motor Company')"
+    },
+    {
+      "id": "149",
+      "raw": "SELECT c.FullName , c.Id FROM car_makers AS c JOIN car_names AS c1 ON c.Maker = c1.Make WHERE c1.Cylinders > 3"
+    },
+    {
+      "id": "150",
+      "raw": "SELECT T1.Maker ,  T1.Id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.Maker HAVING count(*) > 3"
+    },
+    {
+      "id": "151",
+      "raw": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Maker = 'General Motors' AND T1.Weight > 3500"
+    },
+    {
+      "id": "152",
+      "raw": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Make = 'General Motors' OR T1.Weight > 3500"
+    },
+    {
+      "id": "153",
+      "raw": "SELECT YEAR FROM cars_data WHERE Weight BETWEEN 3000 AND 4000"
+    },
+    {
+      "id": "154",
+      "raw": "SELECT DISTINCT YEAR FROM cars_data WHERE Weight < 4000 OR Weight > 3000"
+    },
+    {
+      "id": "155",
+      "raw": "SELECT T2.Horsepower FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId ORDER BY T1.Accelerate DESC LIMIT 1"
+    },
+    {
+      "id": "156",
+      "raw": "SELECT T2.Horsepower FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId ORDER BY T1.Accelerate DESC LIMIT 1"
+    },
+    {
+      "id": "157",
+      "raw": "SELECT MIN(Cylinders) FROM cars_data WHERE Model = 'Volvo'"
+    },
+    {
+      "id": "158",
+      "raw": "SELECT MIN(Cylinders) FROM cars_data WHERE Model = 'Volvo' AND Accelerate = (SELECT MIN(Accelerate) FROM cars_data WHERE Model = 'Volvo')"
+    },
+    {
+      "id": "159",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > ( SELECT MAX(Accelerate) FROM cars_data )"
+    },
+    {
+      "id": "160",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE Accelerate > ( SELECT MAX(Horsepower) FROM cars_data )"
+    },
+    {
+      "id": "161",
+      "raw": "SELECT COUNT(DISTINCT T1.Country) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker WHERE T2.Cylinders > 2"
+    },
+    {
+      "id": "162",
+      "raw": "SELECT COUNT(DISTINCT T1.Country) FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T1.Maker > 2"
+    },
+    {
+      "id": "163",
+      "raw": "SELECT COUNT(*) FROM car_names WHERE cylinders > 6"
+    },
+    {
+      "id": "164",
+      "raw": "SELECT COUNT(*) FROM cars_data WHERE cylinders > 6"
+    },
+    {
+      "id": "165",
+      "raw": "SELECT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Cylinders = 4 ORDER BY T2.Horsepower DESC LIMIT 1"
+    },
+    {
+      "id": "166",
+      "raw": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Cylinders = 4 ORDER BY T2.Horsepower DESC LIMIT 1"
+    },
+    {
+      "id": "167",
+      "raw": "SELECT c.MakeId ,  c.Make FROM cars_data AS c JOIN car_names AS nc ON c.Id = nc.MakeId WHERE c.Horsepower > 3 AND c.Cylinders <= 3"
+    },
+    {
+      "id": "168",
+      "raw": "SELECT c.MakeId ,  c.Make FROM car_names AS c JOIN cars_data AS cd ON c.MakeId = cd.MakeId WHERE cd.Horsepower < 4"
+    },
+    {
+      "id": "169",
+      "raw": "SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 AND YEAR < 1980"
+    },
+    {
+      "id": "170",
+      "raw": "SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 OR YEAR < 1980"
+    },
+    {
+      "id": "171",
+      "raw": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Horsepower < 3500 AND T1.Make != 'Ford Motor Company'"
+    },
+    {
+      "id": "172",
+      "raw": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Horsepower < 3500 AND T1.Maker != 'Ford Motor Company'"
+    },
+    {
+      "id": "173",
+      "raw": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE COUNT(T1.Id) = 1"
+    },
+    {
+      "id": "174",
+      "raw": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T1.Id IS NULL"
+    },
+    {
+      "id": "175",
+      "raw": "SELECT Id ,  Maker FROM car_makers WHERE COUNT(Id) >= 2 AND COUNT(Maker) > 3"
+    },
+    {
+      "id": "176",
+      "raw": "SELECT Id ,  Maker FROM car_makers WHERE Id IN ( SELECT Maker FROM car_names GROUP BY Maker HAVING COUNT(Id) >= 2 AND COUNT(Make) > 3 )"
+    },
+    {
+      "id": "177",
+      "raw": "SELECT c.CountryId ,  c.CountryName FROM car_makers AS c JOIN model_list AS m ON c.Id = m.Maker JOIN cars_data AS d ON m.ModelId = d.MakeId GROUP BY c.CountryId HAVING count(*)  >  3 OR m.Model  =  'fiat'"
+    },
+    {
+      "id": "178",
+      "raw": "SELECT c.CountryId ,  c.CountryName FROM car_makers AS c JOIN model_list AS m ON c.Id = m.Maker JOIN cars_data AS d ON m.ModelId = d.MakeId GROUP BY c.CountryId HAVING count(*)  >  3 OR m.Model LIKE '%fiat%'"
+    },
+    {
+      "id": "179",
+      "raw": "SELECT Country FROM airlines WHERE Airline = \"JetBlue Airways\""
+    },
+    {
+      "id": "180",
+      "raw": "SELECT Country FROM airlines WHERE Airline = \"Jetblue Airways\""
+    },
+    {
+      "id": "181",
+      "raw": "SELECT T1.Abbreviation FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.Airline = \"JetBlue Airways\""
+    },
+    {
+      "id": "182",
+      "raw": "SELECT Abbreviation FROM airlines WHERE Airline = \"Jetblue Airways\""
+    },
+    {
+      "id": "183",
+      "raw": "SELECT T1.Airline ,  T1.Abbreviation FROM airlines AS T1 JOIN airports AS T2 ON T1.Airline  =  T2.Airline WHERE T2.Country  =  \"USA\""
+    },
+    {
+      "id": "184",
+      "raw": "SELECT Airline ,  Abbreviation FROM airlines WHERE Country = \"USA\""
+    },
+    {
+      "id": "185",
+      "raw": "SELECT T1.AirportCode ,  T1.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode  =  T2.SourceAirport JOIN city AS T3 ON T2.DestAirport  =  T3.City WHERE T3.Name  =  \"Anthony\""
+    },
+    {
+      "id": "186",
+      "raw": "SELECT T1.AirportCode ,  T1.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode  =  T2.SourceAirport JOIN city AS T3 ON T2.DestAirport  =  T3.City WHERE T3.Name  =  \"Anthony\""
+    },
+    {
+      "id": "187",
+      "raw": "SELECT count(*) FROM airlines"
+    },
+    {
+      "id": "188",
+      "raw": "SELECT count(*) FROM airlines"
+    },
+    {
+      "id": "189",
+      "raw": "SELECT count(*) FROM airports"
+    },
+    {
+      "id": "190",
+      "raw": "SELECT count(*) FROM airports"
+    },
+    {
+      "id": "191",
+      "raw": "SELECT count(*) FROM flights"
+    },
+    {
+      "id": "192",
+      "raw": "SELECT count(*) FROM flights"
+    },
+    {
+      "id": "193",
+      "raw": "SELECT T1.Airline FROM airlines AS T1 JOIN airports AS T2 ON T1.uid = T2.Airline WHERE T2.AirportAbbrev = 'UAL'"
+    },
+    {
+      "id": "194",
+      "raw": "SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'"
+    },
+    {
+      "id": "195",
+      "raw": "SELECT COUNT(*) FROM airlines WHERE Country = \"USA\""
+    },
+    {
+      "id": "196",
+      "raw": "SELECT count(*) FROM airlines WHERE Country = \"USA\""
+    },
+    {
+      "id": "197",
+      "raw": "SELECT T1.City ,  T1.Country FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode  =  T2.SourceAirport WHERE T2.Airline  =  \"Alton\""
+    },
+    {
+      "id": "198",
+      "raw": "SELECT T1.city ,  T1.country FROM airports AS T1 JOIN flights AS T2 ON T1.airportcode  =  T2.destairport WHERE T2.Airline  =  \"Alton\""
+    },
+    {
+      "id": "199",
+      "raw": "SELECT T2.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport WHERE T1.AirportName = 'AKO'"
+    },
+    {
+      "id": "200",
+      "raw": "SELECT AirportName FROM airports WHERE AirportCode = 'AKO'"
+    },
+    {
+      "id": "201",
+      "raw": "SELECT T2.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport WHERE T1.City = 'Aberdeen'"
+    },
+    {
+      "id": "202",
+      "raw": "SELECT T2.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport WHERE T1.City = 'Aberdeen'"
+    },
+    {
+      "id": "203",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'APG'"
+    },
+    {
+      "id": "204",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'APG'"
+    },
+    {
+      "id": "205",
+      "raw": "SELECT COUNT(*) FROM flights WHERE DestAirport = 'ATO'"
+    },
+    {
+      "id": "206",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'ATO'"
+    },
+    {
+      "id": "207",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'City Aberdeen'"
+    },
+    {
+      "id": "208",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "209",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "210",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "211",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen' AND DestAirport = 'Ashley'"
+    },
+    {
+      "id": "212",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen' AND DestAirport = 'Ashley'"
+    },
+    {
+      "id": "213",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'JetBlue Airways'"
+    },
+    {
+      "id": "214",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'Jetblue'"
+    },
+    {
+      "id": "215",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'ASY'"
+    },
+    {
+      "id": "216",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 1 AND SourceAirport = 'ASY'"
+    },
+    {
+      "id": "217",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'"
+    },
+    {
+      "id": "218",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 1 AND SourceAirport = 'AHD'"
+    },
+    {
+      "id": "219",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 1 AND SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "220",
+      "raw": "SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "221",
+      "raw": "SELECT T1.city FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode GROUP BY T1.city ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "222",
+      "raw": "SELECT T1.City FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode GROUP BY T1.DestAirport ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "223",
+      "raw": "SELECT T1.city FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode GROUP BY T1.city ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "224",
+      "raw": "SELECT T1.City FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode GROUP BY T1.SourceAirport ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "225",
+      "raw": "SELECT AirportCode FROM flights ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "226",
+      "raw": "SELECT T2.AirportCode FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "227",
+      "raw": "SELECT AirportCode FROM flights GROUP BY AirportCode ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "228",
+      "raw": "SELECT AirportCode FROM flights ORDER BY COUNT(*) ASC LIMIT 1"
+    },
+    {
+      "id": "229",
+      "raw": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "230",
+      "raw": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "231",
+      "raw": "SELECT T1.Abbreviation ,  T1.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Abbreviation ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "232",
+      "raw": "SELECT T1.Abbreviation ,  T1.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.Abbreviation ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "233",
+      "raw": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = 'AHD'"
+    },
+    {
+      "id": "234",
+      "raw": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid WHERE T1.SourceAirport = 'AHD'"
+    },
+    {
+      "id": "235",
+      "raw": "SELECT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = 'AHD'"
+    },
+    {
+      "id": "236",
+      "raw": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid WHERE T1.DestAirport = 'AHD'"
+    },
+    {
+      "id": "237",
+      "raw": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'APG' INTERSECT SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.DestAirport = 'CVO'"
+    },
+    {
+      "id": "238",
+      "raw": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = 'APG' INTERSECT SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'CVO'"
+    },
+    {
+      "id": "239",
+      "raw": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'CVO' AND T2.DestAirport != 'APG'"
+    },
+    {
+      "id": "240",
+      "raw": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline JOIN airports AS T3 ON T2.SourceAirport = T3.AirportCode WHERE T3.Country = 'CVO' AND T3.CountryAbbrev != 'APG'"
+    },
+    {
+      "id": "241",
+      "raw": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline HAVING COUNT(*) >= 10"
+    },
+    {
+      "id": "242",
+      "raw": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline HAVING COUNT(*) >= 10"
+    },
+    {
+      "id": "243",
+      "raw": "SELECT Airline FROM airlines WHERE COUNT(*) < 200"
+    },
+    {
+      "id": "244",
+      "raw": "SELECT Airline FROM flights GROUP BY Airline HAVING COUNT(*) < 200"
+    },
+    {
+      "id": "245",
+      "raw": "SELECT FlightNo FROM flights WHERE Airline = \"United Airlines\""
+    },
+    {
+      "id": "246",
+      "raw": "SELECT FlightNo FROM flights WHERE Airline = 1"
+    },
+    {
+      "id": "247",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = \"APG\""
+    },
+    {
+      "id": "248",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = 'APG'"
+    },
+    {
+      "id": "249",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = \"APG\""
+    },
+    {
+      "id": "250",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = 'APG'"
+    },
+    {
+      "id": "251",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = \"Aberdeen\""
+    },
+    {
+      "id": "252",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "253",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = \"Aberdeen\""
+    },
+    {
+      "id": "254",
+      "raw": "SELECT FlightNo FROM flights WHERE SourceAirport = 'Aberdeen'"
+    },
+    {
+      "id": "255",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen' OR DestAirport = 'Abilene'"
+    },
+    {
+      "id": "256",
+      "raw": "SELECT COUNT(*) FROM flights WHERE SourceAirport = 'Aberdeen' OR DestAirport = 'Abilene'"
+    },
+    {
+      "id": "257",
+      "raw": "SELECT T1.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport UNION SELECT T1.AirportName FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.DestAirport"
+    },
+    {
+      "id": "258",
+      "raw": "SELECT DISTINCT T1.AirportCode FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode INTERSECT SELECT DISTINCT T1.AirportCode FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode"
+    },
+    {
+      "id": "259",
+      "raw": "SELECT count(*) FROM employee"
+    },
+    {
+      "id": "260",
+      "raw": "SELECT count(*) FROM employee"
+    },
+    {
+      "id": "261",
+      "raw": "SELECT Name FROM employee ORDER BY Age ASC"
+    },
+    {
+      "id": "262",
+      "raw": "SELECT Name FROM employee ORDER BY Age ASC"
+    },
+    {
+      "id": "263",
+      "raw": "SELECT T1.city ,  COUNT(*) FROM employee AS T1 JOIN hiring AS T2 ON T1.employee_id = T2.employee_id JOIN shop AS T3 ON T2.shop_id = T3.shop_id GROUP BY T1.city"
+    },
+    {
+      "id": "264",
+      "raw": "SELECT COUNT(*) ,  city FROM employee GROUP BY city"
+    },
+    {
+      "id": "265",
+      "raw": "SELECT T1.city FROM employee AS T1 JOIN hiring AS T2 ON T1.employee_id = T2.employee_id JOIN shop AS T3 ON T2.shop_id = T3.shop_id WHERE T1.age > 30 GROUP BY T1.city HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "266",
+      "raw": "SELECT DISTINCT T1.city FROM employee AS T1 JOIN hiring AS T2 ON T1.employee_id = T2.employee_id WHERE T1.age > 30 GROUP BY T1.city HAVING COUNT(T2.employee_id) > 1"
+    },
+    {
+      "id": "267",
+      "raw": "SELECT LOCATION ,  COUNT(*) FROM shop GROUP BY LOCATION"
+    },
+    {
+      "id": "268",
+      "raw": "SELECT LOCATION ,  COUNT(*) FROM shop GROUP BY LOCATION"
+    },
+    {
+      "id": "269",
+      "raw": "SELECT T2.Manager_name ,  T2.District FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID ORDER BY T1.Number_products DESC LIMIT 1"
+    },
+    {
+      "id": "270",
+      "raw": "SELECT T2.Manager_name ,  T2.District FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID ORDER BY T1.Number_products DESC LIMIT 1"
+    },
+    {
+      "id": "271",
+      "raw": "SELECT min(Number_products) , max(Number_products) FROM shop"
+    },
+    {
+      "id": "272",
+      "raw": "SELECT min(Number_products) , max(Number_products) FROM shop"
+    },
+    {
+      "id": "273",
+      "raw": "SELECT s.Name ,  s.Location ,  s.District FROM shop AS s ORDER BY s.Number_products DESC"
+    },
+    {
+      "id": "274",
+      "raw": "SELECT t1.name ,  t1.location ,  t1.district FROM shop AS t1 JOIN evaluation AS t2 ON t1.shop_id = t2.shop_id ORDER BY t1.number_products DESC"
+    },
+    {
+      "id": "275",
+      "raw": "SELECT T2.Name FROM shop AS T1 JOIN evaluation AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Name HAVING AVG(T1.Number_products) > (SELECT avg(Number_products) FROM shop)"
+    },
+    {
+      "id": "276",
+      "raw": "SELECT s.Name FROM shop AS s JOIN ( SELECT Shop_ID ,  AVG(Number_products) FROM shop GROUP BY Shop_ID ) AS avg ON s.Shop_ID = avg.Shop_ID"
+    },
+    {
+      "id": "277",
+      "raw": "SELECT e.Name FROM evaluation AS e JOIN employee AS e1 ON e.Employee_ID = e1.Employee_ID GROUP BY e1.Employee_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "278",
+      "raw": "SELECT e.Name FROM evaluation AS e JOIN employee AS u ON e.Employee_ID = u.Employee_ID GROUP BY e.Employee_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "279",
+      "raw": "SELECT e.Name FROM evaluation AS e JOIN employee AS e1 ON e.Employee_ID = e1.Employee_ID ORDER BY e1.Year_awarded DESC LIMIT 1"
+    },
+    {
+      "id": "280",
+      "raw": "SELECT e.Name FROM evaluation AS e JOIN employee AS u ON e.Employee_ID = u.Employee_ID ORDER BY e.Bonus DESC LIMIT 1"
+    },
+    {
+      "id": "281",
+      "raw": "SELECT e.Name FROM employee AS e JOIN evaluation AS ev ON e.Employee_ID = ev.Employee_ID WHERE ev.Year_awarded IS NULL"
+    },
+    {
+      "id": "282",
+      "raw": "SELECT Name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)"
+    },
+    {
+      "id": "283",
+      "raw": "SELECT T2.Name FROM hiring AS T1 JOIN shop AS T2 ON T1.Shop_ID = T2.Shop_ID ORDER BY COUNT(T1.Employee_ID) DESC LIMIT 1"
+    },
+    {
+      "id": "284",
+      "raw": "SELECT T2.Name FROM employee AS T1 JOIN hiring AS T2 ON T1.Employee_ID = T2.Employee_ID GROUP BY T2.Shop_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "285",
+      "raw": "SELECT Name FROM shop WHERE Shop_ID NOT IN (SELECT Shop_ID FROM hiring)"
+    },
+    {
+      "id": "286",
+      "raw": "SELECT DISTINCT T2.Name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T2.Employee_ID IS NULL"
+    },
+    {
+      "id": "287",
+      "raw": "SELECT s.Name ,  COUNT(e.Employee_ID) FROM hiring AS e JOIN shop AS s ON e.Shop_ID = s.Shop_ID GROUP BY s.Name"
+    },
+    {
+      "id": "288",
+      "raw": "SELECT COUNT(*) ,  Name FROM hiring GROUP BY Shop_ID"
+    },
+    {
+      "id": "289",
+      "raw": "SELECT SUM(Bonus) FROM evaluation"
+    },
+    {
+      "id": "290",
+      "raw": "SELECT SUM(Bonus) FROM evaluation"
+    },
+    {
+      "id": "291",
+      "raw": "SELECT * FROM hiring"
+    },
+    {
+      "id": "292",
+      "raw": "SELECT * FROM hiring"
+    },
+    {
+      "id": "293",
+      "raw": "SELECT T2.District FROM shop AS T1 JOIN evaluation AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T1.Number_products < 3000 AND T2.Number_products > 10000"
+    },
+    {
+      "id": "294",
+      "raw": "SELECT DISTINCT T1.District FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T1.Number_products < 3000 AND T2.Is_full_time = FALSE OR T1.Number_products > 10000 AND T2.Is_full_time = TRUE"
+    },
+    {
+      "id": "295",
+      "raw": "SELECT count(DISTINCT LOCATION) FROM shop"
+    },
+    {
+      "id": "296",
+      "raw": "SELECT count(DISTINCT LOCATION) FROM shop"
+    },
+    {
+      "id": "297",
+      "raw": "SELECT count(*) FROM Documents"
+    },
+    {
+      "id": "298",
+      "raw": "SELECT count(*) FROM Documents"
+    },
+    {
+      "id": "299",
+      "raw": "SELECT T1.document_id ,  T1.document_name ,  T1.document_description FROM Documents AS T1"
+    },
+    {
+      "id": "300",
+      "raw": "SELECT document_id ,  document_name ,  document_description FROM documents"
+    },
+    {
+      "id": "301",
+      "raw": "SELECT T2.document_name , T1.template_id FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T2.paragraph_text LIKE '%w%'"
+    },
+    {
+      "id": "302",
+      "raw": "SELECT T1.document_name ,  T2.template_id FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T2.paragraph_text LIKE '%w%'"
+    },
+    {
+      "id": "303",
+      "raw": "SELECT T1.document_id ,  T2.template_id ,  T2.template_details FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_name = \"Robbin CV\""
+    },
+    {
+      "id": "304",
+      "raw": "SELECT T1.document_id ,  T2.template_id ,  T2.template_details FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_name = \"Robbin CV.\""
+    },
+    {
+      "id": "305",
+      "raw": "SELECT count(DISTINCT T1.Template_Type_Code) FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "306",
+      "raw": "SELECT count(DISTINCT Template_ID) FROM Documents"
+    },
+    {
+      "id": "307",
+      "raw": "SELECT COUNT(*) FROM Documents WHERE Template_ID IN (SELECT Template_ID FROM Templates WHERE Template_Type_Code = 'PPT')"
+    },
+    {
+      "id": "308",
+      "raw": "SELECT COUNT(*) FROM Documents WHERE Template_ID IN (SELECT Template_ID FROM Templates WHERE Template_Type_Code = 'PPT')"
+    },
+    {
+      "id": "309",
+      "raw": "SELECT T1.Template_ID ,  COUNT(*) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID JOIN Templates AS T3 ON T2.Template_ID = T3.Template_ID GROUP BY T1.Template_ID"
+    },
+    {
+      "id": "310",
+      "raw": "SELECT T1.Template_ID ,  count(*) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID GROUP BY T1.Template_ID"
+    },
+    {
+      "id": "311",
+      "raw": "SELECT T1.Template_ID ,  T1.Template_Type_Code FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID  =  T2.Document_ID GROUP BY T1.Template_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "312",
+      "raw": "SELECT T1.Template_ID ,  T1.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID  =  T2.Template_ID GROUP BY T1.Template_ID ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "313",
+      "raw": "SELECT T1.Template_ID FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID GROUP BY T1.Template_ID HAVING COUNT(T2.Paragraph_ID) > 1"
+    },
+    {
+      "id": "314",
+      "raw": "SELECT T1.Template_ID FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID GROUP BY T1.Template_ID HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "315",
+      "raw": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T2.Document_ID IS NULL"
+    },
+    {
+      "id": "316",
+      "raw": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T2.Document_ID IS NULL"
+    },
+    {
+      "id": "317",
+      "raw": "SELECT count(*) FROM Templates"
+    },
+    {
+      "id": "318",
+      "raw": "SELECT count(*) FROM Templates"
+    },
+    {
+      "id": "319",
+      "raw": "SELECT T1.Template_ID ,  T1.Version_Number ,  T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "320",
+      "raw": "SELECT T1.Template_ID ,  T1.Version_Number ,  T1.Template_Type_Code FROM Templates AS T1"
+    },
+    {
+      "id": "321",
+      "raw": "SELECT DISTINCT Template_Type_Code FROM Templates"
+    },
+    {
+      "id": "322",
+      "raw": "SELECT DISTINCT Template_Type_Code FROM Templates"
+    },
+    {
+      "id": "323",
+      "raw": "SELECT Template_ID FROM Templates WHERE Template_Type_Code IN ('PP', 'PPT')"
+    },
+    {
+      "id": "324",
+      "raw": "SELECT Template_ID FROM Templates WHERE Template_Type_Code IN ('PP', 'PPT')"
+    },
+    {
+      "id": "325",
+      "raw": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV'"
+    },
+    {
+      "id": "326",
+      "raw": "SELECT COUNT(*) FROM Templates WHERE Template_Type_Code = 'CV'"
+    },
+    {
+      "id": "327",
+      "raw": "SELECT T2.Version_Number ,  T2.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID  =  T2.Template_ID WHERE T2.Version_Number  >  5"
+    },
+    {
+      "id": "328",
+      "raw": "SELECT T2.Version_Number ,  T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID  =  T2.Template_ID WHERE T2.Version_Number  >  5"
+    },
+    {
+      "id": "329",
+      "raw": "SELECT T1.Template_Type_Code ,  count(*) FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T1.Template_Type_Code"
+    },
+    {
+      "id": "330",
+      "raw": "SELECT T1.Template_Type_Code ,  count(*) FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T1.Template_Type_Code"
+    },
+    {
+      "id": "331",
+      "raw": "SELECT T2.Template_Type_Code FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code GROUP BY T2.Template_Type_Code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "332",
+      "raw": "SELECT T2.Template_Type_Code FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code GROUP BY T2.Template_Type_Code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "333",
+      "raw": "SELECT Template_Type_Code FROM Templates GROUP BY Template_Type_Code HAVING count(*) < 3"
+    },
+    {
+      "id": "334",
+      "raw": "SELECT Template_Type_Code FROM Templates GROUP BY Template_Type_Code HAVING count(*) < 3"
+    },
+    {
+      "id": "335",
+      "raw": "SELECT MIN(Template_Version_Number) ,  T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "336",
+      "raw": "SELECT MIN(Template_Version_Number) ,  T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "337",
+      "raw": "SELECT T1.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID JOIN Paragraphs AS T3 ON T3.Document_ID = T1.Document_ID WHERE T3.Document_Name = \"Data base\""
+    },
+    {
+      "id": "338",
+      "raw": "SELECT T1.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Document_Name = 'Data base'"
+    },
+    {
+      "id": "339",
+      "raw": "SELECT T2.document_name FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T2.template_type_code = 'BK'"
+    },
+    {
+      "id": "340",
+      "raw": "SELECT T2.document_name FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id JOIN Templates AS T3 ON T2.template_id = T3.template_id WHERE T3.template_type_code = 'BK'"
+    },
+    {
+      "id": "341",
+      "raw": "SELECT T1.Template_Type_Code ,  COUNT(*) FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T1.Template_Type_Code"
+    },
+    {
+      "id": "342",
+      "raw": "SELECT T1.Template_Type_Code ,  count(*) FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T1.Template_Type_Code"
+    },
+    {
+      "id": "343",
+      "raw": "SELECT T2.Template_Type_Code FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T2.Template_Type_Code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "344",
+      "raw": "SELECT T1.Template_Type_Code FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID JOIN Templates AS T3 ON T2.Template_ID = T3.Template_ID GROUP BY T1.Template_Type_Code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "345",
+      "raw": "SELECT T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T2.Document_ID IS NULL"
+    },
+    {
+      "id": "346",
+      "raw": "SELECT T1.Template_Type_Code FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T2.Document_ID IS NULL"
+    },
+    {
+      "id": "347",
+      "raw": "SELECT Template_Type_Code ,  Template_Type_Description FROM Ref_Template_Types"
+    },
+    {
+      "id": "348",
+      "raw": "SELECT Template_Type_Code ,  Template_Type_Description FROM Ref_Template_Types"
+    },
+    {
+      "id": "349",
+      "raw": "SELECT T2.Template_Type_Description FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code WHERE T1.Template_Type_Code = \"AD\""
+    },
+    {
+      "id": "350",
+      "raw": "SELECT T2.Template_Type_Description FROM Templates AS T1 JOIN Ref_Template_Types AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code WHERE T1.Template_Type_Code = 'AD'"
+    },
+    {
+      "id": "351",
+      "raw": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = \"Book\""
+    },
+    {
+      "id": "352",
+      "raw": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = \"Book\""
+    },
+    {
+      "id": "353",
+      "raw": "SELECT DISTINCT T2.Template_Type_Description FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID"
+    },
+    {
+      "id": "354",
+      "raw": "SELECT DISTINCT T2.Template_Details FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID"
+    },
+    {
+      "id": "355",
+      "raw": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Template_Type_Description = \"Presentation\""
+    },
+    {
+      "id": "356",
+      "raw": "SELECT T1.Template_ID FROM Templates AS T1 JOIN Documents AS T2 ON T1.Template_ID = T2.Template_ID WHERE T2.Document_Description = 'Presentation'"
+    },
+    {
+      "id": "357",
+      "raw": "SELECT count(*) FROM paragraphs"
+    },
+    {
+      "id": "358",
+      "raw": "SELECT count(*) FROM paragraphs"
+    },
+    {
+      "id": "359",
+      "raw": "SELECT COUNT(*) FROM Paragraphs WHERE Document_ID = (SELECT Document_ID FROM Documents WHERE Document_Name = 'Summer Show')"
+    },
+    {
+      "id": "360",
+      "raw": "SELECT COUNT(*) FROM Paragraphs WHERE Document_ID = (SELECT Document_ID FROM Documents WHERE Document_Name = 'Summer Show')"
+    },
+    {
+      "id": "361",
+      "raw": "SELECT T2.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Paragraph_Text LIKE '%Korea%'"
+    },
+    {
+      "id": "362",
+      "raw": "SELECT T2.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Paragraph_Text LIKE '%Korea%'"
+    },
+    {
+      "id": "363",
+      "raw": "SELECT T1.Paragraph_ID ,  T1.Paragraph_Text FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID  =  T2.Document_ID WHERE T1.Document_Name  =  'Welcome to NY'"
+    },
+    {
+      "id": "364",
+      "raw": "SELECT T1.paragraph_id ,  T1.paragraph_text FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name = 'Welcome to NY'"
+    },
+    {
+      "id": "365",
+      "raw": "SELECT T2.Paragraph_Text FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = \"Customer reviews\""
+    },
+    {
+      "id": "366",
+      "raw": "SELECT T2.Paragraph_Text FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Customer reviews'"
+    },
+    {
+      "id": "367",
+      "raw": "SELECT T1.document_id ,  count(*) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id ORDER BY T1.document_id"
+    },
+    {
+      "id": "368",
+      "raw": "SELECT DISTINCT T1.document_id ,  COUNT(T2.paragraph_id) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id ORDER BY T1.document_id"
+    },
+    {
+      "id": "369",
+      "raw": "SELECT T1.document_id ,  T1.document_name ,  COUNT(T2.paragraph_id) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id"
+    },
+    {
+      "id": "370",
+      "raw": "SELECT T1.document_id ,  T1.document_name ,  COUNT(T2.paragraph_id) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id"
+    },
+    {
+      "id": "371",
+      "raw": "SELECT DISTINCT T1.document_id FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id HAVING COUNT(T2.paragraph_id) >= 2"
+    },
+    {
+      "id": "372",
+      "raw": "SELECT document_id FROM paragraphs WHERE paragraph_id IN (SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) >= 2)"
+    },
+    {
+      "id": "373",
+      "raw": "SELECT T1.document_id ,  T1.document_name FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "374",
+      "raw": "SELECT T1.document_id ,  T1.document_name FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "375",
+      "raw": "SELECT MIN(Document_ID) FROM Paragraphs"
+    },
+    {
+      "id": "376",
+      "raw": "SELECT document_id FROM paragraphs ORDER BY paragraph_id ASC LIMIT 1"
+    },
+    {
+      "id": "377",
+      "raw": "SELECT T1.document_id FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T1.paragraph_id IN (1, 2)"
+    },
+    {
+      "id": "378",
+      "raw": "SELECT document_id FROM paragraphs WHERE paragraph_id IN (SELECT paragraph_id FROM paragraphs WHERE paragraph_text LIKE '%paragraph%' GROUP BY paragraph_id HAVING COUNT(*) BETWEEN 1 AND 2)"
+    },
+    {
+      "id": "379",
+      "raw": "SELECT T1.document_id FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T2.paragraph_text LIKE '%Brazil%' AND T2.paragraph_text LIKE '%Ireland%'"
+    },
+    {
+      "id": "380",
+      "raw": "SELECT document_id FROM paragraphs WHERE paragraph_text LIKE '%Brazil%' AND paragraph_text LIKE '%Ireland%'"
+    },
+    {
+      "id": "381",
+      "raw": "SELECT count(*) FROM teacher"
+    },
+    {
+      "id": "382",
+      "raw": "SELECT count(*) FROM teacher"
+    },
+    {
+      "id": "383",
+      "raw": "SELECT Name FROM teacher ORDER BY Age ASC"
+    },
+    {
+      "id": "384",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID ORDER BY T2.Age ASC"
+    },
+    {
+      "id": "385",
+      "raw": "SELECT Age ,  Hometown FROM teacher"
+    },
+    {
+      "id": "386",
+      "raw": "SELECT T1.age ,  T1.hometown FROM teacher AS T1"
+    },
+    {
+      "id": "387",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T2.Hometown != 'Little Lever Urban District'"
+    },
+    {
+      "id": "388",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T2.Hometown != 'Little Lever Urban District'"
+    },
+    {
+      "id": "389",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T2.Age IN ('32', '33')"
+    },
+    {
+      "id": "390",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T2.Age BETWEEN 32 AND 33"
+    },
+    {
+      "id": "391",
+      "raw": "SELECT T2.hometown FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id ORDER BY T1.age ASC LIMIT 1"
+    },
+    {
+      "id": "392",
+      "raw": "SELECT T2.Hometown FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID ORDER BY T1.Grade ASC LIMIT 1"
+    },
+    {
+      "id": "393",
+      "raw": "SELECT T2.Hometown ,  count(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Hometown"
+    },
+    {
+      "id": "394",
+      "raw": "SELECT T2.hometown ,  count(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T2.hometown"
+    },
+    {
+      "id": "395",
+      "raw": "SELECT T2.Hometown FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Hometown ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "396",
+      "raw": "SELECT T2.hometown FROM course AS T1 JOIN course_arrange AS T2 ON T1.course_id = T2.course_id GROUP BY T2.hometown ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "397",
+      "raw": "SELECT T2.hometown FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T2.hometown HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "398",
+      "raw": "SELECT T2.hometown FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T2.hometown HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "399",
+      "raw": "SELECT T1.Name ,  T2.Course FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID"
+    },
+    {
+      "id": "400",
+      "raw": "SELECT T1.Name ,  T2.Course FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID"
+    },
+    {
+      "id": "401",
+      "raw": "SELECT T1.Name ,  T2.Course FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID ORDER BY T2.Name ASC"
+    },
+    {
+      "id": "402",
+      "raw": "SELECT T1.Name ,  T2.Course FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID ORDER BY T1.Name"
+    },
+    {
+      "id": "403",
+      "raw": "SELECT T2.Name FROM course AS T1 JOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T2.Teacher_ID = T3.Teacher_ID WHERE T1.Course = \"Math\""
+    },
+    {
+      "id": "404",
+      "raw": "SELECT T2.Name FROM course AS T1 JOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T2.Teacher_ID = T3.Teacher_ID WHERE T1.Course = \"Math\""
+    },
+    {
+      "id": "405",
+      "raw": "SELECT T1.Name ,  COUNT(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Name"
+    },
+    {
+      "id": "406",
+      "raw": "SELECT T1.Name ,  COUNT(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Name"
+    },
+    {
+      "id": "407",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Name HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "408",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T2.Name HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "409",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T1.Course_ID IS NULL"
+    },
+    {
+      "id": "410",
+      "raw": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T1.Course_ID NOT IN (SELECT Course_ID FROM course_arrange)"
+    },
+    {
+      "id": "411",
+      "raw": "SELECT COUNT(*) FROM visit WHERE Age < 30"
+    },
+    {
+      "id": "412",
+      "raw": "SELECT v.Name FROM visit AS v JOIN visitor AS u ON v.visitor_id = u.ID WHERE u.Level_of_membership > 4 ORDER BY u.Level_of_membership DESC"
+    },
+    {
+      "id": "413",
+      "raw": "SELECT avg(T2.age) FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_id = T2.id WHERE T2.level_of_membership <= 4"
+    },
+    {
+      "id": "414",
+      "raw": "SELECT v.Name ,  v.Level_of_membership FROM visitor AS v JOIN visit AS vi ON v.ID = vi.visitor_id WHERE v.Level_of_membership > 4 ORDER BY v.Age ASC"
+    },
+    {
+      "id": "415",
+      "raw": "SELECT museum_id ,  name FROM museum ORDER BY num_of_staff DESC LIMIT 1"
+    },
+    {
+      "id": "416",
+      "raw": "SELECT avg(num_of_staff) FROM museum WHERE open_year < '2009'"
+    },
+    {
+      "id": "417",
+      "raw": "SELECT Open_Year ,  Num_of_Staff FROM museum WHERE Name = \"Plaza Museum\""
+    },
+    {
+      "id": "418",
+      "raw": "SELECT m.Name FROM museum AS m JOIN visitor AS v ON m.Museum_ID = v.Museum_ID JOIN visit AS vi ON v.ID = vi.visitor_ID WHERE m.Num_of_Staff > (SELECT MIN(Num_of_Staff) FROM museum WHERE Open_Year > '2010')"
+    },
+    {
+      "id": "419",
+      "raw": "SELECT v.id ,  v.name ,  v.age FROM visit AS v JOIN visitor AS u ON v.visitor_id = u.id GROUP BY v.id HAVING count(*) > 1"
+    },
+    {
+      "id": "420",
+      "raw": "SELECT v.id ,  v.name ,  v.level_of_membership FROM visit AS v JOIN visitor AS u ON v.visitor_id = u.id JOIN museum AS m ON v.museum_id = m.museum_id ORDER BY v.total_spent DESC LIMIT 1"
+    },
+    {
+      "id": "421",
+      "raw": "SELECT v.id ,  v.name FROM visit AS v JOIN museum AS m ON v.museum_id = m.museum_id GROUP BY v.museum_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "422",
+      "raw": "SELECT Name FROM museum WHERE Museum_ID NOT IN (SELECT Museum_ID FROM visit)"
+    },
+    {
+      "id": "423",
+      "raw": "SELECT v.Name ,  v.Age FROM visit AS v JOIN visitor AS u ON v.visitor_id = u.ID GROUP BY v.visitor_id ORDER BY SUM(v.Num_of_Ticket) DESC LIMIT 1"
+    },
+    {
+      "id": "424",
+      "raw": "SELECT avg(Total_spent) ,  max(Total_spent) FROM visit"
+    },
+    {
+      "id": "425",
+      "raw": "SELECT SUM(Total_spent) FROM visit WHERE Level_of_membership = 1"
+    },
+    {
+      "id": "426",
+      "raw": "SELECT v.Name FROM visit AS v JOIN museum AS m ON v.Museum_ID = m.Museum_ID WHERE m.Open_Year < '2009' AND m.Open_Year > '2011'"
+    },
+    {
+      "id": "427",
+      "raw": "SELECT COUNT(DISTINCT v.ID) FROM visit AS v JOIN museum AS m ON v.Museum_ID = m.Museum_ID WHERE m.Open_Year < '2010'"
+    },
+    {
+      "id": "428",
+      "raw": "SELECT COUNT(*) FROM museum WHERE Open_Year BETWEEN '2013' AND '2008'"
+    },
+    {
+      "id": "429",
+      "raw": "SELECT count(*) FROM players"
+    },
+    {
+      "id": "430",
+      "raw": "SELECT count(*) FROM players"
+    },
+    {
+      "id": "431",
+      "raw": "SELECT count(*) FROM matches"
+    },
+    {
+      "id": "432",
+      "raw": "SELECT count(*) FROM matches"
+    },
+    {
+      "id": "433",
+      "raw": "SELECT T1.first_name ,  T1.birth_date FROM players AS T1 JOIN country_players AS T2 ON T1.player_id = T2.player_id WHERE T2.country_code = \"USA\""
+    },
+    {
+      "id": "434",
+      "raw": "SELECT T1.first_name ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id WHERE T1.country_code = \"USA\""
+    },
+    {
+      "id": "435",
+      "raw": "SELECT avg(winner_age) , avg(loser_age) FROM matches"
+    },
+    {
+      "id": "436",
+      "raw": "SELECT avg(winner_age) , avg(loser_age) FROM matches"
+    },
+    {
+      "id": "437",
+      "raw": "SELECT avg(ranking_points) FROM rankings"
+    },
+    {
+      "id": "438",
+      "raw": "SELECT avg(ranking_points) FROM rankings"
+    },
+    {
+      "id": "439",
+      "raw": "SELECT MAX(ranking) FROM rankings"
+    },
+    {
+      "id": "440",
+      "raw": "SELECT T2.ranking FROM matches AS T1 JOIN rankings AS T2 ON T1.loser_id = T2.player_id"
+    },
+    {
+      "id": "441",
+      "raw": "SELECT count(DISTINCT country_code) FROM players"
+    },
+    {
+      "id": "442",
+      "raw": "SELECT count(DISTINCT country_code) FROM players"
+    },
+    {
+      "id": "443",
+      "raw": "SELECT count(DISTINCT T1.first_name ,  T1.last_name) FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id"
+    },
+    {
+      "id": "444",
+      "raw": "SELECT count(DISTINCT loser_name) FROM matches"
+    },
+    {
+      "id": "445",
+      "raw": "SELECT T1.tourney_name FROM matches AS T1 JOIN rankings AS T2 ON T1.match_num = T2.match_num WHERE T2.tourney_id IN (SELECT tourney_id FROM rankings WHERE tours > 10)"
+    },
+    {
+      "id": "446",
+      "raw": "SELECT T1.tourney_name FROM matches AS T1 JOIN rankings AS T2 ON T1.match_num = T2.match_num WHERE T2.tours > 10"
+    },
+    {
+      "id": "447",
+      "raw": "SELECT T1.name FROM matches AS T1 JOIN rankings AS T2 ON T1.loser_id = T2.player_id WHERE T1.year = 2013 INTERSECT SELECT T1.name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.year = 2016"
+    },
+    {
+      "id": "448",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id WHERE T2.year BETWEEN 2013 AND 2016"
+    },
+    {
+      "id": "449",
+      "raw": "SELECT COUNT(*) FROM matches WHERE YEAR(TOURNEY_DATE) BETWEEN 2013 AND 2016"
+    },
+    {
+      "id": "450",
+      "raw": "SELECT COUNT(*) FROM matches WHERE YEAR(tourney_date) BETWEEN 2013 AND 2016"
+    },
+    {
+      "id": "451",
+      "raw": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id JOIN rankings AS T3 ON T2.loser_id = T3.player_id WHERE T3.tourney_name = 'WTA Championships' AND T3.tourney_id = 'Australian Open'"
+    },
+    {
+      "id": "452",
+      "raw": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id JOIN rankings AS T3 ON T2.loser_id = T3.player_id WHERE T2.winner_name = \"WTA Championships\" AND T2.winner_name = \"Australian Open\""
+    },
+    {
+      "id": "453",
+      "raw": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 ORDER BY T1.birth_date ASC LIMIT 1"
+    },
+    {
+      "id": "454",
+      "raw": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 ORDER BY T1.birth_date ASC LIMIT 1"
+    },
+    {
+      "id": "455",
+      "raw": "SELECT first_name ,  last_name FROM players ORDER BY birth_date"
+    },
+    {
+      "id": "456",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id ORDER BY T1.birth_date"
+    },
+    {
+      "id": "457",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id WHERE T2.hand = 'L' ORDER BY T1.birth_date"
+    },
+    {
+      "id": "458",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id WHERE T1.hand = \"L\" ORDER BY T1.birth_date"
+    },
+    {
+      "id": "459",
+      "raw": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY COUNT(T2.tours) DESC LIMIT 1"
+    },
+    {
+      "id": "460",
+      "raw": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "461",
+      "raw": "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "462",
+      "raw": "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "463",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.rank_points FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id ORDER BY T2.ranking DESC LIMIT 1"
+    },
+    {
+      "id": "464",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.winner_name ,  T1.winner_rank_points FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T2.minutes DESC LIMIT 1"
+    },
+    {
+      "id": "465",
+      "raw": "SELECT T1.name FROM rankings AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id JOIN players AS T3 ON T2.winner_id = T3.player_id WHERE T1.tourney_name = 'Australian Open' ORDER BY T1.ranking_points DESC LIMIT 1"
+    },
+    {
+      "id": "466",
+      "raw": "SELECT T1.name FROM rankings AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = \"Australian Open\" ORDER BY T1.ranking_points DESC LIMIT 1"
+    },
+    {
+      "id": "467",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id ORDER BY T1.minutes DESC LIMIT 1"
+    },
+    {
+      "id": "468",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM matches AS T1 JOIN rankings AS T2 ON T1.loser_id = T2.player_id ORDER BY T2.tours DESC LIMIT 1"
+    },
+    {
+      "id": "469",
+      "raw": "SELECT avg(ranking_points) , first_name FROM rankings GROUP BY player_id"
+    },
+    {
+      "id": "470",
+      "raw": "SELECT T1.first_name ,  avg(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name"
+    },
+    {
+      "id": "471",
+      "raw": "SELECT T1.player_id ,  T1.first_name ,  SUM(T2.ranking_points) FROM rankings AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id"
+    },
+    {
+      "id": "472",
+      "raw": "SELECT T1.first_name ,  SUM(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name"
+    },
+    {
+      "id": "473",
+      "raw": "SELECT country_code ,  count(*) FROM players GROUP BY country_code"
+    },
+    {
+      "id": "474",
+      "raw": "SELECT country_code ,  COUNT(*) FROM players GROUP BY country_code"
+    },
+    {
+      "id": "475",
+      "raw": "SELECT country_code FROM players GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "476",
+      "raw": "SELECT country_code FROM players GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "477",
+      "raw": "SELECT country_code FROM players GROUP BY country_code HAVING COUNT(player_id) > 50"
+    },
+    {
+      "id": "478",
+      "raw": "SELECT country_code FROM players GROUP BY country_code HAVING COUNT(*) > 50"
+    },
+    {
+      "id": "479",
+      "raw": "SELECT T1.ranking_date ,  count(*) FROM rankings AS T1 JOIN tourney AS T2 ON T1.tourney_id = T2.tourney_id GROUP BY T1.ranking_date"
+    },
+    {
+      "id": "480",
+      "raw": "SELECT T1.ranking_date ,  COUNT(*) FROM rankings AS T1 JOIN tourney AS T2 ON T1.tourney_id = T2.tourney_id GROUP BY T1.ranking_date"
+    },
+    {
+      "id": "481",
+      "raw": "SELECT YEAR(match_num) , COUNT(*) FROM matches GROUP BY YEAR(match_num)"
+    },
+    {
+      "id": "482",
+      "raw": "SELECT YEAR(match_num) , COUNT(*) FROM matches GROUP BY YEAR(match_num)"
+    },
+    {
+      "id": "483",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.rank FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T1.year ASC LIMIT 3"
+    },
+    {
+      "id": "484",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.rank FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T1.year ASC LIMIT 3"
+    },
+    {
+      "id": "485",
+      "raw": "SELECT COUNT(DISTINCT winner_id) FROM matches WHERE tourney_name = 'WTA Championships' AND winner_hand = 'L'"
+    },
+    {
+      "id": "486",
+      "raw": "SELECT COUNT(T1.player_id) FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id WHERE T1.tourney_name = 'WTA Championships' AND T2.hand = 'L'"
+    },
+    {
+      "id": "487",
+      "raw": "SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id JOIN matches AS T3 ON T2.player_id = T3.winner_id ORDER BY T2.ranking_points DESC LIMIT 1"
+    },
+    {
+      "id": "488",
+      "raw": "SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY SUM(T2.ranking_points) DESC LIMIT 1"
+    },
+    {
+      "id": "489",
+      "raw": "SELECT hand ,  count(*) FROM players GROUP BY hand"
+    },
+    {
+      "id": "490",
+      "raw": "SELECT hand ,  count(*) FROM players GROUP BY hand"
+    },
+    {
+      "id": "491",
+      "raw": "SELECT COUNT(*) FROM death"
+    },
+    {
+      "id": "492",
+      "raw": "SELECT name ,  tonnage FROM ship ORDER BY name DESC"
+    },
+    {
+      "id": "493",
+      "raw": "SELECT T1.name ,  T1.date ,  T1.result FROM battle AS T1"
+    },
+    {
+      "id": "494",
+      "raw": "SELECT max(killed) , min(killed) FROM death"
+    },
+    {
+      "id": "495",
+      "raw": "SELECT avg(injured) ,  ship_type FROM death GROUP BY ship_type"
+    },
+    {
+      "id": "496",
+      "raw": "SELECT T2.note ,  T2.injured FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id WHERE T2.tonnage = 't'"
+    },
+    {
+      "id": "497",
+      "raw": "SELECT T1.name ,  T2.result FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T1.bulgarian_commander != 'Boril'"
+    },
+    {
+      "id": "498",
+      "raw": "SELECT DISTINCT b.id ,  b.name FROM battle AS b JOIN ship AS s ON b.id = s.lost_in_battle WHERE s.ship_type = 'Brig'"
+    },
+    {
+      "id": "499",
+      "raw": "SELECT T1.id ,  T1.name FROM battle AS T1 JOIN death AS T2 ON T1.id  =  T2.caused_by_ship_id GROUP BY T1.id HAVING SUM(T2.killed)  >  10"
+    },
+    {
+      "id": "500",
+      "raw": "SELECT T2.id ,  T2.name FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id GROUP BY T2.id ORDER BY SUM(T1.injured) DESC LIMIT 1"
+    },
+    {
+      "id": "501",
+      "raw": "SELECT DISTINCT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T1.bulgarian_commander = 'Kaloyan' AND T1.latin_commander = 'Baldwin I'"
+    },
+    {
+      "id": "502",
+      "raw": "SELECT count(DISTINCT result) FROM battle"
+    },
+    {
+      "id": "503",
+      "raw": "SELECT COUNT(*) FROM battle WHERE lost_in_battle IS NULL AND tonnage = '225'"
+    },
+    {
+      "id": "504",
+      "raw": "SELECT T1.name ,  T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'Lettice' AND T2.name = 'HMS Atalanta'"
+    },
+    {
+      "id": "505",
+      "raw": "SELECT T1.name ,  T1.result ,  T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.lost_in_battle IS NULL AND T2.ship_type  =  'English Channel'"
+    },
+    {
+      "id": "506",
+      "raw": "SELECT T2.note FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id WHERE T2.ship_type LIKE '%East%'"
+    },
+    {
+      "id": "507",
+      "raw": "SELECT line_1 ,  line_2 FROM Addresses"
+    },
+    {
+      "id": "508",
+      "raw": "SELECT line_1 ,  line_2 FROM Addresses"
+    },
+    {
+      "id": "509",
+      "raw": "SELECT count(*) FROM courses"
+    },
+    {
+      "id": "510",
+      "raw": "SELECT count(*) FROM courses"
+    },
+    {
+      "id": "511",
+      "raw": "SELECT course_description FROM courses WHERE course_name = \"Math\""
+    },
+    {
+      "id": "512",
+      "raw": "SELECT course_description FROM Courses WHERE course_name = \"Math\""
+    },
+    {
+      "id": "513",
+      "raw": "SELECT T1.zip_postcode FROM addresses AS T1 JOIN city AS T2 ON T1.city_id = T2.city_id WHERE T2.name = \"Port Chelsea\""
+    },
+    {
+      "id": "514",
+      "raw": "SELECT zip_postcode FROM addresses WHERE city = 'Port Chelsea'"
+    },
+    {
+      "id": "515",
+      "raw": "SELECT T2.department_name ,  T2.department_id FROM Degree_Programs AS T1 JOIN Departments AS T2 ON T1.department_id = T2.department_id GROUP BY T2.department_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "516",
+      "raw": "SELECT T2.department_name ,  T2.department_id FROM Degree_Programs AS T1 JOIN Departments AS T2 ON T1.department_id = T2.department_id GROUP BY T2.department_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "517",
+      "raw": "SELECT COUNT(DISTINCT department_id) FROM Degree_Programs"
+    },
+    {
+      "id": "518",
+      "raw": "SELECT count(DISTINCT department_id) FROM Degree_Programs"
+    },
+    {
+      "id": "519",
+      "raw": "SELECT count(DISTINCT T1.degree_summary_name) FROM Degree_Programs AS T1"
+    },
+    {
+      "id": "520",
+      "raw": "SELECT count(DISTINCT degree_summary_name) FROM Degree_Programs"
+    },
+    {
+      "id": "521",
+      "raw": "SELECT COUNT(*) FROM Degrees_Programs WHERE department_id = (SELECT department_id FROM Departments WHERE department_name = 'Engineering')"
+    },
+    {
+      "id": "522",
+      "raw": "SELECT COUNT(*) FROM DEGREE_PROGRAMS WHERE department_id = (SELECT department_id FROM DEPARTMENTS WHERE department_name = 'Engineering')"
+    },
+    {
+      "id": "523",
+      "raw": "SELECT T1.section_name ,  T1.section_description FROM sections AS T1"
+    },
+    {
+      "id": "524",
+      "raw": "SELECT T1.section_name ,  T1.section_description FROM sections AS T1"
+    },
+    {
+      "id": "525",
+      "raw": "SELECT c.course_name ,  c.course_id FROM courses AS c JOIN sections AS s ON c.course_id = s.course_id GROUP BY c.course_id HAVING count(*) <= 2"
+    },
+    {
+      "id": "526",
+      "raw": "SELECT c.course_name ,  c.course_id FROM courses AS c JOIN student_ enrolment_courses AS se ON c.course_id = se.course_id WHERE se.section_count < 2"
+    },
+    {
+      "id": "527",
+      "raw": "SELECT section_name FROM sections ORDER BY section_name DESC"
+    },
+    {
+      "id": "528",
+      "raw": "SELECT T2.section_name FROM Sections AS T1 JOIN Course AS T2 ON T1.course_id = T2.course_id ORDER BY T1.section_name DESC"
+    },
+    {
+      "id": "529",
+      "raw": "SELECT T2.semester_name ,  T2.semester_id FROM students AS T1 JOIN student_ enrolment AS T2 ON T1.student_id = T2.student_id ORDER BY T1.date_first_registered DESC LIMIT 1"
+    },
+    {
+      "id": "530",
+      "raw": "SELECT T1.semester_name ,  T1.semester_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.semester_id ORDER BY COUNT(T2.student_id) DESC LIMIT 1"
+    },
+    {
+      "id": "531",
+      "raw": "SELECT department_description FROM departments WHERE department_name LIKE '%computer%'"
+    },
+    {
+      "id": "532",
+      "raw": "SELECT department_description FROM departments WHERE department_name LIKE '%computer%'"
+    },
+    {
+      "id": "533",
+      "raw": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM student_ enrolment AS T1 JOIN student_ enrolment_courses AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = '2nd' AND T2.semester_id = 1"
+    },
+    {
+      "id": "534",
+      "raw": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM student_ enrolment AS T1 JOIN student_ enrolment_courses AS T2 ON T1.student_id = T2.student_id JOIN courses AS T3 ON T2.course_id = T3.course_id WHERE T3.degree_program_id = 2 AND T2.semester_id = 1"
+    },
+    {
+      "id": "535",
+      "raw": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name FROM students AS T1 JOIN student_ enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Bachelor\""
+    },
+    {
+      "id": "536",
+      "raw": "SELECT first_name ,  middle_name ,  last_name FROM students WHERE degree_program_id = ( SELECT degree_program_id FROM degree_programs WHERE degree_summary_name = 'Bachelors' )"
+    },
+    {
+      "id": "537",
+      "raw": "SELECT T2.degree_program_id ,  COUNT(*) FROM student_ enrolment AS T1 JOIN degree_programs AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T2.degree_program_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "538",
+      "raw": "SELECT T2.degree_summary_name FROM student_ enrolment AS T1 JOIN student_ enrolment_courses AS T2 ON T1.student_enrolment_id = T2.student_enrolment_id GROUP BY T2.degree_summary_name ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "539",
+      "raw": "SELECT d.department_name ,  d.department_description FROM departments AS d JOIN student_ enrolment AS se ON d.department_id = se.degree_program_id GROUP BY d.department_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "540",
+      "raw": "SELECT T1.degree_program_id ,  T2.degree_summary_name FROM degree_programs AS T1 JOIN student_ enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "541",
+      "raw": "SELECT student_id ,  first_name ,  middle_name ,  last_name ,  COUNT(*) ,  student_enrolment_id FROM student_ enrolment GROUP BY student_enrolment_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "542",
+      "raw": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id ,  COUNT(*) FROM student_ enrolment AS T1 JOIN student_ enrolment_courses AS T2 ON T1.student_id = T2.student_id JOIN courses AS T3 ON T2.course_id = T3.course_id GROUP BY T1.student_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "543",
+      "raw": "SELECT DISTINCT T2.semester_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T2.student_enrolment_id IS NULL"
+    },
+    {
+      "id": "544",
+      "raw": "SELECT T2.semester_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.date_left IS NULL"
+    },
+    {
+      "id": "545",
+      "raw": "SELECT DISTINCT c.course_name FROM Courses AS c JOIN Student_Enrolment AS se ON c.course_id = se.course_id"
+    },
+    {
+      "id": "546",
+      "raw": "SELECT T2.course_name FROM student_ enrolment AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id"
+    },
+    {
+      "id": "547",
+      "raw": "SELECT c.course_name FROM courses AS c JOIN student_ enrolment AS se ON c.course_id = se.course_id GROUP BY c.course_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "548",
+      "raw": "SELECT c.course_name FROM courses AS c JOIN student_ enrolment AS se ON c.course_id = se.course_id GROUP BY c.course_id ORDER BY COUNT(se.student_id) DESC LIMIT 1"
+    },
+    {
+      "id": "549",
+      "raw": "SELECT T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.state_province_county = 'North Carolina' AND T2.degree_program_id IS NULL"
+    },
+    {
+      "id": "550",
+      "raw": "SELECT T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.state_province_county = 'North Carolina' AND T2.degree_program_id IS NULL"
+    },
+    {
+      "id": "551",
+      "raw": "SELECT T1.transcript_date ,  T1.transcript_id FROM Transcript AS T1 JOIN Transcript_Contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING COUNT(T2.student_course_id) >= 2"
+    },
+    {
+      "id": "552",
+      "raw": "SELECT T1.transcript_date ,  T1.transcript_id FROM Transcript AS T1 JOIN Transcript_Contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING COUNT(T2.course_id) >= 2"
+    },
+    {
+      "id": "553",
+      "raw": "SELECT T1.cell_mobile_number FROM students AS T1 JOIN student_ enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.first_name = 'Timmothy' AND T1.last_name = 'Ward'"
+    },
+    {
+      "id": "554",
+      "raw": "SELECT cell_mobile_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward'"
+    },
+    {
+      "id": "555",
+      "raw": "SELECT first_name ,  middle_name ,  last_name FROM students ORDER BY date_first_registered ASC LIMIT 1"
+    },
+    {
+      "id": "556",
+      "raw": "SELECT first_name ,  middle_name ,  last_name FROM students ORDER BY date_first_registered ASC LIMIT 1"
+    },
+    {
+      "id": "557",
+      "raw": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name FROM students AS T1 JOIN student_ enrolment AS T2 ON T1.student_id = T2.student_id ORDER BY T2.degree_program_id ASC LIMIT 1"
+    },
+    {
+      "id": "558",
+      "raw": "SELECT first_name ,  middle_name ,  last_name FROM students ORDER BY date_first_registered ASC LIMIT 1"
+    },
+    {
+      "id": "559",
+      "raw": "SELECT T1.first_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.current_address_id != T2.permanent_address_id"
+    },
+    {
+      "id": "560",
+      "raw": "SELECT first_name FROM students WHERE permanent_address_id != current_address_id"
+    },
+    {
+      "id": "561",
+      "raw": "SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 ,  T1.line_3 FROM addresses AS T1 JOIN student_ enrolment AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "562",
+      "raw": "SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 FROM addresses AS T1 JOIN student_ enrolment AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "563",
+      "raw": "SELECT AVG(transcript_date) FROM TRANSCRIPTS"
+    },
+    {
+      "id": "564",
+      "raw": "SELECT avg(transcript_date) FROM transcripts"
+    },
+    {
+      "id": "565",
+      "raw": "SELECT T1.transcript_date ,  T1.other_details FROM Transcript AS T1 JOIN Transcript_Contents AS T2 ON T1.transcript_id = T2.transcript_id"
+    },
+    {
+      "id": "566",
+      "raw": "SELECT MIN(transcript_date) , other_details FROM transcripts"
+    },
+    {
+      "id": "567",
+      "raw": "SELECT count(*) FROM TRANSCRIPTS"
+    },
+    {
+      "id": "568",
+      "raw": "SELECT count(*) FROM TRANSCRIPTS"
+    },
+    {
+      "id": "569",
+      "raw": "SELECT MAX(transcript_date) FROM transcripts"
+    },
+    {
+      "id": "570",
+      "raw": "SELECT MAX(transcript_date) FROM transcripts"
+    },
+    {
+      "id": "571",
+      "raw": "SELECT COUNT(DISTINCT T2.transcript_id) , T2.course_id FROM Transcript_Contents AS T1 JOIN Transcript AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T2.course_id"
+    },
+    {
+      "id": "572",
+      "raw": "SELECT COUNT(DISTINCT transcript_id) , course_id FROM Transcript_Contents GROUP BY course_id ORDER BY COUNT(DISTINCT transcript_id) DESC LIMIT 1"
+    },
+    {
+      "id": "573",
+      "raw": "SELECT MIN(transcript_date) , transcript_id FROM transcripts GROUP BY transcript_id ORDER BY COUNT(*) ASC LIMIT 1"
+    },
+    {
+      "id": "574",
+      "raw": "SELECT T1.transcript_date ,  T1.transcript_id FROM Transcript AS T1 JOIN Transcript_Contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id ORDER BY COUNT(*) ASC LIMIT 1"
+    },
+    {
+      "id": "575",
+      "raw": "SELECT T2.semester_name FROM Student_Enrolment AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.student_enrolment_id = T2.student_enrolment_id WHERE T1.degree_program_id = 1 AND T2.degree_program_id = 2"
+    },
+    {
+      "id": "576",
+      "raw": "SELECT semester_id FROM student_ enrolment WHERE degree_program_id IN (SELECT degree_program_id FROM degree_programs WHERE degree_summary_name = 'Masters' INTERSECT SELECT degree_program_id FROM degree_programs WHERE degree_summary_name = 'Bachelors')"
+    },
+    {
+      "id": "577",
+      "raw": "SELECT count(DISTINCT address_id) FROM Students"
+    },
+    {
+      "id": "578",
+      "raw": "SELECT DISTINCT T1.address_id FROM Addresses AS T1 JOIN Student_Enrolment AS T2 ON T1.address_id = T2.current_address_id"
+    },
+    {
+      "id": "579",
+      "raw": "SELECT * FROM students ORDER BY first_name DESC, middle_name DESC, last_name DESC"
+    },
+    {
+      "id": "580",
+      "raw": "SELECT other_student_details FROM students ORDER BY other_student_details DESC"
+    },
+    {
+      "id": "581",
+      "raw": "SELECT section_name FROM sections WHERE section_id = 1"
+    },
+    {
+      "id": "582",
+      "raw": "SELECT T2.course_description FROM sections AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id WHERE T1.section_name = \"h\""
+    },
+    {
+      "id": "583",
+      "raw": "SELECT T1.first_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id JOIN Addresses AS T3 ON T2.current_address_id = T3.address_id WHERE T3.country = 'Haiti' OR T1.cell_mobile_number = '09700166582'"
+    },
+    {
+      "id": "584",
+      "raw": "SELECT first_name FROM students WHERE permanent_address_id IN (SELECT address_id FROM addresses WHERE city = 'Haiti' OR cell_mobile_number = '09700166582')"
+    },
+    {
+      "id": "585",
+      "raw": "SELECT Title FROM Cartoon ORDER BY Title"
+    },
+    {
+      "id": "586",
+      "raw": "SELECT title FROM cartoon ORDER BY title ASC"
+    },
+    {
+      "id": "587",
+      "raw": "SELECT T1.Title FROM Cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.Series WHERE T2.Directed_by = \"Ben Jones\""
+    },
+    {
+      "id": "588",
+      "raw": "SELECT T1.Title FROM cartoon AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Directed_by = \"Ben Jones\""
+    },
+    {
+      "id": "589",
+      "raw": "SELECT COUNT(*) FROM Cartoon WHERE Directed_by = \"Joseph Kuhr\""
+    },
+    {
+      "id": "590",
+      "raw": "SELECT COUNT(*) FROM Cartoon WHERE Directed_by = 'Joseph Kuhr'"
+    },
+    {
+      "id": "591",
+      "raw": "SELECT T1.Title ,  T1.Directed_by FROM Cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.Series ORDER BY T2.Air_Date"
+    },
+    {
+      "id": "592",
+      "raw": "SELECT T1.Title ,  T1.Directed_by FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.Series ORDER BY T2.Air_Date"
+    },
+    {
+      "id": "593",
+      "raw": "SELECT T1.Title FROM Cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.Series WHERE T1.Directed_by = \"Ben Jones\" OR T1.Directed_by = \"Brandon Vietti\""
+    },
+    {
+      "id": "594",
+      "raw": "SELECT T1.Title FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.Series WHERE T1.Directed_by = 'Ben Jones' OR T1.Directed_by = 'Brandon Vietti'"
+    },
+    {
+      "id": "595",
+      "raw": "SELECT T1.Country ,  COUNT(*) FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel GROUP BY T1.Country ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "596",
+      "raw": "SELECT T1.Country ,  COUNT(*) FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel GROUP BY T1.Country ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "597",
+      "raw": "SELECT count(DISTINCT series_name) ,  count(DISTINCT content) FROM TV_Channel"
+    },
+    {
+      "id": "598",
+      "raw": "SELECT count(DISTINCT series_name) ,  count(DISTINCT content) FROM TV_Channel"
+    },
+    {
+      "id": "599",
+      "raw": "SELECT Content FROM TV_Channel WHERE series_name = \"Sky Radio\""
+    },
+    {
+      "id": "600",
+      "raw": "SELECT Content FROM TV_series WHERE Series_name = \"Sky Radio\""
+    },
+    {
+      "id": "601",
+      "raw": "SELECT Package_Option FROM TV_Channel WHERE Series_name = \"Sky Radio\""
+    },
+    {
+      "id": "602",
+      "raw": "SELECT Package_Option FROM TV_Channel WHERE Series_name = \"Sky Radio\""
+    },
+    {
+      "id": "603",
+      "raw": "SELECT COUNT(*) FROM TV_Channel WHERE Language = 'English'"
+    },
+    {
+      "id": "604",
+      "raw": "SELECT COUNT(*) FROM TV_Channel WHERE Language = \"English\""
+    },
+    {
+      "id": "605",
+      "raw": "SELECT T1.Language ,  count(*) FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel GROUP BY T1.Language ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "606",
+      "raw": "SELECT T2.Language ,  count(*) FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel GROUP BY T2.Language ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "607",
+      "raw": "SELECT Language ,  count(*) FROM TV_Channel GROUP BY Language"
+    },
+    {
+      "id": "608",
+      "raw": "SELECT T2.Language ,  COUNT(T1.id) FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel GROUP BY T2.Language"
+    },
+    {
+      "id": "609",
+      "raw": "SELECT T1.series_name FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.id = T2.channel WHERE T1.Title = \"The Rise of the Blue Beetle!\""
+    },
+    {
+      "id": "610",
+      "raw": "SELECT T2.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Title = \"The Rise of the Blue Beetle\""
+    },
+    {
+      "id": "611",
+      "raw": "SELECT T1.Title FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Series ORDER BY T1.Title"
+    },
+    {
+      "id": "612",
+      "raw": "SELECT T1.Title FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Series_id WHERE T1.series_name = \"Sky Radio\""
+    },
+    {
+      "id": "613",
+      "raw": "SELECT Episode FROM TV_series ORDER BY Rating"
+    },
+    {
+      "id": "614",
+      "raw": "SELECT Episode FROM TV_series ORDER BY Rating"
+    },
+    {
+      "id": "615",
+      "raw": "SELECT T2.episode ,  T2.rating FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.id = T2.channel ORDER BY T1.rating DESC LIMIT 3"
+    },
+    {
+      "id": "616",
+      "raw": "SELECT T2.episode ,  T2.rating FROM TV_series AS T1 JOIN TV_channel AS T2 ON T1.id = T2.channel ORDER BY T2.rating DESC LIMIT 3"
+    },
+    {
+      "id": "617",
+      "raw": "SELECT min(Share) , max(Share) FROM TV_series"
+    },
+    {
+      "id": "618",
+      "raw": "SELECT max(Share) , min(Share) FROM TV_series"
+    },
+    {
+      "id": "619",
+      "raw": "SELECT T1.Air_Date FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "620",
+      "raw": "SELECT Air_Date FROM TV_series WHERE Episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "621",
+      "raw": "SELECT T2.Weekly_Rank FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "622",
+      "raw": "SELECT T2.Weekly_Rank FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "623",
+      "raw": "SELECT T1.series_name FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.id = T2.id WHERE T1.episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "624",
+      "raw": "SELECT T2.series_name FROM TV_series AS T1 JOIN TV_channel AS T2 ON T1.id = T2.channel WHERE T1.episode = \"A Love of a Lifetime\""
+    },
+    {
+      "id": "625",
+      "raw": "SELECT T2.episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.channel = T2.id WHERE T1.series_name = \"Sky Radio\""
+    },
+    {
+      "id": "626",
+      "raw": "SELECT T2.episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.id = T2.channel WHERE T1.title = \"Sky Radio\""
+    },
+    {
+      "id": "627",
+      "raw": "SELECT T1.directed_by ,  count(*) FROM cartoon AS T1 JOIN director AS T2 ON T1.director_id = T2.id GROUP BY T1.directed_by"
+    },
+    {
+      "id": "628",
+      "raw": "SELECT T1.directed_by ,  count(*) FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.id = T2.episode GROUP BY T1.directed_by"
+    },
+    {
+      "id": "629",
+      "raw": "SELECT T1.production_code ,  T2.Channel FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.series_id ORDER BY T1.Air_Date DESC LIMIT 1"
+    },
+    {
+      "id": "630",
+      "raw": "SELECT T1.production_code ,  T2.channel FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.series_id ORDER BY T1.Air_Date DESC LIMIT 1"
+    },
+    {
+      "id": "631",
+      "raw": "SELECT T1.package_option ,  T2.series_name FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id  =  T2.channel WHERE T1.hight_definition_tv  =  \"Yes\""
+    },
+    {
+      "id": "632",
+      "raw": "SELECT T2.package_option ,  T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.channel WHERE T1.content LIKE '%High Definition TV%'"
+    },
+    {
+      "id": "633",
+      "raw": "SELECT T1.Country FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel JOIN Cartoon AS T3 ON T2.id = T3.Series WHERE T3.Directed_by = 'Todd Casey'"
+    },
+    {
+      "id": "634",
+      "raw": "SELECT T1.Country FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Series_id WHERE T2.Directed_by = 'Todd Casey'"
+    },
+    {
+      "id": "635",
+      "raw": "SELECT T1.Country FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Directed_by = 'Todd Casey' AND T2.Title NOT IN (SELECT T3.Title FROM TV_series AS T3 WHERE T3.Directed_by = 'Todd Casey')"
+    },
+    {
+      "id": "636",
+      "raw": "SELECT DISTINCT T1.Country FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Series WHERE T2.Directed_by != 'Todd Casey'"
+    },
+    {
+      "id": "637",
+      "raw": "SELECT T1.series_name ,  T1.Country FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id  =  T2.Channel JOIN cartoon AS T3 ON T2.id  =  T3.Series WHERE T3.Directed_by  =  \"Ben Jones\" AND T3.Written_by  =  \"Michael Chang\""
+    },
+    {
+      "id": "638",
+      "raw": "SELECT T1.series_name ,  T1.Country FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id  =  T2.Channel JOIN cartoon AS T3 ON T2.id  =  T3.Channel WHERE T3.Directed_by  =  \"Ben Jones\" OR T3.Directed_by  =  \"Michael Chang\""
+    },
+    {
+      "id": "639",
+      "raw": "SELECT T1.Pixel_aspect_ratio_PAR ,  T1.Country FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "640",
+      "raw": "SELECT T1.Pixel_aspect_ratio_PAR ,  T1.Country FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.Language != 'English'"
+    },
+    {
+      "id": "641",
+      "raw": "SELECT id FROM TV_Channel GROUP BY id HAVING count(*) > 2"
+    },
+    {
+      "id": "642",
+      "raw": "SELECT id FROM TV_Channel GROUP BY id HAVING count(*) > 2"
+    },
+    {
+      "id": "643",
+      "raw": "SELECT id FROM TV_Channel WHERE Channel NOT IN (SELECT Channel FROM TV_series WHERE Directed_by = 'Ben Jones')"
+    },
+    {
+      "id": "644",
+      "raw": "SELECT id FROM TV_Channel WHERE Channel NOT IN (SELECT Channel FROM TV_series WHERE Directed_by = 'Ben Jones')"
+    },
+    {
+      "id": "645",
+      "raw": "SELECT T2.package_option FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.channel WHERE T1.directed_by != 'Ben Jones'"
+    },
+    {
+      "id": "646",
+      "raw": "SELECT T2.package_option FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.channel WHERE T1.content LIKE '%Cartoon%' AND T2.directed_by != 'Ben Jones'"
+    },
+    {
+      "id": "647",
+      "raw": "SELECT count(*) FROM poker_player"
+    },
+    {
+      "id": "648",
+      "raw": "SELECT count(*) FROM poker_player"
+    },
+    {
+      "id": "649",
+      "raw": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC"
+    },
+    {
+      "id": "650",
+      "raw": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC"
+    },
+    {
+      "id": "651",
+      "raw": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player"
+    },
+    {
+      "id": "652",
+      "raw": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player"
+    },
+    {
+      "id": "653",
+      "raw": "SELECT avg(Earnings) FROM poker_player"
+    },
+    {
+      "id": "654",
+      "raw": "SELECT avg(Earnings) FROM poker_player"
+    },
+    {
+      "id": "655",
+      "raw": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+    },
+    {
+      "id": "656",
+      "raw": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+    },
+    {
+      "id": "657",
+      "raw": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    {
+      "id": "658",
+      "raw": "SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000"
+    },
+    {
+      "id": "659",
+      "raw": "SELECT Name FROM poker_player"
+    },
+    {
+      "id": "660",
+      "raw": "SELECT Name FROM poker_player"
+    },
+    {
+      "id": "661",
+      "raw": "SELECT Name FROM poker_player WHERE Earnings > 300000"
+    },
+    {
+      "id": "662",
+      "raw": "SELECT Name FROM poker_player WHERE Earnings > 300000"
+    },
+    {
+      "id": "663",
+      "raw": "SELECT Name FROM poker_player ORDER BY Final_Table_Made ASC"
+    },
+    {
+      "id": "664",
+      "raw": "SELECT Name FROM poker_player ORDER BY Final_Table_Made ASC"
+    },
+    {
+      "id": "665",
+      "raw": "SELECT Birth_Date FROM poker_player ORDER BY Earnings ASC LIMIT 1"
+    },
+    {
+      "id": "666",
+      "raw": "SELECT Birth_Date FROM poker_player ORDER BY Earnings ASC LIMIT 1"
+    },
+    {
+      "id": "667",
+      "raw": "SELECT T2.Money_Rank FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Final_Table_Made DESC LIMIT 1"
+    },
+    {
+      "id": "668",
+      "raw": "SELECT Money_Rank FROM poker_player ORDER BY Height DESC LIMIT 1"
+    },
+    {
+      "id": "669",
+      "raw": "SELECT avg(Earnings) FROM poker_player WHERE Height > 200"
+    },
+    {
+      "id": "670",
+      "raw": "SELECT avg(Earnings) FROM poker_player WHERE Height > 200"
+    },
+    {
+      "id": "671",
+      "raw": "SELECT Name FROM poker_player ORDER BY Earnings DESC"
+    },
+    {
+      "id": "672",
+      "raw": "SELECT Name FROM poker_player ORDER BY Earnings DESC"
+    },
+    {
+      "id": "673",
+      "raw": "SELECT Nationality ,  COUNT(*) FROM people GROUP BY Nationality"
+    },
+    {
+      "id": "674",
+      "raw": "SELECT Nationality ,  COUNT(*) FROM people GROUP BY Nationality"
+    },
+    {
+      "id": "675",
+      "raw": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "676",
+      "raw": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "677",
+      "raw": "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "678",
+      "raw": "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "679",
+      "raw": "SELECT Name ,  Birth_Date FROM people ORDER BY Name ASC"
+    },
+    {
+      "id": "680",
+      "raw": "SELECT Name ,  Birth_Date FROM people ORDER BY Name"
+    },
+    {
+      "id": "681",
+      "raw": "SELECT Name FROM people WHERE Nationality != \"Russia\""
+    },
+    {
+      "id": "682",
+      "raw": "SELECT Name FROM people WHERE Nationality != \"Russia\""
+    },
+    {
+      "id": "683",
+      "raw": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)"
+    },
+    {
+      "id": "684",
+      "raw": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)"
+    },
+    {
+      "id": "685",
+      "raw": "SELECT count(DISTINCT Nationality) FROM people"
+    },
+    {
+      "id": "686",
+      "raw": "SELECT count(DISTINCT Nationality) FROM people"
+    },
+    {
+      "id": "687",
+      "raw": "SELECT count(DISTINCT state) FROM AREA_CODE_STATE"
+    },
+    {
+      "id": "688",
+      "raw": "SELECT contestant_number ,  contestant_name FROM contestants ORDER BY contestant_name DESC"
+    },
+    {
+      "id": "689",
+      "raw": "SELECT vote_id ,  phone_number ,  state FROM votes"
+    },
+    {
+      "id": "690",
+      "raw": "SELECT max(area_code) , min(area_code) FROM AREA_CODE_STATE"
+    },
+    {
+      "id": "691",
+      "raw": "SELECT MAX(created) FROM VOTES WHERE state = 'CA'"
+    },
+    {
+      "id": "692",
+      "raw": "SELECT T2.contestant_name FROM contestants AS T1 JOIN VOTES AS T2 ON T1.contestant_number = T2.contestant_number WHERE T1.contestant_name != 'Jessie Alloway'"
+    },
+    {
+      "id": "693",
+      "raw": "SELECT DISTINCT state ,  created FROM votes"
+    },
+    {
+      "id": "694",
+      "raw": "SELECT T2.contestant_number ,  T2.contestant_name FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number  =  T2.contestant_number GROUP BY T2.contestant_number HAVING COUNT(*)  >=  2"
+    },
+    {
+      "id": "695",
+      "raw": "SELECT T1.contestant_number ,  T1.contestant_name FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number ORDER BY T1.created ASC LIMIT 1"
+    },
+    {
+      "id": "696",
+      "raw": "SELECT COUNT(*) FROM VOTES WHERE state IN ('NY', 'CA')"
+    },
+    {
+      "id": "697",
+      "raw": "SELECT COUNT(*) FROM VOTES WHERE state NOT IN (SELECT state FROM AREA_CODE_STATE)"
+    },
+    {
+      "id": "698",
+      "raw": "SELECT area_code FROM votes GROUP BY area_code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "699",
+      "raw": "SELECT T1.created ,  T2.state ,  T3.phone_number FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN AREA_CODE_STATE AS T3 ON T1.state  =  T3.state WHERE T2.name  =  'Tabatha Gehling'"
+    },
+    {
+      "id": "700",
+      "raw": "SELECT T1.area_code FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number WHERE T2.name = 'Tabatha Gehling' INTERSECT SELECT T1.area_code FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number WHERE T2.name = 'Kelly Clauss'"
+    },
+    {
+      "id": "701",
+      "raw": "SELECT T2.contestant_name FROM contestants AS T1 JOIN VOTES AS T2 ON T1.contestant_number = T2.contestant_number WHERE T1.contestant_name LIKE '%Al%'"
+    },
+    {
+      "id": "702",
+      "raw": "SELECT Name FROM country WHERE IndepYear > 1950"
+    },
+    {
+      "id": "703",
+      "raw": "SELECT Name FROM country WHERE IndepYear > 1950"
+    },
+    {
+      "id": "704",
+      "raw": "SELECT COUNT(*) FROM country WHERE GovernmentForm = \"Republic\""
+    },
+    {
+      "id": "705",
+      "raw": "SELECT COUNT(*) FROM country WHERE GovernmentForm = 'Republic'"
+    },
+    {
+      "id": "706",
+      "raw": "SELECT SUM(SurfaceArea) FROM country WHERE Region = 'Caribbean'"
+    },
+    {
+      "id": "707",
+      "raw": "SELECT SUM(SurfaceArea) FROM country"
+    },
+    {
+      "id": "708",
+      "raw": "SELECT T2.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = \"Anguilla\""
+    },
+    {
+      "id": "709",
+      "raw": "SELECT T2.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = \"Anguilla\""
+    },
+    {
+      "id": "710",
+      "raw": "SELECT T2.Region FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Name = \"Kabul\""
+    },
+    {
+      "id": "711",
+      "raw": "SELECT T2.Region FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Name = \"Kabul\""
+    },
+    {
+      "id": "712",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = \"Aruba\" ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "713",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = \"Aruba\" ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "714",
+      "raw": "SELECT Population ,  LifeExpectancy FROM country WHERE Name = \"Brazil\""
+    },
+    {
+      "id": "715",
+      "raw": "SELECT Population ,  LifeExpectancy FROM country WHERE Code = 'Brazil'"
+    },
+    {
+      "id": "716",
+      "raw": "SELECT T2.Region ,  T2.Population FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  \"Angola\""
+    },
+    {
+      "id": "717",
+      "raw": "SELECT T2.Region ,  T1.Population FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  \"Angola\""
+    },
+    {
+      "id": "718",
+      "raw": "SELECT AVG(LifeExpectancy) FROM country WHERE Region = 'Central Africa'"
+    },
+    {
+      "id": "719",
+      "raw": "SELECT AVG(LifeExpectancy) FROM city WHERE CountryCode = 'Zambia'"
+    },
+    {
+      "id": "720",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Region = 'Asia' ORDER BY T1.LifeExpectancy ASC LIMIT 1"
+    },
+    {
+      "id": "721",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'Asia' ORDER BY T1.LifeExpectancy ASC LIMIT 1"
+    },
+    {
+      "id": "722",
+      "raw": "SELECT SUM(Population) ,  GNP FROM country WHERE Region = 'Asia'"
+    },
+    {
+      "id": "723",
+      "raw": "SELECT SUM(LifeExpectancy) ,  GNP FROM country WHERE Region = 'Asia'"
+    },
+    {
+      "id": "724",
+      "raw": "SELECT AVG(LifeExpectancy) FROM country WHERE Continent = 'Africa' AND Region = 'Republics'"
+    },
+    {
+      "id": "725",
+      "raw": "SELECT AVG(LifeExpectancy) FROM country WHERE Continent = 'Africa' AND Region = 'Republic'"
+    },
+    {
+      "id": "726",
+      "raw": "SELECT SUM(SurfaceArea) FROM country WHERE Continent = 'Asia' OR Continent = 'Europe'"
+    },
+    {
+      "id": "727",
+      "raw": "SELECT SUM(SurfaceArea) FROM country WHERE Continent = 'Asia' OR Continent = 'Europe'"
+    },
+    {
+      "id": "728",
+      "raw": "SELECT COUNT(DISTINCT T1.Population) FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Name = 'Gelderland' AND T1.District = 'Gelderland district'"
+    },
+    {
+      "id": "729",
+      "raw": "SELECT SUM(Population) FROM city WHERE District = 'Gelderland'"
+    },
+    {
+      "id": "730",
+      "raw": "SELECT avg(GNP) ,  sum(population) FROM country WHERE governmentform = \"US territory\""
+    },
+    {
+      "id": "731",
+      "raw": "SELECT avg(GNP) ,  sum(population) FROM country WHERE T2.Region LIKE \"%US%\""
+    },
+    {
+      "id": "732",
+      "raw": "SELECT count(DISTINCT Language) FROM countrylanguage"
+    },
+    {
+      "id": "733",
+      "raw": "SELECT count(DISTINCT language) FROM countrylanguage"
+    },
+    {
+      "id": "734",
+      "raw": "SELECT COUNT(DISTINCT GovernmentForm) FROM country WHERE Region = 'Africa'"
+    },
+    {
+      "id": "735",
+      "raw": "SELECT count(DISTINCT GovernmentForm) FROM country"
+    },
+    {
+      "id": "736",
+      "raw": "SELECT SUM(T2.Percentage) FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Name = 'Aruba'"
+    },
+    {
+      "id": "737",
+      "raw": "SELECT COUNT(*) FROM countrylanguage WHERE CountryCode = 'AR'"
+    },
+    {
+      "id": "738",
+      "raw": "SELECT COUNT(*) FROM countrylanguage WHERE CountryCode = 'AF'"
+    },
+    {
+      "id": "739",
+      "raw": "SELECT COUNT(*) FROM countrylanguage WHERE CountryCode = 'AF'"
+    },
+    {
+      "id": "740",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "741",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "742",
+      "raw": "SELECT T2.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T2.Continent ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "743",
+      "raw": "SELECT T2.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T2.Continent ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "744",
+      "raw": "SELECT COUNT(DISTINCT T1.Code) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.Language = 'Dutch'"
+    },
+    {
+      "id": "745",
+      "raw": "SELECT COUNT(DISTINCT T1.Code) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' OR T2.Language = 'Dutch'"
+    },
+    {
+      "id": "746",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.Language = 'French'"
+    },
+    {
+      "id": "747",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.Language = 'French'"
+    },
+    {
+      "id": "748",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T2.IsOfficial = 'Yes' INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'French' AND T2.IsOfficial = 'Yes'"
+    },
+    {
+      "id": "749",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' OR T2.Language = 'French'"
+    },
+    {
+      "id": "750",
+      "raw": "SELECT count(DISTINCT T2.Continent) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = 'Chinese'"
+    },
+    {
+      "id": "751",
+      "raw": "SELECT COUNT(DISTINCT T2.Continent) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Chinese'"
+    },
+    {
+      "id": "752",
+      "raw": "SELECT DISTINCT T2.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language IN ('English', 'Dutch')"
+    },
+    {
+      "id": "753",
+      "raw": "SELECT DISTINCT T2.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language IN ('Dutch', 'English')"
+    },
+    {
+      "id": "754",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.IsOfficial = 'Yes' OR T2.Language = 'English' OR T2.Language = 'Dutch'"
+    },
+    {
+      "id": "755",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.IsOfficial = 'Yes' OR T2.Language = 'English' OR T2.Language = 'Dutch'"
+    },
+    {
+      "id": "756",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'Asia' ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "757",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Region = 'Asia' GROUP BY T2.Language ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "758",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.GovernmentForm = 'Republic' GROUP BY T2.Language HAVING COUNT(*) = 1"
+    },
+    {
+      "id": "759",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.GovernmentForm = 'Republic' GROUP BY T2.Language HAVING COUNT(*) = 1"
+    },
+    {
+      "id": "760",
+      "raw": "SELECT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T3.Language = 'English' ORDER BY T1.Population DESC LIMIT 1"
+    },
+    {
+      "id": "761",
+      "raw": "SELECT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Language = 'English' ORDER BY T1.Population DESC LIMIT 1"
+    },
+    {
+      "id": "762",
+      "raw": "SELECT T1.Name ,  T1.Population ,  T1.LifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode JOIN city AS T3 ON T3.CountryCode  =  T2.CountryCode WHERE T1.Continent  =  'Asia' ORDER BY T1.SurfaceArea DESC LIMIT 1"
+    },
+    {
+      "id": "763",
+      "raw": "SELECT T1.Name ,  T1.Population ,  T1.LifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'ASIAN' ORDER BY T1.Population DESC LIMIT 1"
+    },
+    {
+      "id": "764",
+      "raw": "SELECT avg(LifeExpectancy) FROM country WHERE Language != 'English'"
+    },
+    {
+      "id": "765",
+      "raw": "SELECT AVG(LifeExpectancy) FROM country WHERE Language != 'English'"
+    },
+    {
+      "id": "766",
+      "raw": "SELECT SUM(Population) FROM city WHERE CountryCode NOT IN (SELECT Code FROM countrylanguage WHERE Language = 'English')"
+    },
+    {
+      "id": "767",
+      "raw": "SELECT COUNT(T1.Population) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English'"
+    },
+    {
+      "id": "768",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.HeadOfState = 'Beatrix'"
+    },
+    {
+      "id": "769",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.HeadOfState = 'Beatrix'"
+    },
+    {
+      "id": "770",
+      "raw": "SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.FoundedBefore = 1930"
+    },
+    {
+      "id": "771",
+      "raw": "SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.FoundedBefore = 1930"
+    },
+    {
+      "id": "772",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Percentage > ( SELECT MAX(Percentage) FROM countrylanguage ) AND T1.Continent != 'Europe'"
+    },
+    {
+      "id": "773",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Region = 'Europe' ORDER BY T1.SurfaceArea DESC LIMIT 1"
+    },
+    {
+      "id": "774",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Population < ( SELECT MIN(Population) FROM country ) AND T2.Language IN ( SELECT Language FROM countrylanguage WHERE Language = 'Arabic' )"
+    },
+    {
+      "id": "775",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Population < ( SELECT MIN(Population) FROM country ) AND T2.Language = 'English'"
+    },
+    {
+      "id": "776",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Population > ( SELECT MAX(Population) FROM country ) AND T2.Language = 'English'"
+    },
+    {
+      "id": "777",
+      "raw": "SELECT T2.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Population > ( SELECT MAX(Population) FROM country ) AND T2.Language = 'English'"
+    },
+    {
+      "id": "778",
+      "raw": "SELECT Code FROM countrylanguage WHERE Language != 'English'"
+    },
+    {
+      "id": "779",
+      "raw": "SELECT Code FROM countrylanguage WHERE Language != 'English'"
+    },
+    {
+      "id": "780",
+      "raw": "SELECT Code FROM countrylanguage WHERE Language != 'English'"
+    },
+    {
+      "id": "781",
+      "raw": "SELECT T1.Code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English'"
+    },
+    {
+      "id": "782",
+      "raw": "SELECT Code FROM country WHERE Language != 'English' AND GovernmentForm != 'Republic'"
+    },
+    {
+      "id": "783",
+      "raw": "SELECT Code FROM country WHERE Language != 'English' AND NOT EXISTS (SELECT 1 FROM countrylanguage WHERE CountryCode = Code AND Language = 'English')"
+    },
+    {
+      "id": "784",
+      "raw": "SELECT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Continent = 'Europe' AND T2.Region = 'Western Europe' AND T2.Language != 'English'"
+    },
+    {
+      "id": "785",
+      "raw": "SELECT T1.Name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English' AND T2.IsOfficial = 'No'"
+    },
+    {
+      "id": "786",
+      "raw": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T3.Language = 'Chinese' AND T2.Continent = 'Asia'"
+    },
+    {
+      "id": "787",
+      "raw": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Continent = 'Asia' AND T2.Region = 'China' AND T2.IsOfficial = 'Yes'"
+    },
+    {
+      "id": "788",
+      "raw": "SELECT T1.Name ,  T1.IndependenceYear ,  T1.SurfaceArea FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Population ASC LIMIT 1"
+    },
+    {
+      "id": "789",
+      "raw": "SELECT T1.Name ,  T1.IndepYear ,  T1.SurfaceArea FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T1.Population ASC LIMIT 1"
+    },
+    {
+      "id": "790",
+      "raw": "SELECT T1.Population ,  T1.Name ,  T1.HeadOfState FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T1.SurfaceArea DESC LIMIT 1"
+    },
+    {
+      "id": "791",
+      "raw": "SELECT T1.Name ,  T1.Population ,  T1.HeadOfState FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode ORDER BY T1.SurfaceArea DESC LIMIT 1"
+    },
+    {
+      "id": "792",
+      "raw": "SELECT T1.Name ,  COUNT(T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Code HAVING COUNT(T2.Language) >= 3"
+    },
+    {
+      "id": "793",
+      "raw": "SELECT T1.Name ,  COUNT(T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Name HAVING COUNT(T2.Language) > 2"
+    },
+    {
+      "id": "794",
+      "raw": "SELECT COUNT(*) ,  District FROM city GROUP BY District HAVING AVG(Population) > (SELECT avg(Population) FROM city)"
+    },
+    {
+      "id": "795",
+      "raw": "SELECT T1.District ,  avg(T2.Population) FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code GROUP BY T1.District"
+    },
+    {
+      "id": "796",
+      "raw": "SELECT T2.GovernmentForm ,  T1.Population FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Percentage > 72"
+    },
+    {
+      "id": "797",
+      "raw": "SELECT DISTINCT T2.GovernmentForm ,  SUM(T1.Population) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Percentage > 72 GROUP BY T2.GovernmentForm"
+    },
+    {
+      "id": "798",
+      "raw": "SELECT AVG(LifeExpectancy) ,  SUM(Population) FROM country WHERE Continent IN ('Africa', 'Asia', 'Europe', 'North America', 'South America') AND AVG(LifeExpectancy) < 72"
+    },
+    {
+      "id": "799",
+      "raw": "SELECT T2.Continent ,  SUM(T1.Population) ,  AVG(T1.LifeExpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Percentage < 72 GROUP BY T2.Continent"
+    },
+    {
+      "id": "800",
+      "raw": "SELECT T1.Name ,  T1.SurfaceArea FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode ORDER BY T1.SurfaceArea DESC LIMIT 5"
+    },
+    {
+      "id": "801",
+      "raw": "SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5"
+    },
+    {
+      "id": "802",
+      "raw": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3"
+    },
+    {
+      "id": "803",
+      "raw": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3"
+    },
+    {
+      "id": "804",
+      "raw": "SELECT Name FROM country ORDER BY Population LIMIT 3"
+    },
+    {
+      "id": "805",
+      "raw": "SELECT Name FROM country ORDER BY Population LIMIT 3"
+    },
+    {
+      "id": "806",
+      "raw": "SELECT count(*) FROM country WHERE Region = 'Asia'"
+    },
+    {
+      "id": "807",
+      "raw": "SELECT count(*) FROM country WHERE Region = 'Asia'"
+    },
+    {
+      "id": "808",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.IsOfficial = 'Yes' AND T1.Continent = 'Europe' AND T1.Population = 80000"
+    },
+    {
+      "id": "809",
+      "raw": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'Europe' AND T1.Population = 80000"
+    },
+    {
+      "id": "810",
+      "raw": "SELECT SUM(Population) ,  AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000"
+    },
+    {
+      "id": "811",
+      "raw": "SELECT SUM(Population) ,  AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000"
+    },
+    {
+      "id": "812",
+      "raw": "SELECT T1.Name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Population BETWEEN 160000 AND 900000"
+    },
+    {
+      "id": "813",
+      "raw": "SELECT Name FROM city WHERE Population BETWEEN 160000 AND 900000"
+    },
+    {
+      "id": "814",
+      "raw": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T2.Language ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "815",
+      "raw": "SELECT Language FROM countrylanguage GROUP BY Language ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "816",
+      "raw": "SELECT T2.Language ,  T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "817",
+      "raw": "SELECT T1.Code ,  T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode ORDER BY T2.Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "818",
+      "raw": "SELECT COUNT(*) FROM countrylanguage WHERE Language = 'Spanish' AND Percentage = ( SELECT MAX(Percentage) FROM countrylanguage )"
+    },
+    {
+      "id": "819",
+      "raw": "SELECT COUNT(*) FROM countrylanguage WHERE Language = 'Spanish'"
+    },
+    {
+      "id": "820",
+      "raw": "SELECT Code FROM countrylanguage WHERE Language = 'Spanish' ORDER BY Percentage DESC LIMIT 1"
+    },
+    {
+      "id": "821",
+      "raw": "SELECT Code FROM countrylanguage WHERE Language = 'Spanish'"
+    },
+    {
+      "id": "822",
+      "raw": "SELECT count(*) FROM conductor"
+    },
+    {
+      "id": "823",
+      "raw": "SELECT count(*) FROM conductor"
+    },
+    {
+      "id": "824",
+      "raw": "SELECT Name FROM conductor ORDER BY Age ASC"
+    },
+    {
+      "id": "825",
+      "raw": "SELECT Name FROM conductor ORDER BY Age"
+    },
+    {
+      "id": "826",
+      "raw": "SELECT Name FROM conductor WHERE Nationality != \"USA\""
+    },
+    {
+      "id": "827",
+      "raw": "SELECT Name FROM conductor WHERE Nationality != \"USA\""
+    },
+    {
+      "id": "828",
+      "raw": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC"
+    },
+    {
+      "id": "829",
+      "raw": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC"
+    },
+    {
+      "id": "830",
+      "raw": "SELECT avg(Attendance) FROM show"
+    },
+    {
+      "id": "831",
+      "raw": "SELECT avg(Attendance) FROM show"
+    },
+    {
+      "id": "832",
+      "raw": "SELECT max(Share) , min(Share) FROM performance WHERE Type != \"Live final\""
+    },
+    {
+      "id": "833",
+      "raw": "SELECT max(Share) , min(Share) FROM performance WHERE Type != \"Live final\""
+    },
+    {
+      "id": "834",
+      "raw": "SELECT count(DISTINCT nationality) FROM conductor"
+    },
+    {
+      "id": "835",
+      "raw": "SELECT count(DISTINCT nationality) FROM conductor"
+    },
+    {
+      "id": "836",
+      "raw": "SELECT Name FROM conductor ORDER BY Year_of_Work DESC"
+    },
+    {
+      "id": "837",
+      "raw": "SELECT Name FROM conductor ORDER BY YEAR_OF_WORK DESC"
+    },
+    {
+      "id": "838",
+      "raw": "SELECT Name FROM conductor ORDER BY Year_of_Work DESC LIMIT 1"
+    },
+    {
+      "id": "839",
+      "raw": "SELECT Name FROM conductor ORDER BY YEAR_OF_WORK DESC LIMIT 1"
+    },
+    {
+      "id": "840",
+      "raw": "SELECT c.Name ,  o.Orchestra FROM conductor AS c JOIN orchestra AS o ON c.Conductor_ID = o.Conductor_ID"
+    },
+    {
+      "id": "841",
+      "raw": "SELECT c.Name , o.Orchestra FROM conductor AS c JOIN orchestra AS o ON c.Conductor_ID = o.Conductor_ID"
+    },
+    {
+      "id": "842",
+      "raw": "SELECT Name FROM conductor WHERE conductor_id IN (SELECT Conductor_ID FROM orchestra GROUP BY Conductor_ID HAVING COUNT(*) > 1)"
+    },
+    {
+      "id": "843",
+      "raw": "SELECT Name FROM conductor WHERE conductor_id IN (SELECT Conductor_ID FROM orchestra GROUP BY Conductor_ID HAVING COUNT(*) > 1)"
+    },
+    {
+      "id": "844",
+      "raw": "SELECT Name FROM conductor ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "845",
+      "raw": "SELECT Name FROM conductor ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "846",
+      "raw": "SELECT Name FROM conductor WHERE Conductor_ID IN (SELECT Conductor_ID FROM orchestra WHERE Year_of_Founded > 2008)"
+    },
+    {
+      "id": "847",
+      "raw": "SELECT Name FROM conductor WHERE Year_of_Work > 2008"
+    },
+    {
+      "id": "848",
+      "raw": "SELECT DISTINCT Record_Company ,  COUNT(*) FROM orchestra"
+    },
+    {
+      "id": "849",
+      "raw": "SELECT orchestra_orchestra_id ,  COUNT(*) FROM orchestra GROUP BY orchestra_orchestra_id"
+    },
+    {
+      "id": "850",
+      "raw": "SELECT DISTINCT T2.Major_Record_Format FROM orchestra AS T1 JOIN performance AS T2 ON T1.Orchestra_ID = T2.Orchestra_ID ORDER BY COUNT(*) ASC"
+    },
+    {
+      "id": "851",
+      "raw": "SELECT DISTINCT T2.major_record_format FROM orchestra AS T1 JOIN performance AS T2 ON T1.orchestra_id = T2.orchestra_id ORDER BY T2.share DESC"
+    },
+    {
+      "id": "852",
+      "raw": "SELECT r.Record_Company FROM orchestra r JOIN performance p ON r.Orchestra_ID = p.Orchestra_ID GROUP BY r.Record_Company ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "853",
+      "raw": "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "854",
+      "raw": "SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance)"
+    },
+    {
+      "id": "855",
+      "raw": "SELECT orchestra_id FROM performance WHERE performance_id NOT IN (SELECT performance_id FROM show)"
+    },
+    {
+      "id": "856",
+      "raw": "SELECT DISTINCT T2.Record_Company FROM orchestra AS T1 JOIN show AS T2 ON T1.Orchestra_ID = T2.Orchestra_ID WHERE T1.Year_of_Founded < 2003 OR T1.Year_of_Founded > 2003"
+    },
+    {
+      "id": "857",
+      "raw": "SELECT DISTINCT r.Record_Company FROM orchestra r JOIN show s ON r.Orchestra_ID = s.Orchestra_ID WHERE s.If_first_show = 'Y' AND s.Result = 'A' AND YEAR(r.Year_of_Founded) < 2003 OR YEAR(r.Year_of_Founded) > 2003"
+    },
+    {
+      "id": "858",
+      "raw": "SELECT COUNT(*) FROM orchestra WHERE Record_Company IN (\"CD\", \"DVD\")"
+    },
+    {
+      "id": "859",
+      "raw": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')"
+    },
+    {
+      "id": "860",
+      "raw": "SELECT DISTINCT YEAR_OF_Founded FROM orchestra WHERE COUNT(*) > 1"
+    },
+    {
+      "id": "861",
+      "raw": "SELECT DISTINCT YEAR_OF_Founded FROM orchestra WHERE COUNT(*) > 1"
+    },
+    {
+      "id": "862",
+      "raw": "SELECT count(*) FROM Highschooler"
+    },
+    {
+      "id": "863",
+      "raw": "SELECT count(*) FROM Highschooler"
+    },
+    {
+      "id": "864",
+      "raw": "SELECT h.name ,  h.grade FROM Highschooler AS h"
+    },
+    {
+      "id": "865",
+      "raw": "SELECT h.name ,  h.grade FROM Highschooler AS h"
+    },
+    {
+      "id": "866",
+      "raw": "SELECT grade FROM Highschooler"
+    },
+    {
+      "id": "867",
+      "raw": "SELECT h.grade FROM Highschooler AS h"
+    },
+    {
+      "id": "868",
+      "raw": "SELECT grade FROM Highschooler WHERE name = \"Kyle\""
+    },
+    {
+      "id": "869",
+      "raw": "SELECT grade FROM Highschooler WHERE name = \"Kyle\""
+    },
+    {
+      "id": "870",
+      "raw": "SELECT name FROM Highschooler WHERE grade = 10"
+    },
+    {
+      "id": "871",
+      "raw": "SELECT name FROM Highschooler WHERE grade = 10"
+    },
+    {
+      "id": "872",
+      "raw": "SELECT ID FROM Highschooler WHERE name = \"Kyle\""
+    },
+    {
+      "id": "873",
+      "raw": "SELECT ID FROM Highschooler WHERE name = \"Kyle\""
+    },
+    {
+      "id": "874",
+      "raw": "SELECT COUNT(*) FROM Highschooler WHERE grade IN (9, 10)"
+    },
+    {
+      "id": "875",
+      "raw": "SELECT count(*) FROM Highschooler WHERE grade IN (9, 10)"
+    },
+    {
+      "id": "876",
+      "raw": "SELECT grade ,  count(*) FROM Highschooler GROUP BY grade"
+    },
+    {
+      "id": "877",
+      "raw": "SELECT grade ,  COUNT(*) FROM Highschooler GROUP BY grade"
+    },
+    {
+      "id": "878",
+      "raw": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "879",
+      "raw": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "880",
+      "raw": "SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 4"
+    },
+    {
+      "id": "881",
+      "raw": "SELECT grade FROM Highschooler WHERE ID IN (SELECT student_id FROM Likes WHERE liked_id IN (SELECT student_id FROM Friend WHERE friend_id IN (SELECT student_id FROM Highschooler WHERE grade >= 4)))"
+    },
+    {
+      "id": "882",
+      "raw": "SELECT student_id ,  count(*) FROM Likes GROUP BY student_id"
+    },
+    {
+      "id": "883",
+      "raw": "SELECT h.ID ,  COUNT(f.friend_id) FROM Friend AS f JOIN Highschooler AS h ON f.student_id = h.ID GROUP BY h.ID"
+    },
+    {
+      "id": "884",
+      "raw": "SELECT h.name ,  COUNT(f.friend_id) FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id JOIN Friend AS f ON l.liked_id = f.student_id GROUP BY h.name"
+    },
+    {
+      "id": "885",
+      "raw": "SELECT h.name ,  COUNT(f.friend_id) FROM Highschooler AS h JOIN Friend AS f ON h.id = f.student_id GROUP BY h.name"
+    },
+    {
+      "id": "886",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Friend AS f ON h.id = f.student_id GROUP BY h.id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "887",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id GROUP BY h.id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "888",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id GROUP BY h.name HAVING COUNT(l.student_id) >= 3"
+    },
+    {
+      "id": "889",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Friend AS f ON h.id = f.student_id JOIN Likes AS l ON f.friend_id = l.student_id GROUP BY h.id HAVING COUNT(l.student_id) >= 3"
+    },
+    {
+      "id": "890",
+      "raw": "SELECT T1.name FROM Friend AS T1 JOIN Likes AS T2 ON T1.student_id = T2.student_id JOIN Highschooler AS T3 ON T2.friend_id = T3.ID WHERE T3.name = \"Kyle\""
+    },
+    {
+      "id": "891",
+      "raw": "SELECT T2.name FROM Friend AS T1 JOIN Likes AS T2 ON T1.friend_id = T2.student_id JOIN Highschooler AS T3 ON T2.student_id = T3.ID WHERE T3.name = \"Kyle\""
+    },
+    {
+      "id": "892",
+      "raw": "SELECT COUNT(DISTINCT friend_id) FROM Likes WHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle')"
+    },
+    {
+      "id": "893",
+      "raw": "SELECT COUNT(*) FROM Friend WHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle')"
+    },
+    {
+      "id": "894",
+      "raw": "SELECT student_id FROM Likes"
+    },
+    {
+      "id": "895",
+      "raw": "SELECT student_id FROM Likes WHERE liked_id NOT IN (SELECT student_id FROM Friend)"
+    },
+    {
+      "id": "896",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id WHERE l.liked_id IS NULL"
+    },
+    {
+      "id": "897",
+      "raw": "SELECT T1.name FROM Likes AS T1 JOIN Friend AS T2 ON T1.student_id = T2.student_id WHERE T2.friend_id IS NULL"
+    },
+    {
+      "id": "898",
+      "raw": "SELECT DISTINCT h.ID FROM Highschooler AS h JOIN Likes AS l ON h.ID = l.student_id JOIN Friend AS f ON l.liked_id = f.friend_id"
+    },
+    {
+      "id": "899",
+      "raw": "SELECT student_id FROM Likes"
+    },
+    {
+      "id": "900",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id JOIN Friend AS f ON l.liked_id = f.friend_id"
+    },
+    {
+      "id": "901",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id JOIN Friend AS f ON l.liked_id = f.friend_id"
+    },
+    {
+      "id": "902",
+      "raw": "SELECT student_id ,  count(*) FROM Likes GROUP BY student_id"
+    },
+    {
+      "id": "903",
+      "raw": "SELECT student_id ,  COUNT(*) FROM Likes GROUP BY student_id"
+    },
+    {
+      "id": "904",
+      "raw": "SELECT h.name ,  COUNT(*) FROM Likes AS l JOIN Highschooler AS h ON l.student_id = h.id GROUP BY h.name"
+    },
+    {
+      "id": "905",
+      "raw": "SELECT h.name ,  COUNT(l.liked_id) FROM Likes AS l JOIN Highschooler AS h ON l.student_id = h.id GROUP BY h.name"
+    },
+    {
+      "id": "906",
+      "raw": "SELECT h.name FROM likes AS l JOIN Highschooler AS h ON l.student_id = h.id ORDER BY COUNT(l.liked_id) DESC LIMIT 1"
+    },
+    {
+      "id": "907",
+      "raw": "SELECT T1.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.ID GROUP BY T1.student_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "908",
+      "raw": "SELECT T1.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.ID GROUP BY T1.student_id HAVING COUNT(T1.liked_id) >= 2"
+    },
+    {
+      "id": "909",
+      "raw": "SELECT T1.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.ID GROUP BY T1.student_id HAVING count(*) >= 2"
+    },
+    {
+      "id": "910",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Likes AS l ON h.id = l.student_id JOIN Friend AS f ON l.friend_id = f.student_id WHERE h.grade > 5 AND COUNT(f.student_id) >= 2"
+    },
+    {
+      "id": "911",
+      "raw": "SELECT h.name FROM Highschooler AS h JOIN Friend AS f ON h.id = f.student_id JOIN Likes AS l ON f.friend_id = l.student_id WHERE h.grade > 5 AND COUNT(l.student_id) >= 2"
+    },
+    {
+      "id": "912",
+      "raw": "SELECT COUNT(*) FROM Likes WHERE student_id = (SELECT student_id FROM Highschooler WHERE name = 'Kyle')"
+    },
+    {
+      "id": "913",
+      "raw": "SELECT COUNT(*) FROM Likes WHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle')"
+    },
+    {
+      "id": "914",
+      "raw": "SELECT avg(grade) FROM Friend"
+    },
+    {
+      "id": "915",
+      "raw": "SELECT avg(grade) FROM Friend"
+    },
+    {
+      "id": "916",
+      "raw": "SELECT MIN(grade) FROM Highschooler WHERE student_id NOT IN (SELECT student_id FROM Likes)"
+    },
+    {
+      "id": "917",
+      "raw": "SELECT MIN(grade) FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Likes)"
+    },
+    {
+      "id": "918",
+      "raw": "SELECT DISTINCT T1.state FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "919",
+      "raw": "SELECT DISTINCT T1.state FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "920",
+      "raw": "SELECT AVG(age) FROM Dogs WHERE dog_id IN (SELECT dog_id FROM Treatments)"
+    },
+    {
+      "id": "921",
+      "raw": "SELECT AVG(age) FROM Dogs WHERE dog_id IN (SELECT dog_id FROM Treatments)"
+    },
+    {
+      "id": "922",
+      "raw": "SELECT T2.first_name ,  T2.last_name ,  T2.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T1.state = 'Indiana' OR T2.treatment_type_code IN (SELECT T3.treatment_type_code FROM Treatments AS T3 JOIN Dogs AS T4 ON T3.dog_id = T4.dog_id GROUP BY T3.treatment_type_code HAVING COUNT(*) > 2)"
+    },
+    {
+      "id": "923",
+      "raw": "SELECT T2.professional_id ,  T2.last_name ,  T2.cell_number FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T1.state = 'Indiana' OR T2.treatment_type_code IN ('101', '102', '103') AND T2.count > 2"
+    },
+    {
+      "id": "924",
+      "raw": "SELECT T1.name FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T2.cost_of_treatment > 1000"
+    },
+    {
+      "id": "925",
+      "raw": "SELECT T1.name FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id JOIN Owners AS T3 ON T3.owner_id = T2.owner_id WHERE T3.last_name = 'Smith' AND T3.first_name = 'Johnson' AND T2.date_of_treatment < DATE_SUB(CURDATE(), INTERVAL 1000 DAY)"
+    },
+    {
+      "id": "926",
+      "raw": "SELECT DISTINCT T1.first_name FROM Professionals AS T1 JOIN Dogs AS T2 ON T1.professional_id = T2.owner_id WHERE T2.name IS NOT NULL"
+    },
+    {
+      "id": "927",
+      "raw": "SELECT DISTINCT T1.first_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.dog_id IS NULL"
+    },
+    {
+      "id": "928",
+      "raw": "SELECT T2.professional_id ,  T2.role_code ,  T2.email_address FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id WHERE T1.dog_id IS NULL"
+    },
+    {
+      "id": "929",
+      "raw": "SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id WHERE T2.dog_id  =  ( SELECT dog_id FROM Dogs )"
+    },
+    {
+      "id": "930",
+      "raw": "SELECT T1.owner_id ,  T1.first_name ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "931",
+      "raw": "SELECT T1.owner_id ,  T1.first_name ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "932",
+      "raw": "SELECT T2.professional_id ,  T2.role_code ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id GROUP BY T2.professional_id HAVING COUNT(T1.treatment_id) >= 2"
+    },
+    {
+      "id": "933",
+      "raw": "SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2"
+    },
+    {
+      "id": "934",
+      "raw": "SELECT T1.breed_name FROM breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code = T2.breed_code GROUP BY T1.breed_code ORDER BY COUNT(T2.dog_id) DESC LIMIT 1"
+    },
+    {
+      "id": "935",
+      "raw": "SELECT T1.breed_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.breed_code ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "936",
+      "raw": "SELECT T1.owner_id ,  T1.last_name FROM Treatments AS T1 JOIN Dogs AS T2 ON T1.dog_id = T2.dog_id WHERE T1.professional_id IN ( SELECT T2.professional_id FROM Treatments AS T1 JOIN Dogs AS T2 ON T1.dog_id = T2.dog_id GROUP BY T1.professional_id ORDER BY SUM(T1.cost_of_treatment) DESC LIMIT 1 )"
+    },
+    {
+      "id": "937",
+      "raw": "SELECT T1.owner_id ,  T1.last_name FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id JOIN Owners AS T3 ON T3.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY SUM(T2.cost_of_treatment) DESC LIMIT 1"
+    },
+    {
+      "id": "938",
+      "raw": "SELECT T2.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code WHERE T1.cost_of_treatment = ( SELECT MIN(cost_of_treatment) FROM Treatments )"
+    },
+    {
+      "id": "939",
+      "raw": "SELECT T2.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code ORDER BY T1.cost_of_treatment ASC LIMIT 1"
+    },
+    {
+      "id": "940",
+      "raw": "SELECT T1.owner_id ,  T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY SUM(T2.price) DESC LIMIT 1"
+    },
+    {
+      "id": "941",
+      "raw": "SELECT T1.owner_id ,  T1.zip_code FROM owners AS T1 JOIN checkin AS T2 ON T1.owner_id = T2.owner_id JOIN dogs AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ORDER BY SUM(T2.cost_of_treatment) DESC LIMIT 1"
+    },
+    {
+      "id": "942",
+      "raw": "SELECT T2.professional_id ,  T2.cell_number FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id GROUP BY T2.professional_id HAVING COUNT(T1.treatment_type_code) >= 2"
+    },
+    {
+      "id": "943",
+      "raw": "SELECT T1.professional_id ,  T1.cell_number FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >  2"
+    },
+    {
+      "id": "944",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T2.cost_of_treatment < ( SELECT avg(cost_of_treatment) FROM Treatments )"
+    },
+    {
+      "id": "945",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T2.cost_of_treatment < ( SELECT avg(cost_of_treatment) FROM Treatments )"
+    },
+    {
+      "id": "946",
+      "raw": "SELECT T2.date_of_treatment , T1.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "947",
+      "raw": "SELECT T1.date_of_treatment , T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "948",
+      "raw": "SELECT T2.cost_of_treatment ,  T3.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code JOIN Dogs AS T3 ON T1.dog_id = T3.dog_id"
+    },
+    {
+      "id": "949",
+      "raw": "SELECT T2.cost_of_treatment ,  T3.treatment_type_description FROM Treatments AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code JOIN Dogs AS T3 ON T1.dog_id = T3.dog_id"
+    },
+    {
+      "id": "950",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T2.size_description FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "951",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "952",
+      "raw": "SELECT T1.first_name ,  T2.name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "953",
+      "raw": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id"
+    },
+    {
+      "id": "954",
+      "raw": "SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T1.breed_code = 'Rare' ORDER BY T2.date_of_treatment DESC LIMIT 1"
+    },
+    {
+      "id": "955",
+      "raw": "SELECT d.name ,  t.date_of_treatment FROM Dogs AS d JOIN Treatments AS t ON d.dog_id = t.dog_id WHERE d.breed_code IN (SELECT breed_code FROM Breeds GROUP BY breed_code ORDER BY COUNT(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "956",
+      "raw": "SELECT T1.first_name ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.city = 'Virginia'"
+    },
+    {
+      "id": "957",
+      "raw": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state = \"Virginia\""
+    },
+    {
+      "id": "958",
+      "raw": "SELECT T1.date_arrived ,  T2.date_departed FROM checkin AS T1 JOIN dogs AS T2 ON T1.dog_id = T2.dog_id WHERE T1.treatment_type_code = 'Treatments'"
+    },
+    {
+      "id": "959",
+      "raw": "SELECT T1.date_arrived ,  T2.date_departed FROM Treatments AS T1 JOIN Dogs AS T2 ON T1.dog_id = T2.dog_id"
+    },
+    {
+      "id": "960",
+      "raw": "SELECT T2.last_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id = T2.owner_id ORDER BY T1.age ASC LIMIT 1"
+    },
+    {
+      "id": "961",
+      "raw": "SELECT T2.last_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id = T2.owner_id ORDER BY T1.age ASC LIMIT 1"
+    },
+    {
+      "id": "962",
+      "raw": "SELECT T1.email_address FROM Owners AS T1 JOIN Professional AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state IN ('Hawaii', 'Wisconsin')"
+    },
+    {
+      "id": "963",
+      "raw": "SELECT T1.email_address FROM Owners AS T1 JOIN Professional AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state IN ('Hawaii', 'Wisconsin')"
+    },
+    {
+      "id": "964",
+      "raw": "SELECT date_arrived ,  date_departed FROM dogs"
+    },
+    {
+      "id": "965",
+      "raw": "SELECT T1.date_arrived ,  T2.date_departed FROM dogs AS T1 JOIN checkin AS T2 ON T1.dog_id = T2.dog_id"
+    },
+    {
+      "id": "966",
+      "raw": "SELECT COUNT(*) FROM Treatments"
+    },
+    {
+      "id": "967",
+      "raw": "SELECT COUNT(*) FROM Treatments"
+    },
+    {
+      "id": "968",
+      "raw": "SELECT COUNT(DISTINCT T2.professional_id) FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "969",
+      "raw": "SELECT COUNT(DISTINCT T2.professional_id) FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "970",
+      "raw": "SELECT T2.role_code ,  T2.first_name ,  T2.street ,  T2.city ,  T2.state FROM professionals AS T1 JOIN Dogs AS T2 ON T1.professional_id = T2.professional_id WHERE T2.city LIKE '%West%'"
+    },
+    {
+      "id": "971",
+      "raw": "SELECT T2.role_code ,  T1.street ,  T1.city ,  T1.state FROM Owners AS T1 JOIN Professional AS T2 ON T1.owner_id = T2.owner_id WHERE T1.city LIKE '%West%'"
+    },
+    {
+      "id": "972",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.email_address FROM Owners AS T1 JOIN Dog AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state LIKE '%North%'"
+    },
+    {
+      "id": "973",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T1.email_address FROM Owners AS T1 JOIN Users AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state LIKE '%North%'"
+    },
+    {
+      "id": "974",
+      "raw": "SELECT COUNT(*) FROM Dogs WHERE age < (SELECT avg(age) FROM Dogs)"
+    },
+    {
+      "id": "975",
+      "raw": "SELECT COUNT(*) FROM Dogs WHERE age < (SELECT avg(age) FROM Dogs)"
+    },
+    {
+      "id": "976",
+      "raw": "SELECT MAX(cost_of_treatment) FROM Treatments"
+    },
+    {
+      "id": "977",
+      "raw": "SELECT T2.cost_of_treatment FROM Treatments AS T1 JOIN Dogs AS T2 ON T1.dog_id = T2.dog_id ORDER BY T1.date_of_treatment DESC LIMIT 1"
+    },
+    {
+      "id": "978",
+      "raw": "SELECT COUNT(T1.dog_id) FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T2.treatment_type_code IS NULL"
+    },
+    {
+      "id": "979",
+      "raw": "SELECT COUNT(T1.dog_id) FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T2.treatment_type_code IS NULL"
+    },
+    {
+      "id": "980",
+      "raw": "SELECT COUNT(owner_id) FROM Owners WHERE owner_id NOT IN (SELECT owner_id FROM Dogs)"
+    },
+    {
+      "id": "981",
+      "raw": "SELECT COUNT(DISTINCT owner_id) FROM Owners WHERE owner_id NOT IN (SELECT owner_id FROM Dogs)"
+    },
+    {
+      "id": "982",
+      "raw": "SELECT COUNT(DISTINCT T2.professional_id) FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id WHERE T1.dog_id IS NULL"
+    },
+    {
+      "id": "983",
+      "raw": "SELECT COUNT(DISTINCT T2.professional_id) FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id WHERE T1.dog_id IS NULL"
+    },
+    {
+      "id": "984",
+      "raw": "SELECT T1.name ,  T1.age ,  T1.weight FROM Dogs AS T1 JOIN Abandoned_Dogs AS T2 ON T1.dog_id = T2.dog_id WHERE T2.abandoned_yn = 1"
+    },
+    {
+      "id": "985",
+      "raw": "SELECT T1.name ,  T1.age ,  T1.weight FROM Dogs AS T1 JOIN Abandoned_Dogs AS T2 ON T1.dog_id = T2.dog_id WHERE T2.abandoned_yn = '1'"
+    },
+    {
+      "id": "986",
+      "raw": "SELECT avg(age) FROM Dogs"
+    },
+    {
+      "id": "987",
+      "raw": "SELECT avg(age) FROM Dogs"
+    },
+    {
+      "id": "988",
+      "raw": "SELECT MAX(age) FROM Dogs"
+    },
+    {
+      "id": "989",
+      "raw": "SELECT MAX(age) FROM Dogs"
+    },
+    {
+      "id": "990",
+      "raw": "SELECT T1.charge_type ,  T2.charge_amount FROM Charges AS T1 JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code"
+    },
+    {
+      "id": "991",
+      "raw": "SELECT charge_type ,  charge_amount FROM charges"
+    },
+    {
+      "id": "992",
+      "raw": "SELECT MAX(charge_amount) FROM Charges"
+    },
+    {
+      "id": "993",
+      "raw": "SELECT MAX(charge_amount) FROM Charges"
+    },
+    {
+      "id": "994",
+      "raw": "SELECT email_address ,  cell_number ,  home_phone FROM professionals"
+    },
+    {
+      "id": "995",
+      "raw": "SELECT T1.email_address ,  T1.cell_number ,  T1.home_phone FROM professionals AS T1"
+    },
+    {
+      "id": "996",
+      "raw": "SELECT DISTINCT breed_name ,  size_description FROM breeds"
+    },
+    {
+      "id": "997",
+      "raw": "SELECT DISTINCT T1.breed_type ,  T2.size_type FROM Dogs AS T1 JOIN Sizes AS T2 ON T1.size_code = T2.size_code"
+    },
+    {
+      "id": "998",
+      "raw": "SELECT T1.first_name ,  T2.treatment_type_description FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "999",
+      "raw": "SELECT T1.first_name ,  T1.last_name ,  T2.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id"
+    },
+    {
+      "id": "1000",
+      "raw": "SELECT count(*) FROM singer"
+    },
+    {
+      "id": "1001",
+      "raw": "SELECT count(*) FROM singer"
+    },
+    {
+      "id": "1002",
+      "raw": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC"
+    },
+    {
+      "id": "1003",
+      "raw": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC"
+    },
+    {
+      "id": "1004",
+      "raw": "SELECT Birth_Year , Citizenship FROM singer"
+    },
+    {
+      "id": "1005",
+      "raw": "SELECT Birth_Year , Citizenship FROM singer"
+    },
+    {
+      "id": "1006",
+      "raw": "SELECT Name FROM singer WHERE Citizenship != \"France\""
+    },
+    {
+      "id": "1007",
+      "raw": "SELECT Name FROM singer WHERE Citizenship != \"French\""
+    },
+    {
+      "id": "1008",
+      "raw": "SELECT Name FROM singer WHERE Birth_Year = 1948 OR Birth_Year = 1949"
+    },
+    {
+      "id": "1009",
+      "raw": "SELECT Name FROM singer WHERE Birth_Year BETWEEN 1948 AND 1949"
+    },
+    {
+      "id": "1010",
+      "raw": "SELECT Name FROM singer ORDER BY Net_Worth_Millions DESC LIMIT 1"
+    },
+    {
+      "id": "1011",
+      "raw": "SELECT Name FROM singer ORDER BY Net_Worth_Millions DESC LIMIT 1"
+    },
+    {
+      "id": "1012",
+      "raw": "SELECT DISTINCT Citizenship ,  COUNT(*) FROM singer GROUP BY Citizenship"
+    },
+    {
+      "id": "1013",
+      "raw": "SELECT COUNT(*) , Citizenship FROM singer GROUP BY Citizenship"
+    },
+    {
+      "id": "1014",
+      "raw": "SELECT citizenship FROM singer GROUP BY citizenship ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "1015",
+      "raw": "SELECT citizenship FROM singer GROUP BY citizenship ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "1016",
+      "raw": "SELECT DISTINCT Citizenship ,  MAX(Net_Worth_Millions) FROM singer"
+    },
+    {
+      "id": "1017",
+      "raw": "SELECT citizenship ,  max(Net_Worth_Millions) FROM singer GROUP BY citizenship"
+    },
+    {
+      "id": "1018",
+      "raw": "SELECT T1.title ,  T2.name FROM song AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id"
+    },
+    {
+      "id": "1019",
+      "raw": "SELECT T1.Title ,  T2.Name FROM song AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID"
+    },
+    {
+      "id": "1020",
+      "raw": "SELECT DISTINCT Name FROM singer WHERE Singer_ID IN (SELECT Singer_ID FROM song WHERE Sales > 300000)"
+    },
+    {
+      "id": "1021",
+      "raw": "SELECT DISTINCT Name FROM song WHERE Sales > 300000"
+    },
+    {
+      "id": "1022",
+      "raw": "SELECT Name FROM singer GROUP BY Singer_ID HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "1023",
+      "raw": "SELECT Name FROM singer GROUP BY Singer_ID HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "1024",
+      "raw": "SELECT s.Name ,  SUM(s.Sales) FROM singer AS s JOIN song AS t ON s.Singer_ID = t.Singer_ID GROUP BY s.Name"
+    },
+    {
+      "id": "1025",
+      "raw": "SELECT s.Name ,  SUM(s.Sales) FROM singer AS s JOIN song AS s ON s.Singer_ID = s.Singer_ID GROUP BY s.Name"
+    },
+    {
+      "id": "1026",
+      "raw": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)"
+    },
+    {
+      "id": "1027",
+      "raw": "SELECT s.Name FROM singer AS s JOIN song AS t ON s.Singer_ID = t.Singer_ID WHERE t.Song_ID NOT IN (SELECT Song_ID FROM song)"
+    },
+    {
+      "id": "1028",
+      "raw": "SELECT T1.citizenship FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T1.Birth_Year < 1945 OR T1.Birth_Year > 1955"
+    },
+    {
+      "id": "1029",
+      "raw": "SELECT DISTINCT Citizenship FROM singer WHERE Birth_Year < 1945 OR Birth_Year > 1955"
+    },
+    {
+      "id": "1030",
+      "raw": "SELECT count(*) FROM Other_Available_Features"
+    },
+    {
+      "id": "1031",
+      "raw": "SELECT T2.feature_type_name FROM Other_Available_Features AS T1 JOIN Other_Property_Features AS T2 ON T1.feature_id = T2.feature_id WHERE T1.feature_name = 'AirCon'"
+    },
+    {
+      "id": "1032",
+      "raw": "SELECT T2.property_type_description FROM Properties AS T1 JOIN Other_Property_Features AS T2 ON T1.property_id = T2.property_id WHERE T1.property_type_code = 'Property Type Code'"
+    },
+    {
+      "id": "1033",
+      "raw": "SELECT T1.property_name FROM Properties AS T1 JOIN Other_Property_Features AS T2 ON T1.property_id = T2.property_id WHERE T2.property_feature_description LIKE '%house%' OR T2.property_feature_description LIKE '%apartment%' AND T1.room_count > 1"
+    }
+  ]
+}

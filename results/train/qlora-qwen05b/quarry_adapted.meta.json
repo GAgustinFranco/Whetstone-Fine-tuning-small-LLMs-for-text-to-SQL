@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "bdcdaafab9bc03ab41382315b2c1b86f3dd6b686",
+    "git_dirty": true,
+    "config_hash": "0dddc8f67dd2d63c8f6653d1db6dec2b9e2b475593f2a659be0906915e0f67f5",
+    "seed": 42,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T16:14:23+00:00"
+  },
+  "settings": {
+    "model": "outputs/qlora-qwen05b/adapter",
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "shots": 0,
+    "shot_file": null,
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 42,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 13,
+  "n_empty_sql": 0,
+  "generation_seconds": 11.9,
+  "shots": [],
+  "replies": [
+    {
+      "id": "s01",
+      "raw": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_total, MIN(o.total_amount) AS min_total, MAX(o.total_amount) AS max_total FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'France'"
+    },
+    {
+      "id": "s02",
+      "raw": "SELECT sku , name , unit_price FROM products WHERE is_active = true ORDER BY unit_price DESC LIMIT 10"
+    },
+    {
+      "id": "s03",
+      "raw": "SELECT name FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items WHERE channel = 'marketplace')"
+    },
+    {
+      "id": "s04",
+      "raw": "SELECT DISTINCT c.country FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE c.segment = 'business' AND o.signup_date >= '2024-01-01' AND o.signup_date < '2025-01-01' INTERSECT SELECT DISTINCT c.country FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE c.segment = 'business' AND o.signup_date >= '2025-01-01' AND o.signup_date < '2026-01-01'"
+    },
+    {
+      "id": "s05",
+      "raw": "SELECT carrier, AVG(total_amount) AS avg_total FROM orders AS o JOIN shipments AS s ON o.order_id = s.order_id GROUP BY carrier ORDER BY avg_total DESC LIMIT 1"
+    },
+    {
+      "id": "s06",
+      "raw": "SELECT c.city, COUNT(*) AS customers FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id GROUP BY c.city HAVING COUNT(*) >= 40"
+    },
+    {
+      "id": "s07",
+      "raw": "SELECT COUNT(*) AS customers FROM orders WHERE channel = 'mobile' EXCEPT SELECT COUNT(*) AS customers FROM orders WHERE channel = 'web'"
+    },
+    {
+      "id": "b01",
+      "raw": "SELECT cat.name AS department, AVG(100.0 * p.unit_price * (p.total_amount - p.unit_cost)) AS avg_gross_margin_pct FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id WHERE p.is_active GROUP BY cat.name"
+    },
+    {
+      "id": "b02",
+      "raw": "SELECT ROUND(COUNT(*) FILTER (WHERE o.delivered_at < '2025-01-01') * 100 / COUNT(*), 2) AS late_deliveries_share FROM orders AS o WHERE o.status = 'delivered' AND o.delivered_at < '2025-01-01'"
+    },
+    {
+      "id": "b03",
+      "raw": "SELECT segment, COUNT(*) AS customers FROM customers WHERE segment = 'VIP' GROUP BY segment"
+    },
+    {
+      "id": "b04",
+      "raw": "SELECT method, COUNT(*) AS success_count, 100.0 * COUNT(*) / NULLIF(COUNT(*), 0) AS success_rate FROM payments WHERE paid_at >= '2025-01-01' AND paid_at < '2026-01-01' GROUP BY method"
+    },
+    {
+      "id": "b05",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE marketing_opt_in = false"
+    },
+    {
+      "id": "b06",
+      "raw": "SELECT c.country, AVG(o.discount_amount) AS avg_discount_rate FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status = 'paid' AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY c.country ORDER BY avg_discount_rate DESC, c.customer_id LIMIT 3"
+    }
+  ]
+}

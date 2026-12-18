@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "9ba76ffb7e9b512a1d8bb1587195b9c0b7a76f70",
+    "git_dirty": false,
+    "config_hash": "91a949d6069907df5afdef311fc366f36c22bf2c4e9309ba334bb6c67d0898f9",
+    "seed": 2,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T14:29:56+00:00"
+  },
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "eval_file": "data/external/quarry/text_to_sql_adapted.json",
+    "engine": "postgres",
+    "shots": 3,
+    "shot_file": "data/processed/quarry/quarry_domain.jsonl",
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 2,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 13,
+  "n_empty_sql": 0,
+  "generation_seconds": 14.9,
+  "shots": [
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "For each month of 2025, show the marketplace channel's revenue and the change versus the previous month."
+    },
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "How many 2025 orders from customers in Canada had a total above the average order total of that year?"
+    },
+    {
+      "db_id": "quarry_ecommerce",
+      "question": "How many 2024 orders from customers in United States had a total above the average order total of that year?"
+    }
+  ],
+  "replies": [
+    {
+      "id": "s01",
+      "raw": "SELECT AVG(total_amount) AS average_order_total, MIN(total_amount) AS min_order_total, MAX(total_amount) AS max_order_total FROM orders WHERE country = 'France'"
+    },
+    {
+      "id": "s02",
+      "raw": "SELECT s.sku, p.name, p.unit_price FROM products p JOIN order_items oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE p.is_active = TRUE ORDER BY p.unit_price DESC LIMIT 10"
+    },
+    {
+      "id": "s03",
+      "raw": "SELECT DISTINCT p.name FROM products AS p JOIN orders AS o ON p.product_id = o.product_id WHERE o.channel != 'marketplace'"
+    },
+    {
+      "id": "s04",
+      "raw": "SELECT DISTINCT T1.country FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id WHERE T2.status = 'business' AND T1.signup_date BETWEEN '2024-01-01' AND '2025-01-01'"
+    },
+    {
+      "id": "s05",
+      "raw": "SELECT carrier, AVG(order_total) FROM shipments GROUP BY carrier ORDER BY AVG(order_total) DESC LIMIT 1"
+    },
+    {
+      "id": "s06",
+      "raw": "SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*) >= 40"
+    },
+    {
+      "id": "s07",
+      "raw": "SELECT COUNT(customer_id) FROM orders WHERE channel = 'mobile' AND order_id NOT IN (SELECT order_id FROM orders WHERE channel = 'web')"
+    },
+    {
+      "id": "b01",
+      "raw": "SELECT T1.department, AVG(T2.gross_margin_percentage) AS average_gross_margin_percentage FROM (\n  SELECT T1.department, SUM(T2.quantity * T2.unit_price) AS total_quantity, SUM(T2.unit_price) AS total_unit_price, SUM(T2.quantity * T2.unit_price * T2.discount_amount) AS total_discount_amount, SUM(T2.quantity * T2.unit_price * T2.shipping_fee) AS total_shipping_fee, SUM(T2.quantity * T2.unit_price * T2.total_amount) AS total_total_amount, SUM(T2.quantity * T2.unit_price * T2.discount_amount * T2.shipping_fee * T2.total_amount) AS total_total_discount_amount, SUM(T2.quantity * T2.unit_price * T2.shipping_fee * T2.total_amount * T2.discount_amount * T2.shipping_fee) AS total_total_discount_amount, SUM(T2.quantity * T2.unit_price * T2.shipping_fee * T2.total_amount * T2.discount_amount * T2.shipping_fee * T2.total_amount) AS total_total_discount_amount, SUM(T2.quantity * T2.unit_price * T2.shipping_fee * T2.total_amount * T2.discount_amount * T2.shipping"
+    },
+    {
+      "id": "b02",
+      "raw": "SELECT COUNT(*) AS late_deliveries, CAST(SUM(CASE WHEN T2.status = 'delivered' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) AS late_percentage FROM orders AS T1 INNER JOIN payments AS T2 ON T1.order_id = T2.order_id WHERE T1.order_date >= '2025-01-01' AND T1.order_date < '2026-01-01'"
+    },
+    {
+      "id": "b03",
+      "raw": "SELECT segment, COUNT(*) AS vip_customers FROM customers WHERE segment = 'VIP' GROUP BY segment"
+    },
+    {
+      "id": "b04",
+      "raw": "SELECT payment_method, COUNT(*) AS successful_count, SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) AS total_success_count FROM payments WHERE YEAR(payment_date) = 2025 GROUP BY payment_method"
+    },
+    {
+      "id": "b05",
+      "raw": "SELECT COUNT(customer_id) FROM customers WHERE marketing_opt_in = FALSE"
+    },
+    {
+      "id": "b06",
+      "raw": "SELECT c.first_name, c.last_name, AVG(o.discount_amount) AS average_discount_rate FROM customers AS c JOIN orders AS o ON c.customer_id = o.customer_id WHERE o.channel = 'revenue' AND YEAR(o.order_date) = 2025 GROUP BY c.customer_id ORDER BY average_discount_rate DESC LIMIT 3"
+    }
+  ]
+}

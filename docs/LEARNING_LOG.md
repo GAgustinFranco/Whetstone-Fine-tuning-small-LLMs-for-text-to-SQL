@@ -164,3 +164,10 @@ interview question with a short answer.
 - Trade-off: no Drive access (privacy) means an interrupted stage restarts from zero.
 - Q: How do you make a long job survive preemption? A: Persist checkpoints and finished outputs
   off the VM, mark completion atomically (write the marker last), and resume by skipping done work.
+
+## Results integration — first GPU results (RUNBOOK 3.1-3.2)
+- Concepts: OOM fix keeping the effective batch (micro-batch 4 x accumulation 4 = 8 x 2); paired
+  bootstrap on the same items; a CI touching 0 is "not significant", even with a +23 pp mean.
+- Trade-off: QLoRA cut peak memory (1.74 vs 7.97 GB) but took longer (38.0 vs 20.9 min) on a T4.
+- Q: Few-shot helped on Quarry gold but not on Spider dev; why report both? A: Significance depends
+  on set and size; quoting only the favourable set would overstate prompting.
