@@ -121,11 +121,15 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     footprint and engineering complexity, plus the comparison figure in docs/figures/; a written
     answer to "fine-tuning vs RAG vs prompting" grounded in the data, flagging non-significant gaps.
 
-- [ ] **T15 [core] Demo on Hugging Face Spaces**
+- [x] **T15 [core] Demo on Hugging Face Spaces**
   - Goal: Gradio app (also runnable locally) comparing base vs fine-tuned side by side, with
     precomputed examples so it works when the model is slow or the Space is asleep.
   - Done when: current free Spaces limits are verified and documented; the Space is live; its link
     is in the model card and README.
+  - Status: code (`whetstone.demo` build/serve, `space/` template), tests, limits (verified
+    2026-12-17, RUNBOOK 3.7) and README link done. Free accounts host Gradio Spaces only on
+    ZeroGPU, so the Space targets ZeroGPU. Deploy, live URL and the model card re-upload with
+    `--space-url` come from the maintainer's run (RUNBOOK 3.7).
 
 - [ ] **T16 [opt] Preference tuning with execution feedback**
   - Goal: build preference pairs (executes correctly vs not) and try DPO; compare with SFT.

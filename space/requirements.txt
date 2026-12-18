@@ -1,0 +1,6 @@
+# Gradio itself comes from sdk_version in README.md. Pins match the project's uv.lock.
+torch==2.15.0
+transformers==5.27.1
+peft==0.22.0
+pydantic>=2.9
+spaces==0.53.0
