@@ -48,6 +48,47 @@ tested in `tests/test_compare.py`.
 - Strings match after stripping surrounding spaces (case-sensitive); NULL matches only NULL.
 - A truncated result never matches.
 
+## Error analysis (T11, `whetstone.analysis`)
+
+**Failure taxonomy.** Every failed item (status `mismatch`, `invalid_sql` or `missing`) gets
+labels from comparing its predicted SQL with the gold SQL (sqlglot ASTs in the eval engine's
+dialect; identifiers lowercased, table qualifiers and aliases ignored) and from the execution
+error. Labels, in priority order (the first one that applies is the item's primary label):
+
+| Label | Rule |
+|---|---|
+| missing | no prediction |
+| syntax_error | sqlglot cannot parse it, or the engine reports a syntax error |
+| hallucinated_schema | engine error: unknown column or table |
+| wrong_join | different set of tables, or number/kinds of joins |
+| aggregation | different aggregate functions (incl. DISTINCT), GROUP BY columns or HAVING count |
+| date_logic | different date/time functions, intervals, temporal casts or date literals |
+| filter | different WHERE columns or non-date literal values |
+| projection | different number of selected expressions or their columns |
+| ordering_limit | different ORDER BY expressions or LIMIT |
+| execution_error | any other engine error (types, ambiguity, timeout) |
+| other | none of the above (e.g. DISTINCT on the projection, NULL handling) |
+
+These are heuristics: two queries can differ structurally and still be equivalent (that item
+would have matched), and a label names a difference, not proof of the cause. Counts are summed
+over seeds; per-item labels are kept in `results/analysis/taxonomy.json` for manual review.
+
+**Overfitting diagnosis.** From `log_history`: `overfitting` when the final eval loss is at
+least 5% above its minimum while the train loss kept falling after that minimum;
+`still_improving` when the minimum is the last eval point; `plateau` otherwise;
+`no_eval_curve` with fewer than two eval points.
+
+**Leakage audit.** Re-checks training records against eval items independently of the data
+pipelines: question exact / fuzzy (word-set Jaccard >= 0.8), SQL exact (whitespace/case
+normalized), shared databases (a leak unless declared expected, as for Quarry-domain data on
+Quarry's database), and SQL skeleton (literals replaced by `?`; informational, not a leak).
+
+**Forgetting check.** 40 short general questions (`data/general_check.json`: arithmetic, facts,
+language, Python, units), greedy replies, correct when an expected answer appears as a whole
+phrase of the normalized reply. Each adapter is compared with the base model by a paired
+bootstrap over items; with 40 items only large drops are detectable, so a CI that includes 0
+means "no evidence of forgetting", not "no forgetting".
+
 ## Result JSON (schema_version 1)
 
 Written through `whetstone.metadata.write_result`; validated by `EvalResult` (pydantic).

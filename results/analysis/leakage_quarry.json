@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "fdc788ca81c7072d269e0303315e094c4b95320a",
+    "git_dirty": true,
+    "config_hash": "b0cddd83f6029fe167cee364c6c7d310fc95f665867b80267dccadb63e6eca04",
+    "seed": 0,
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": null,
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-18T01:00:51+00:00"
+  },
+  "name": "quarry",
+  "train_files": [
+    "data/processed/quarry/quarry_domain.jsonl"
+  ],
+  "eval_files": [
+    "data/external/quarry/text_to_sql_gold.json",
+    "data/external/quarry/text_to_sql_adapted.json"
+  ],
+  "fuzzy_threshold": 0.8,
+  "n_train": 405,
+  "n_eval": 113,
+  "question_exact": [],
+  "question_fuzzy": [],
+  "sql_exact": [],
+  "sql_skeleton": [
+    "q034"
+  ],
+  "shared_databases": [
+    "quarry_ecommerce"
+  ],
+  "expected_shared_databases": [
+    "quarry_ecommerce"
+  ],
+  "verdict": "clean"
+}

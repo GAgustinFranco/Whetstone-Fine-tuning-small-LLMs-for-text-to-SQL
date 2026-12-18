@@ -84,3 +84,11 @@ interview question with a short answer.
   misses interactions (e.g. the best LR may depend on the rank).
 - Q: Why select hyperparameters on Spider val, not on Quarry's eval set? A: Choosing on the test
   set leaks it into the model choice and inflates the reported score; the test set is scored once.
+
+## T11 — Error analysis and checks
+- Concepts: AST-based failure taxonomy (sqlglot) with priority labels; eval-loss minimum vs final
+  as an overfitting signal; catastrophic forgetting; leakage audit (exact/fuzzy/SQL/skeleton/DB).
+- Trade-off: rule-based labels over an LLM judge: reproducible and free, but they name a
+  structural difference, not the cause, and miss semantically equivalent rewrites.
+- Q: Why audit leakage again after filtering in the pipeline? A: An independent check catches
+  pipeline bugs and template-level overlap (same SQL skeleton) that exact filters let through.
