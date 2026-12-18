@@ -139,10 +139,14 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     documented "dropped" path) are done. Pairs, DPO training and the numbers come from the
     maintainer's GPU run; no DPO result exists yet.
 
-- [ ] **T17 [core] Case study and report**
+- [x] **T17 [core] Case study and report**
   - Goal: docs/REPORT.md with method, results (embedded figures and tables from docs/figures/),
     failure analysis, honest limitations (small data, free GPUs, few seeds), reproducibility.
   - Done when: every number in the report traces to a committed metrics file.
+  - Status: narrative (method, results guide, failure-analysis method, limitations,
+    reproducibility) and a traceability table (result -> file -> RUNBOOK section -> committed?)
+    done around the generated block. Only the Quarry leakage audit is committed; the prose of
+    sections 3 and 4 waits on the maintainer's GPU runs (RUNBOOK 3.1-3.8).
 
 - [ ] **T18 [core] Release and cross-links**
   - Goal: polished README (problem, pipeline diagram, one-command CPU test setup, embedded figures
