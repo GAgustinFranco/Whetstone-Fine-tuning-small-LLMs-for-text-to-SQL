@@ -108,3 +108,11 @@ interview question with a short answer.
   it scores bare model outputs on a GPU VM without Quarry's stack; documented, never mixed.
 - Q: Why split Quarry's misses by stage? A: A model trained for bare SQL can fail the agent's JSON
   protocol; that is an integration failure, not lower SQL accuracy, and needs a different fix.
+
+## T14 — The main comparison
+- Concepts: paired bootstrap on per-item differences; comparisons only within one harness;
+  ablations (no_repair, no_retrieval) isolate each agent component; cost axes beyond accuracy.
+- Trade-off: two harnesses give two views of one model (bare vs agent) but no valid paired test
+  between them, so "RAG vs fine-tuning" is answered via same-harness ablations, not across rows.
+- Q: Why not just compare the agent row with the fine-tuned row? A: Different prompts, schema input
+  and validator change the measurement itself; the gap would mix method and harness effects.

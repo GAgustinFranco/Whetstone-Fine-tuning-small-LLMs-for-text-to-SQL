@@ -468,11 +468,12 @@ uv run python -m quarry_api.evals.harness --oracle --out "$W\results\quarry\orac
 ```powershell
 # 3. The models x prompts grid inside Quarry: each model through Quarry's agent variants on all
 # 113 items (text_to_sql_gold + text_to_sql_adapted). baseline = production agent (retrieval +
-# up to 3 repairs); no_repair = one shot; few_shot = Quarry's 3 demo examples. One repetition each
-# (temperature 0). If a run stops early, re-run the same command with --resume.
+# up to 3 repairs); no_repair = one shot; no_retrieval = full schema in every prompt (T14: what
+# retrieval adds); few_shot = Quarry's 3 demo examples. One repetition each (temperature 0). If a
+# run stops early, re-run the same command with --resume.
 foreach ($m in "whetstone-sql", "qwen05b-base") {
   $env:LLM_MODEL = "$m-quarry"
-  uv run python -m quarry_api.evals.ablations --variant baseline --variant no_repair --variant few_shot --out "$W\results\quarry\$m"
+  uv run python -m quarry_api.evals.ablations --variant baseline --variant no_repair --variant no_retrieval --variant few_shot --out "$W\results\quarry\$m"
 }
 Select-String -Path "$env:LOCALAPPDATA\Ollama\server*.log" -Pattern "truncat" | Select-Object -Last 5
 ```
@@ -485,7 +486,7 @@ tokens; then raise `num_ctx` for both models and re-run step 3 (not `--resume`).
 # same 113 item ids): whetstone.assay_export. Then the stage breakdown of each Quarry run.
 cd "$Q\apps\api"
 foreach ($m in "whetstone-sql", "qwen05b-base") {
-  foreach ($v in "baseline", "no_repair", "few_shot") {
+  foreach ($v in "baseline", "no_repair", "no_retrieval", "few_shot") {
     uv run python -m quarry_api.evals.assay results "$W\results\quarry\$m\$v\execution_accuracy.json" --label "quarry-$v-$m" --out "$W\results\assay"
   }
 }
@@ -494,7 +495,7 @@ uv run python -m whetstone.assay_export results results/baselines/quarry_gold_ze
 uv run python -m whetstone.assay_export results results/baselines/quarry_gold_few_shot.json results/baselines/quarry_adapted_few_shot.json --label whetstone-few_shot-base --model Qwen/Qwen2.5-Coder-0.5B-Instruct --prompt few_shot
 uv run python -m whetstone.assay_export results results/train/lora-qwen05b/quarry_gold.json results/train/lora-qwen05b/quarry_adapted.json --label whetstone-zero_shot-lora-qwen05b --model Qwen/Qwen2.5-Coder-0.5B-Instruct+lora-qwen05b --prompt zero_shot
 foreach ($m in "whetstone-sql", "qwen05b-base") {
-  foreach ($v in "baseline", "no_repair", "few_shot") {
+  foreach ($v in "baseline", "no_repair", "no_retrieval", "few_shot") {
     uv run python -m whetstone.assay_export breakdown "results/quarry/$m/$v/execution_accuracy.json" --label "$m-$v"
   }
 }
@@ -519,6 +520,15 @@ foreach ($p in $pairs) {
 }
 cd $W
 ```
+
+```powershell
+# 6. The main comparison (T14): table, paired differences, findings, Quarry grid and
+# docs/figures/comparison.png, written into docs/REPORT.md and README.md from the files above.
+uv run python -m whetstone.report
+```
+
+Then write the answer in docs/REPORT.md ("Fine-tuning vs RAG vs prompting") from the generated
+"Findings" only, following the rules in that section.
 
 Bring back nothing: everything was written into this repo. Commit `results/quarry/` (harness
 reports with every item's SQL and miss reason, `ablations.json`, `breakdown.json`) and
