@@ -58,6 +58,14 @@ published with the adapter's CC BY-SA 4.0 terms plus a copy of Qwen's Apache-2.0
 (`gguf/LICENSE-Qwen2.5-Coder-0.5B-Instruct` in the Hub repo), which Apache-2.0 section 4(a)
 requires when redistributing the weights.
 
+Demo (T15), checked on PyPI on 2026-12-17: Gradio 6.34.0 (Apache-2.0; project dependency, pinned
+in `uv.lock` and as the Space's `sdk_version`) and `spaces` 0.53.0 (Apache-2.0; Space-only,
+listed in `space/requirements.txt`, not a project dependency). The Space bundles only Whetstone
+code, `examples.json` (questions and gold SQL from Quarry's eval set, model outputs and metrics
+from our evaluation files) and loads the base model (Apache-2.0) and the adapter (CC BY-SA 4.0)
+from the Hub at startup; it is released under CC BY-SA 4.0. The repository itself has no LICENSE
+file yet: the Space's `license` field covers the bundled data and adapter terms.
+
 ## Chosen combination and adapter license
 
 Qwen2.5-Coder-0.5B-Instruct (Apache-2.0) fine-tuned on Spider train (CC BY-SA 4.0) plus our own

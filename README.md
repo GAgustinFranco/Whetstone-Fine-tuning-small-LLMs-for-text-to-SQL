@@ -15,6 +15,18 @@ uv sync
 uv run pytest
 ```
 
+## Demo
+
+Base vs fine-tuned, side by side: **[Hugging Face Space](https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo)**
+(link goes live after the maintainer deploys it; docs/RUNBOOK.md, section 3.7). It shows
+precomputed examples from the evaluation files, so it works while the Space is asleep, plus live
+generation on ZeroGPU. Run it locally:
+
+```bash
+uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --out outputs/space
+uv run python -m whetstone.demo serve --examples outputs/space/examples.json
+```
+
 ## Results
 
 Generated from the metrics files in `results/` by `uv run python -m whetstone.report`; the full

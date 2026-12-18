@@ -116,3 +116,11 @@ interview question with a short answer.
   between them, so "RAG vs fine-tuning" is answered via same-harness ablations, not across rows.
 - Q: Why not just compare the agent row with the fine-tuned row? A: Different prompts, schema input
   and validator change the measurement itself; the gap would mix method and harness effects.
+
+## T15 — Demo on Hugging Face Spaces
+- Concepts: one base model + unmerged LoRA, `disable_adapter()` for the base column (half the RAM);
+  ZeroGPU (GPU per call via `@spaces.GPU`); precomputed fallback; seeded per-outcome sampling.
+- Trade-off: ZeroGPU is free but quota-limited and cold-starts; CPU Basic needs a paid plan to
+  create a Gradio Space, so the precomputed tab carries the demo when quota runs out.
+- Q: How do you avoid a cherry-picked demo? A: Sample a fixed number per outcome with a seed and
+  show the true counts of every outcome and the CIs next to the examples.

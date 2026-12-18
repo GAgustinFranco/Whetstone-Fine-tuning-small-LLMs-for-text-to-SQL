@@ -407,7 +407,8 @@ uv run hf auth login
 uv run hf upload <hf-user>/whetstone-sql-qwen05b outputs/model_card . --repo-type model --commit-message "Add model card"
 ```
 
-After T15, re-run the last two commands with `--space-url <space URL>` added to `model_card`.
+After T15 (section 3.7), re-run the last two commands with
+`--space-url https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo` added to `model_card`.
 
 **10. Run the GGUF in Ollama locally**:
 
@@ -537,6 +538,61 @@ number, read `breakdown.json`: if `understand_json` or `sql_json` dominate the m
 failed Quarry's JSON protocol, not the SQL; say so instead of calling it an accuracy gap. A
 difference whose CI includes 0 (`Significant: no`) is not a difference. The import of these runs
 into Assay's database and UI needs the Assay change described in docs/EVALUATION.md.
+
+### 3.7 Demo on Hugging Face Spaces (T15)
+
+Runs on your machine (no GPU needed). Prerequisites: the base zero-shot and fine-tuned metrics
+files exist (`results/baselines/quarry_gold_zero_shot.json` from 3.1,
+`results/train/lora-qwen05b/quarry_gold.json` from 3.2) and the adapter is on the Hub (3.5).
+Without them `build` stops and lists the missing files: the demo never shows invented outputs.
+
+**Free Spaces limits** (verified 2026-12-17 in the official docs:
+[overview](https://huggingface.co/docs/hub/spaces-overview),
+[hardware](https://huggingface.co/docs/hub/spaces-gpus),
+[ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu),
+[storage](https://huggingface.co/docs/hub/spaces-storage),
+[config](https://huggingface.co/docs/hub/spaces-config-reference)):
+
+| | Free account |
+|---|---|
+| Creating a Gradio Space | CPU Basic (2 vCPU, 16 GB RAM, 50 GB non-persistent disk) is free hardware, but creating a new Gradio/Docker Space on it needs a paid plan; free accounts in good standing (verified email, account > 30 days) can host **up to 2 Gradio Spaces on ZeroGPU** |
+| ZeroGPU | NVIDIA RTX Pro 6000 Blackwell (48 GB slice by default), attached per call (`@spaces.GPU`, 60 s default); Gradio SDK only; Python 3.12.12 or 3.10.13; PyTorch 2.8+ |
+| Visitor GPU quota (daily) | unauthenticated 2 min, free account 5 min, PRO 40 min |
+| Sleep | free hardware sleeps after 48 h without use; a visit restarts it (cold start: model download + load) |
+| Storage | Space disk is ephemeral (lost on restart); old persistent-storage add-on no longer available (Storage Buckets recommended, not needed here) |
+| Startup timeout | `startup_duration_timeout` defaults to 30 min; every push rebuilds the Space |
+
+So the demo runs on **ZeroGPU** (zero spend). The precomputed tab needs no GPU, so it still works
+when a visitor's quota is used up or the Space is waking up. Re-check these limits before deploy.
+
+```powershell
+# 1. Quarry's schema for the live tab (introspected like the training data).
+docker compose up -d
+uv run python -m whetstone.quarry_db --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce
+# 2. Stage the Space: examples.json (seeded sample per outcome, real counts and CIs) + app files.
+uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --adapter-repo <hf-user>/whetstone-sql-qwen05b --out outputs/space
+# 3. Try it locally (CPU; first run downloads ~1 GB). --no-live = precomputed tab only.
+uv run python -m whetstone.demo serve --examples outputs/space/examples.json
+```
+
+4. Create the Space in the browser at <https://huggingface.co/new-space>: owner `<hf-user>`, name
+   `whetstone-sql-demo`, license `cc-by-sa-4.0`, SDK **Gradio**, hardware **ZeroGPU**, public.
+5. Upload the staged folder (write token when asked) and wait for the build in the Space's logs:
+
+```powershell
+uv run hf auth login
+uv run hf upload <hf-user>/whetstone-sql-demo outputs/space . --repo-type space --commit-message "Deploy Whetstone demo"
+```
+
+6. Check <https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo>: the precomputed tab
+   matches `outputs/space/examples.json`, and one live question returns two SQL queries. Live
+   generation can be switched off with the Space variable `WHETSTONE_LIVE=0` (Settings ->
+   Variables); `WHETSTONE_ADAPTER` overrides the adapter repo.
+7. Link it: re-run 3.5 steps 8–9 with `--space-url https://huggingface.co/spaces/<hf-user>/whetstone-sql-demo`
+   (model card), and replace the placeholder link in README.md ("Demo" section).
+
+Commit nothing from `outputs/space/` (it is rebuilt from `results/` and `space/`). If results
+change, re-run steps 2 and 5.
 
 ## 4. Save outputs
 
