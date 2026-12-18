@@ -38,6 +38,7 @@ Colab: Runtime > Change runtime type > T4 GPU. Kaggle: Settings > Accelerator > 
 Internet on (Kaggle may ask for phone verification first).
 
 ```bash
+%env MPLBACKEND=Agg                   # Colab's inline backend is not in the project venv
 !git clone https://github.com/GAgustinFranco/Whetstone-Fine-tuning-small-LLMs-for-text-to-SQL.git whetstone
 %cd whetstone
 !git checkout <branch-or-commit>      # pin the exact code you are running
@@ -74,8 +75,10 @@ DB and the T04 domain data exactly as locally (deterministic generators). Run ea
 order; `%%bash` cells work on Colab and Kaggle.
 
 Shortcut (Colab): `notebooks/colab_baselines_lora.ipynb` runs sections 2, 3.1 and 3.2 with
-"Run all", keeps outputs on Drive, skips finished steps after a disconnect and downloads
-`whetstone_results.zip` (`results/baselines/` + `results/train/`) at the end.
+"Run all" without Drive access. Each stage (base model, LoRA, QLoRA) downloads
+`whetstone_<stage>.zip` (its `results/` files) and, for training, `adapter_<run>.zip` (keep it
+outside the repo for 3.5). After a disconnect, upload the `whetstone_*.zip` files to `/content`
+and Run all again: finished stages are restored and skipped.
 
 ```bash
 %%bash

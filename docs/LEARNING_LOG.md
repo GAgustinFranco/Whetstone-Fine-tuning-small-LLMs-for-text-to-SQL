@@ -159,8 +159,8 @@ interview question with a short answer.
   and agent, with the differences (code version, latency source) stated next to the result.
 
 ## Results integration — Colab notebook
-- Concepts: idempotent pipeline steps (skip when the `.meta.json` written last exists) make
-  "Run all" safe to repeat after a disconnect; outputs on Drive outlive the VM.
-- Trade-off: one notebook for 3.1 + 3.2 is simple to run, but may need several sessions.
+- Concepts: idempotent stages (skip when the last result file of a stage exists) make
+  "Run all" safe to repeat; per-stage zips downloaded to the PC outlive the VM.
+- Trade-off: no Drive access (privacy) means an interrupted stage restarts from zero.
 - Q: How do you make a long job survive preemption? A: Persist checkpoints and finished outputs
   off the VM, mark completion atomically (write the marker last), and resume by skipping done work.
