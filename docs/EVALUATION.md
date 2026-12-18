@@ -89,6 +89,80 @@ phrase of the normalized reply. Each adapter is compared with the base model by 
 bootstrap over items; with 40 items only large drops are detectable, so a CI that includes 0
 means "no evidence of forgetting", not "no forgetting".
 
+## Quarry harness and Assay (T13, `whetstone.assay_export`)
+
+**What is official.** The model's accuracy *inside Quarry* is whatever Quarry's own harness
+(`quarry_api.evals.harness`, or `ablations` for agent variants) reports with
+`LLM_PROVIDER=ollama`; Quarry's own `quarry_api.evals.assay results` exports it for Assay, and
+Quarry's `evals/assay_compare.py` compares two exports with Assay's statistics engine
+(`app.services.stats.summarize` / `compare`, paired bootstrap per case). Whetstone never re-scores
+those runs. Procedure: RUNBOOK 3.6. Read from Quarry `main` and Assay `main` on 2026-12-17.
+
+**`results`**: Whetstone metrics files -> `results/assay/assay_results_<label>.json` in Quarry's
+`quarry-assay-results/v1` format, so a Whetstone prompt (zero-shot, few-shot, fine-tuned format,
+scored by Whetstone's harness) pairs case by case with a Quarry agent run: the models x prompts
+grid. Item ids are Quarry's, so `quarry_gold` + `quarry_adapted` together are Quarry's 113 cases.
+Each seed is a repetition; one record per item with the check `execution_match`
+(`passed` = status `match`); misses stay `completed` with a failed check, as in Quarry's export,
+so `checks_pass_rate` = execution accuracy. Gold errors are left out and listed. Additions to
+Quarry's format: `run.prompt`, `run.seeds`, `run.gold_errors_excluded`, `run.unmeasured`, and
+`null` for `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd` (batched generation has no
+per-item values; they are not made up).
+
+**`breakdown`**: Quarry harness reports of one configuration -> `results/quarry/<label>/breakdown.json`.
+Quarry's agent asks the LLM for JSON at every step (an `Understanding` object, then a `SqlDraft`;
+Ollama's `format: json`, one re-ask on invalid JSON), while Whetstone's model was trained to reply
+with bare SQL. Each item gets the stage that lost it: `correct`, `wrong_result` (answered, result
+differs), `understand_json` / `sql_json` (no valid JSON after the re-ask), `needs_clarification`,
+`blocked` (validator), `failed` (execution or repairs exhausted), `provider_transient` (408/429/5xx,
+transport), `provider_error`, `other`. Accuracy is recomputed from Quarry's `correct` flags, checked
+against the report's own value (the run aborts if they differ), with Whetstone's bootstrap CI.
+
+**Duplicated evaluation logic, stated honestly.** Whetstone keeps its own harness (T05) because
+it must score bare model outputs on the GPU VM, without Quarry's stack, for training, model
+selection and Spider. The two harnesses overlap and can disagree:
+
+| Piece | Quarry | Whetstone | Effect |
+|---|---|---|---|
+| Result comparison | `evals/compare.py` (reference) | `whetstone.compare`, reimplemented from Quarry's rules | Same rules today; a change in Quarry is not picked up automatically (no shared package, Quarry is not a dependency). |
+| What runs | The agent's final SQL after Quarry's validator (SELECT only, table allow-list, injected `LIMIT max_rows+1`) | The raw prediction, read-only, capped at the gold's row count | A query Quarry would block can match in Whetstone. |
+| Question text | Adds `Evidence: ...` to the 6 `text_to_sql_adapted` items that have it | Question only (evidence not read) | Those 6 items are harder in Whetstone's harness: a known gap, not fixed here. |
+| Schema in the prompt | Retrieved: top 2 tables + FK neighbours, after an `understand` rewrite | The serialized schema (docs/DATA.md), no rewrite | Different inputs, so different numbers by design. |
+| CIs | Assay: bootstrap of per-case means (its resamples and seed) | `bootstrap_ci` (1000 samples, seed 0, percentile) | Can differ in the last digit; every CI is reported with its source. |
+
+So a Whetstone number and a Quarry number for the same model are different measurements, not a
+replication; only pairs measured by the same harness are compared as "model A vs model B".
+
+**Proposed change in Quarry** (the user applies it; verified 2026-12-17 on synthetic files with
+Assay's own `app.services.stats`: without it the Whetstone exports fail with
+`TypeError: float() argument must be ... not 'NoneType'`). In `apps/api/evals/assay_compare.py`:
+
+```diff
+@@ def metric_values(export: dict[str, Any]) -> dict[str, dict[str, list[float]]]:
+         if result["checks_passed"] is not None:
+             values["checks_pass_rate"][key].append(1.0 if result["checks_passed"] else 0.0)
+-        values["latency_ms"][key].append(float(result["latency_ms"]))
+-        values["cost_usd"][key].append(float(result["cost_usd"]))
++        for name in ("latency_ms", "cost_usd"):
++            if result[name] is not None:  # null: not measured (e.g. Whetstone's batched runs)
++                values[name][key].append(float(result[name]))
+     return values
+```
+
+**Proposed change in Assay** (not made here; it needs a migration in Assay, so it belongs to an
+Assay task). Assay can only score outputs it generates (`Run.target` is `llm` or `rag`), so these
+runs reach Assay's statistics engine through `assay_compare.py` but not its database or UI. Quarry's
+`apps/api/evals/README.md` ("Gap in Assay") already proposes `POST /projects/{id}/runs/import`
+with a new `RunTarget.EXTERNAL`. Text to add to that proposal (issue or PR description in Assay):
+
+> Accept `quarry-assay-results/v1` files from Quarry and Whetstone. Map each result's `key` to a
+> case of the chosen dataset version (reject unknown keys), store a completed run with
+> `target = "external"`, `provider`/`model` from `run`, and `run.prompt` (when present) as the
+> prompt label. `input_tokens`, `output_tokens`, `latency_ms` and `cost_usd` may be `null`
+> (not measured): store the column default but exclude them from metrics, as for missing judge
+> scores. Store `checks` as given, so metrics, compare and the CI gate work unchanged; Assay
+> needs no SQL execution check, because execution matching stays in the system under test.
+
 ## Result JSON (schema_version 1)
 
 Written through `whetstone.metadata.write_result`; validated by `EvalResult` (pydantic).

@@ -100,3 +100,11 @@ interview question with a short answer.
   ship it only if the paired EX difference vs the merged model is not significant (Q8_0 as backup).
 - Q: Why test parity in raw and chat mode? A: Raw isolates quantization error; chat also tests the
   serving template, a common silent bug that changes outputs without touching the weights.
+
+## T13 — Integration with Quarry and Assay
+- Concepts: one source of truth per number (Quarry's harness for the agent); interchange format
+  (`quarry-assay-results/v1`) keyed by item id so runs pair case by case; null = not measured.
+- Trade-off: keeping Whetstone's own harness duplicates Quarry's comparison rules (drift risk), but
+  it scores bare model outputs on a GPU VM without Quarry's stack; documented, never mixed.
+- Q: Why split Quarry's misses by stage? A: A model trained for bare SQL can fail the agent's JSON
+  protocol; that is an integration failure, not lower SQL accuracy, and needs a different fix.
