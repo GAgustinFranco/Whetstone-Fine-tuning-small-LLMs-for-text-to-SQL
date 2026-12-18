@@ -133,3 +133,11 @@ interview question with a short answer.
   prompts are wasted GPU time; more samples per prompt yield more pairs but cost linearly more.
 - Q: Why not just do more SFT on the correct samples? A: SFT only pushes up good outputs; DPO
   also pushes down the model's own typical mistakes (wrong joins, invalid SQL) relative to SFT.
+
+## T17 — Case study and report
+- Concepts: traceability (every number -> committed file -> command that made it); generated vs
+  hand-written sections; limitations as part of the result (in-domain eval, few seeds, small n).
+- Trade-off: writing the conclusions only after the data delays the story, but avoids prose that
+  quietly drifts from the tables when the numbers arrive.
+- Q: How do you keep a report honest? A: Generate tables from metrics files, quote only gaps
+  whose paired CI excludes 0, and list every confound and unmeasured quantity next to the result.
