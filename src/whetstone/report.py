@@ -13,7 +13,8 @@ Reads only real result files written by the T05/T08 commands (RUNBOOK 3.1 and 3.
 - ``results/sweeps/<sweep>/sweep.json`` + ``<run>/{<eval>.json,train_metrics.json}``: T10 sweeps
 - ``results/analysis/{taxonomy,overfitting,forgetting,leakage_<name>}.json``: T11 analysis
 - ``results/quarry/<model>/<variant>/execution_accuracy.json``: Quarry harness reports (T13,
-  RUNBOOK 3.6), plus ``results/assay/compare_*.md`` listed as Assay's cross-check
+  RUNBOOK 3.6; other model folders, such as Quarry's own cloud runs, are reference rows), plus
+  ``results/assay/compare_*.md`` listed as Assay's cross-check
 
 and writes ``docs/figures/{accuracy,by_difficulty,training_curves,sweep_<sweep>}.png`` (plus
 ``error_taxonomy.png`` and the T14 main comparison ``comparison.png``) and
@@ -975,6 +976,11 @@ def _pairs(
         if (finetuned, v) in grid and (base, v) in grid:
             title = f"Fine-tuning inside Quarry (`{v}`): `{finetuned}` vs `{base}`"
             out.append((title, grid[(finetuned, v)], grid[(base, v)]))
+    # Reference runs: other models in Quarry's grid (e.g. Quarry's own cloud free-tier runs).
+    refs = sorted({m for m, v in grid if v == AGENT_VARIANT and m not in (base, finetuned)})
+    for ref in refs if (finetuned, AGENT_VARIANT) in grid else []:
+        title = f"Gap to a hosted model (`{AGENT_VARIANT}`): `{finetuned}` vs `{ref}`"
+        out.append((title, grid[(finetuned, AGENT_VARIANT)], grid[(ref, AGENT_VARIANT)]))
     for model in sorted({m for m, _ in grid}):
         for question, va, vb in (
             ("Repair loop", AGENT_VARIANT, "no_repair"),

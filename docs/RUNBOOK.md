@@ -395,7 +395,7 @@ matters is `ex_diff` (whether its CI includes 0). If `chat` agrees much less tha
 same file, the Modelfile template differs from the HF chat template: fix
 `whetstone.export.OLLAMA_TEMPLATE`, not the results.
 
-**8–9. Back on your machine** (PowerShell; Ollama for Windows installed): regenerate tables and
+**8–9. Back on your machine** (PowerShell; no model runs here): regenerate tables and
 figures, write the card with `--strict` (it refuses placeholders: training metrics, main table,
 at least 2 figures and parity results must exist), review `outputs/model_card/README.md`, then
 upload it (log in with a write token when asked).
@@ -410,7 +410,9 @@ uv run hf upload GAgustinFranco/whetstone-sql-qwen05b outputs/model_card . --rep
 After T15 (section 3.7), re-run the last two commands with
 `--space-url https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo` added to `model_card`.
 
-**10. Run the GGUF in Ollama locally**:
+**10. Optional: run the GGUF in Ollama locally**. This runs the model on your own CPU, which the
+cloud-only rule (3.6) avoids; skip it unless you want to try the model by hand. Every measured
+run of the model in Quarry happens on the GPU VM in 3.6.
 
 ```powershell
 uv run hf download GAgustinFranco/whetstone-sql-qwen05b gguf/whetstone-sql-q4_k_m.gguf gguf/Modelfile --local-dir outputs/whetstone-sql
@@ -418,7 +420,7 @@ ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
 ollama run whetstone-sql "Database schema: CREATE TABLE singer (name TEXT, age INT); Question: How many singers are there?"
 ```
 
-**11. Use it in Quarry**: in Quarry's `.env` (from its `.env.example`) set
+**11. Optional: use it in a local Quarry** (same caveat as step 10): in Quarry's `.env` (from its `.env.example`) set
 `LLM_PROVIDER=ollama`, `LLM_MODEL=whetstone-sql` and `OLLAMA_BASE_URL=http://localhost:11434`,
 then start Quarry's API as its README says. Quarry sends its own prompts (its system prompt and
 retrieved schema), not Whetstone's training format, so accuracy there must be measured, not
@@ -426,61 +428,129 @@ assumed: Quarry's own harness does that in T13.
 
 ### 3.6 Quarry's harness and Assay (T13)
 
-Runs on your machine (PowerShell), not on Colab: Quarry, its two PostgreSQL databases and Ollama
-run locally; a 0.5B Q4_K_M model is light enough for a CPU. **Official numbers for the model inside
-Quarry come only from Quarry's harness** (`quarry_api.evals.harness` / `ablations`); Whetstone
-only converts and explains them (docs/EVALUATION.md, "Quarry harness and Assay"). Prerequisites:
-3.5 step 10 done, Quarry set up once with `./scripts/setup.sh` (Git Bash; its README), and the T06
-and T08 metrics files in `results/` (3.1, 3.2). Paths below assume the three repos side by side;
-adjust `$W`, `$Q`, `$A`.
+**Cloud-only inference (T19).** Like Quarry and Assay, Whetstone runs no model on your machine.
+Steps 1 to 3 (every model call) run on a Colab or Kaggle GPU VM. Steps 4 to 6 run on your
+machine, but they only convert files and compute statistics: no model is loaded.
 
-```powershell
-# 1. Paths and the two models under test, served identically: same Whetstone Modelfile (template,
-# greedy) and quantization type (Q4_K_M); only the weights differ. The base GGUF is Qwen's own
-# (Apache-2.0, docs/DATA.md), quantized by Qwen, not by our llama.cpp pin: a known confound.
-$W = "$PWD"; $Q = "..\..\Quarry\Quarry-Safe-text-to-SQL-analytics-agent"; $A = "..\..\Assay\Assay-Evaluation-and-regression-testing-for-LLM-apps"
-$W = (Resolve-Path $W).Path; $Q = (Resolve-Path $Q).Path; $A = (Resolve-Path $A).Path
+**Official numbers for the model inside Quarry come only from Quarry's harness**
+(`quarry_api.evals.harness` / `ablations`); Whetstone only converts and explains them
+(docs/EVALUATION.md, "Quarry harness and Assay"). Both models are served identically by Ollama
+on the VM: same Whetstone Modelfile (template, greedy), same quantization type (Q4_K_M) and same
+context, so only the weights differ. The base GGUF is Qwen's own (Apache-2.0, docs/DATA.md),
+quantized by Qwen, not by our llama.cpp pin: a known confound.
+
+Schema retrieval uses Quarry's deterministic hash embedder (`EMBEDDING_PROVIDER=fake`,
+`fake-hash-v1`), the same one as Quarry's published cloud runs, so no embedding model runs
+anywhere and Quarry's Groq and Gemini runs are valid reference rows
+([results/quarry/REFERENCE.md](../results/quarry/REFERENCE.md)). The cost: only the BM25 half of
+Quarry's hybrid retriever ranks tables, for every model alike.
+
+Prerequisites: a **fresh** GPU session (no PostgreSQL from 3.1 on this VM) with section 2 done
+on a checkout that has the committed T06 and T08 metrics files (3.1, 3.2); the fine-tuned GGUF
+on the Hub (3.5 step 7); `HF_TOKEN` set (section 1). No Docker on Colab or Kaggle: PostgreSQL 17
+and pgvector come from the official PostgreSQL apt repository instead of Quarry's compose file.
+
+```bash
+%%bash
+# 1. PostgreSQL 17 + pgvector (Quarry's images: pgvector/pgvector:pg17 and postgres:17), one
+# server on port 5432 with Quarry's two databases. Throwaway VM: both owners are superusers so
+# Quarry's migrations (CREATE EXTENSION vector) and seed (read-only role) can run.
+apt-get -qq update > /dev/null
+apt-get -qq install -y postgresql-common > /dev/null
+/usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+apt-get -qq install -y postgresql-17 postgresql-17-pgvector > /dev/null
+service postgresql start
+su postgres -c "psql -q \
+  -c \"CREATE ROLE quarry LOGIN SUPERUSER PASSWORD 'quarry'\" \
+  -c \"CREATE DATABASE quarry_app OWNER quarry\" \
+  -c \"CREATE ROLE analytics_admin LOGIN SUPERUSER PASSWORD 'analytics_admin'\" \
+  -c \"CREATE DATABASE quarry_analytics OWNER analytics_admin\""
+su postgres -c "psql -tAc 'SHOW server_version'"
+```
+
+Then run **3.5 steps 4 and 5** (install Ollama, start its server; the log goes to `ollama.log`).
+
+```python
+# 2a. Environment for Quarry (cells below inherit it). Environment variables override Quarry's
+# .env (pydantic-settings). Quarry is cloned next to Whetstone.
+import os
+
+os.environ.update(
+    {
+        "W": os.getcwd(),
+        "Q": os.path.abspath("../quarry"),
+        "APP_DB_PORT": "5432",
+        "ANALYTICS_DB_PORT": "5432",
+        "LLM_PROVIDER": "ollama",
+        "OLLAMA_BASE_URL": "http://localhost:11434",
+        "EMBEDDING_PROVIDER": "fake",
+    }
+)
+```
+
+```bash
+%%bash
+# 2b. The two models in Ollama. Quarry's prompts (JSON schema + retrieved schema + rules) are
+# longer than Whetstone's: derive both models with an 8k context so Ollama does not truncate them.
+cd $W
+uv run hf download GAgustinFranco/whetstone-sql-qwen05b gguf/whetstone-sql-q4_k_m.gguf gguf/Modelfile --local-dir outputs/whetstone-sql
 uv run hf download Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --local-dir outputs/qwen-base
 uv run python -m whetstone.export modelfile --gguf qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --out outputs/qwen-base/Modelfile
 ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
 ollama create qwen05b-base -f outputs/qwen-base/Modelfile
-# Quarry's prompts (JSON schema + retrieved schema + rules) are longer than Whetstone's: derive
-# both models with an 8k context so Ollama does not truncate them (same setting for both).
-foreach ($m in "whetstone-sql", "qwen05b-base") {
-  Set-Content -Encoding utf8 outputs/Modelfile.$m.quarry "FROM $m`nPARAMETER num_ctx 8192"
-  ollama create "$m-quarry" -f outputs/Modelfile.$m.quarry
-}
-ollama pull nomic-embed-text
+for m in whetstone-sql qwen05b-base; do
+  printf 'FROM %s\nPARAMETER num_ctx 8192\n' $m > outputs/Modelfile.$m.quarry
+  ollama create $m-quarry -f outputs/Modelfile.$m.quarry
+done
 ollama list
 ```
 
-```powershell
-# 2. Quarry: real embedder for schema retrieval (fixed for every run: it changes what the model
-# sees), catalog rebuilt for it, then the harness sanity check (oracle LLM, expect 100%).
-# Environment variables override Quarry's .env (pydantic-settings).
-cd "$Q\apps\api"
-$env:EMBEDDING_PROVIDER = "ollama"; $env:EMBEDDING_MODEL = "nomic-embed-text"
-$env:OLLAMA_BASE_URL = "http://localhost:11434"; $env:LLM_PROVIDER = "ollama"
-docker compose -f "$Q\docker-compose.yml" up -d --wait
+```bash
+%%bash
+# 2c. Quarry: clone (record the commit), install, migrate, seed the demo data, build the schema
+# catalog with the hash embedder, then the harness sanity check (oracle LLM, expect 100%).
+# The clone needs Quarry's repo to be public (or a GitHub token in the URL, never committed).
+git clone -q https://github.com/GAgustinFranco/Quarry-Safe-text-to-SQL-analytics-agent.git $Q
+mkdir -p $W/results/quarry && git -C $Q rev-parse HEAD > $W/results/quarry/quarry_commit.txt
+cd $Q/apps/api
+uv sync -q
+uv run alembic upgrade head
+uv run python -m quarry_api.analytics.seed
 uv run python -m quarry_api.catalog.refresh
-uv run python -m quarry_api.evals.harness --oracle --out "$W\results\quarry\oracle"
+uv run python -m quarry_api.evals.harness --oracle --out $W/results/quarry/oracle
 ```
 
-```powershell
+```bash
+%%bash
 # 3. The models x prompts grid inside Quarry: each model through Quarry's agent variants on all
 # 113 items (text_to_sql_gold + text_to_sql_adapted). baseline = production agent (retrieval +
 # up to 3 repairs); no_repair = one shot; no_retrieval = full schema in every prompt (T14: what
-# retrieval adds); few_shot = Quarry's 3 demo examples. One repetition each (temperature 0). If a
-# run stops early, re-run the same command with --resume.
-foreach ($m in "whetstone-sql", "qwen05b-base") {
-  $env:LLM_MODEL = "$m-quarry"
-  uv run python -m quarry_api.evals.ablations --variant baseline --variant no_repair --variant no_retrieval --variant few_shot --out "$W\results\quarry\$m"
-}
-Select-String -Path "$env:LOCALAPPDATA\Ollama\server*.log" -Pattern "truncat" | Select-Object -Last 5
+# retrieval adds); few_shot = Quarry's 3 demo examples. One repetition each (temperature 0). If
+# the session ends, redo steps 1-2c in a new session and re-run this cell with --resume added.
+cd $Q/apps/api
+for m in whetstone-sql qwen05b-base; do
+  LLM_MODEL=$m-quarry uv run python -m quarry_api.evals.ablations --variant baseline \
+    --variant no_repair --variant no_retrieval --variant few_shot --out $W/results/quarry/$m
+done
+grep -i "truncat" $W/ollama.log | tail -5
 ```
 
 The last line must print nothing: a "truncating input prompt" line means a prompt exceeded 8192
 tokens; then raise `num_ctx` for both models and re-run step 3 (not `--resume`).
+
+Save `results/quarry/` before the session ends (section 4: Kaggle keeps `/kaggle/working`; on
+Colab copy it to Drive or download it as a zip) and put it in your local checkout at the same
+path. Never bring back `outputs/` (GGUF files). Latency in these reports is measured on the VM's
+GPU, not on a laptop CPU, and not comparable with the reference rows (provider APIs).
+
+Steps 4 to 6 run on your machine (PowerShell). They load no model: file conversion and
+statistics only. Set the paths first (the three repos side by side; adjust if not):
+
+```powershell
+$W = (Resolve-Path ".").Path
+$Q = (Resolve-Path "..\..\Quarry\Quarry-Safe-text-to-SQL-analytics-agent").Path
+$A = (Resolve-Path "..\..\Assay\Assay-Evaluation-and-regression-testing-for-LLM-apps").Path
+```
 
 ```powershell
 # 4. Assay format. Quarry runs: Quarry's own exporter. Whetstone runs (its prompts, its harness,
@@ -514,7 +584,9 @@ $pairs = @(
   @("quarry-few_shot-qwen05b-base", "quarry-few_shot-whetstone-sql"),
   @("quarry-no_repair-whetstone-sql", "quarry-baseline-whetstone-sql"),  # what the repair loop adds
   @("whetstone-zero_shot-lora-qwen05b", "quarry-baseline-whetstone-sql"),# bare model vs agent
-  @("whetstone-zero_shot-base", "whetstone-zero_shot-lora-qwen05b")      # Whetstone's own harness
+  @("whetstone-zero_shot-base", "whetstone-zero_shot-lora-qwen05b"),     # Whetstone's own harness
+  @("groq-gpt-oss-120b", "quarry-baseline-whetstone-sql"),             # gap to hosted models
+  @("gemini-3.5-flash-lite", "quarry-baseline-whetstone-sql")           # (results/quarry/REFERENCE.md)
 )
 foreach ($p in $pairs) {
   uv run python $C "$R\assay_results_$($p[0]).json" "$R\assay_results_$($p[1]).json" --out "$R\compare_$($p[0])__vs__$($p[1]).md"
@@ -541,7 +613,8 @@ into Assay's database and UI needs the Assay change described in docs/EVALUATION
 
 ### 3.7 Demo on Hugging Face Spaces (T15)
 
-Runs on your machine (no GPU needed). Prerequisites: the base zero-shot and fine-tuned metrics
+Builds and deploys from your machine without running any model (cloud-only rule, 3.6): the
+live tab runs only on the Space's ZeroGPU. Prerequisites: the base zero-shot and fine-tuned metrics
 files exist (`results/baselines/quarry_gold_zero_shot.json` from 3.1,
 `results/train/lora-qwen05b/quarry_gold.json` from 3.2) and the adapter is on the Hub (3.5).
 Without them `build` stops and lists the missing files: the demo never shows invented outputs.
@@ -571,8 +644,8 @@ docker compose up -d
 uv run python -m whetstone.quarry_db --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce
 # 2. Stage the Space: examples.json (seeded sample per outcome, real counts and CIs) + app files.
 uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --adapter-repo GAgustinFranco/whetstone-sql-qwen05b --out outputs/space
-# 3. Try it locally (CPU; first run downloads ~1 GB). --no-live = precomputed tab only.
-uv run python -m whetstone.demo serve --examples outputs/space/examples.json
+# 3. Try the precomputed tab locally (no model is loaded with --no-live).
+uv run python -m whetstone.demo serve --examples outputs/space/examples.json --no-live
 ```
 
 4. Create the Space in the browser at <https://huggingface.co/new-space>: owner `GAgustinFranco`, name
@@ -589,7 +662,7 @@ uv run hf upload GAgustinFranco/whetstone-sql-demo outputs/space . --repo-type s
    generation can be switched off with the Space variable `WHETSTONE_LIVE=0` (Settings ->
    Variables); `WHETSTONE_ADAPTER` overrides the adapter repo.
 7. Link it: re-run 3.5 steps 8–9 with `--space-url https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo`
-   (model card), and replace the placeholder link in README.md ("Demo" section).
+   (model card). README.md already links to this Space URL.
 
 Commit nothing from `outputs/space/` (it is rebuilt from `results/` and `space/`). If results
 change, re-run steps 2 and 5.

@@ -1,0 +1,2399 @@
+{
+  "format": "quarry-assay-results/v1",
+  "run": {
+    "label": "groq-gpt-oss-120b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "cases": 113,
+    "repetitions": 1,
+    "checks": [
+      {
+        "name": "execution_match",
+        "type": "execution_match"
+      }
+    ],
+    "source_generated_at": [
+      "2026-12-13T18:50:25+00:00"
+    ],
+    "exported_at": "2026-12-13T19:13:45+00:00"
+  },
+  "results": [
+    {
+      "key": "q001",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customers.customer_id) AS total_customers FROM customers LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1287,
+      "output_tokens": 301,
+      "latency_ms": 4443.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q002",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_products FROM products LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1290,
+      "output_tokens": 297,
+      "latency_ms": 6013.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q003",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_active_products FROM products WHERE products.is_active = TRUE LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1299,
+      "output_tokens": 347,
+      "latency_ms": 5941.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q004",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS discontinued_count FROM products WHERE is_active = FALSE LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1296,
+      "output_tokens": 324,
+      "latency_ms": 5959.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q005",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_orders FROM orders LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1283,
+      "output_tokens": 333,
+      "latency_ms": 6008.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q006",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_cancelled FROM orders WHERE status = 'cancelled' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1312,
+      "output_tokens": 370,
+      "latency_ms": 6030.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q007",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 435,
+      "output_tokens": 254,
+      "latency_ms": 2609.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Which column or criteria defines a business customer?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q008",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_customers FROM customers WHERE marketing_opt_in = TRUE LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1310,
+      "output_tokens": 352,
+      "latency_ms": 5427.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q009",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT customers.country FROM customers ORDER BY customers.country LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1349,
+      "output_tokens": 479,
+      "latency_ms": 6183.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q010",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name, p.unit_price FROM products AS p ORDER BY p.unit_price DESC LIMIT 1",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1313,
+      "output_tokens": 381,
+      "latency_ms": 5717.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q011",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(p.unit_price) AS average_list_price FROM products AS p LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1291,
+      "output_tokens": 403,
+      "latency_ms": 5957.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q012",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT products.name, products.unit_price FROM products WHERE products.is_active = TRUE ORDER BY products.unit_price ASC LIMIT 5",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1382,
+      "output_tokens": 460,
+      "latency_ms": 10322.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q013",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT orders.channel, COUNT(*) AS total_orders FROM orders GROUP BY orders.channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1331,
+      "output_tokens": 447,
+      "latency_ms": 12965.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q014",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT orders.status, COUNT(*) AS order_count FROM orders GROUP BY orders.status LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1308,
+      "output_tokens": 422,
+      "latency_ms": 12247.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q015",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT customers.country, COUNT(*) AS customer_count FROM customers GROUP BY customers.country ORDER BY customer_count DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1439,
+      "output_tokens": 414,
+      "latency_ms": 13028.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q016",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 433,
+      "output_tokens": 199,
+      "latency_ms": 4232.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Which time period and revenue source should be used?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q017",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_failed_payments FROM payments WHERE status = 'failed' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1311,
+      "output_tokens": 538,
+      "latency_ms": 13858.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q018",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT payments.method, COUNT(*) AS total_payments FROM payments GROUP BY payments.method LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1361,
+      "output_tokens": 375,
+      "latency_ms": 10169.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q019",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT shipments.carrier FROM shipments ORDER BY shipments.carrier LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1334,
+      "output_tokens": 406,
+      "latency_ms": 12956.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q020",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_shipments FROM shipments WHERE shipments.status = 'in_transit' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1325,
+      "output_tokens": 402,
+      "latency_ms": 10266.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q021",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_returned_shipments FROM shipments WHERE shipments.status = 'returned' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1314,
+      "output_tokens": 327,
+      "latency_ms": 13846.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q022",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 435,
+      "output_tokens": 307,
+      "latency_ms": 4565.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Which column indicates a department's parent to identify top-level departments?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q023",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT name FROM categories WHERE parent_id IS NULL ORDER BY name LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1196,
+      "output_tokens": 504,
+      "latency_ms": 12948.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q024",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_orders FROM orders WHERE EXTRACT(YEAR FROM orders.order_date) = 2024 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1310,
+      "output_tokens": 397,
+      "latency_ms": 12808.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q025",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_customers FROM customers WHERE signup_date >= CAST('2025-01-01' AS DATE) AND signup_date < CAST('2026-01-01' AS DATE) LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1339,
+      "output_tokens": 418,
+      "latency_ms": 8054.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q026",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(orders.discount_amount) AS total_discount FROM orders LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1306,
+      "output_tokens": 368,
+      "latency_ms": 11098.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q027",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT MAX(orders.total_amount) AS max_total_amount FROM orders LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1292,
+      "output_tokens": 408,
+      "latency_ms": 9846.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q028",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_orders FROM orders WHERE orders.shipping_fee = 0 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1332,
+      "output_tokens": 405,
+      "latency_ms": 10258.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q029",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT 0 AS total_products LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1318,
+      "output_tokens": 514,
+      "latency_ms": 10243.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q030",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT orders.customer_id) AS distinct_customers FROM orders LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1319,
+      "output_tokens": 369,
+      "latency_ms": 10167.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q031",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_order_lines FROM order_items WHERE quantity >= 2 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1317,
+      "output_tokens": 337,
+      "latency_ms": 11094.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q032",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(oi.quantity) AS total_units FROM order_items AS oi LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1300,
+      "output_tokens": 416,
+      "latency_ms": 8920.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q033",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_customers FROM customers WHERE country = 'Germany' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1301,
+      "output_tokens": 294,
+      "latency_ms": 8090.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q034",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_orders FROM orders WHERE orders.channel = 'marketplace' AND orders.order_date >= CAST('2025-12-01' AS TIMESTAMPTZ) AND orders.order_date < CAST('2026-01-01' AS TIMESTAMPTZ) LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1355,
+      "output_tokens": 631,
+      "latency_ms": 10004.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q035",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(payments.amount) AS total_refunded_amount FROM payments WHERE payments.status = 'refunded' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1348,
+      "output_tokens": 396,
+      "latency_ms": 10113.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q036",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE orders.total_amount > 1000 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1305,
+      "output_tokens": 313,
+      "latency_ms": 7961.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q037",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT orders.channel, SUM(orders.total_amount) AS total_revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY orders.channel ORDER BY total_revenue DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1383,
+      "output_tokens": 509,
+      "latency_ms": 10137.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q038",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DATE_TRUNC('MONTH', o.order_date) AS month, SUM(o.total_amount) AS total_revenue FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM o.order_date) = 2025 GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1792,
+      "output_tokens": 543,
+      "latency_ms": 16178.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q039",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DATE_TRUNC('MONTH', orders.order_date) AS month, COUNT(*) AS order_count FROM orders GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1905,
+      "output_tokens": 521,
+      "latency_ms": 15243.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q040",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT customers.country, SUM(orders.total_amount) AS total_revenue FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY customers.country ORDER BY total_revenue DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1503,
+      "output_tokens": 569,
+      "latency_ms": 14283.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q041",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 437,
+      "output_tokens": 399,
+      "latency_ms": 5495.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Which time period should be considered?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q042",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT d.category_id AS department_id, d.name AS department_name, COUNT(p.product_id) AS product_count FROM (SELECT category_id, name FROM categories WHERE parent_id IS NULL) AS d LEFT JOIN categories AS c_leaf ON c_leaf.parent_id = d.category_id LEFT JOIN products AS p ON p.category_id = c_leaf.category_id GROUP BY d.category_id, d.name ORDER BY d.category_id LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1350,
+      "output_tokens": 823,
+      "latency_ms": 13450.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 3 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q043",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name AS category_name, COUNT(p.product_id) AS product_count FROM categories AS c LEFT JOIN products AS p ON p.category_id = c.category_id GROUP BY c.category_id, c.name ORDER BY product_count DESC, c.name ASC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2031,
+      "output_tokens": 914,
+      "latency_ms": 17446.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 27 != gold 21"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q044",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT o.customer_id, SUM(o.total_amount) AS total_revenue FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY o.customer_id ORDER BY total_revenue DESC LIMIT 10",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1532,
+      "output_tokens": 849,
+      "latency_ms": 20268.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 4"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q045",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.product_id, p.name, SUM(oi.quantity) AS total_units FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY p.product_id, p.name ORDER BY total_units DESC LIMIT 10",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1651,
+      "output_tokens": 716,
+      "latency_ms": 14168.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q046",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH sales AS (SELECT p.product_id, p.name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY p.product_id, p.name) SELECT product_id, name, total_sales FROM sales ORDER BY total_sales DESC LIMIT 5",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1584,
+      "output_tokens": 891,
+      "latency_ms": 16121.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q047",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT orders.channel, AVG(orders.subtotal_amount - orders.discount_amount + orders.shipping_fee) AS average_order_value FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY orders.channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1380,
+      "output_tokens": 556,
+      "latency_ms": 13972.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q048",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT method, (CAST(COUNT(*) FILTER(WHERE status = 'failed') AS DECIMAL) / COUNT(*) * 100) AS failure_rate FROM payments GROUP BY method ORDER BY failure_rate DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1431,
+      "output_tokens": 605,
+      "latency_ms": 13144.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q049",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT shipments.carrier, AVG(EXTRACT(EPOCH FROM shipments.delivered_at - shipments.shipped_at)) / 86400 AS avg_delivery_days FROM shipments WHERE shipments.status = 'delivered' GROUP BY shipments.carrier LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1369,
+      "output_tokens": 634,
+      "latency_ms": 12411.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q050",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_customers_without_orders FROM customers AS c WHERE NOT EXISTS(SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id) LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1306,
+      "output_tokens": 426,
+      "latency_ms": 9672.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q051",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT channel, 100.0 * COUNT(*) FILTER(WHERE status = 'cancelled') / COUNT(*) AS cancelled_percentage FROM orders GROUP BY channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1390,
+      "output_tokens": 531,
+      "latency_ms": 10146.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q052",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT ((CAST(EXTRACT(DOW FROM orders.order_date) AS INT) + 6) % 7) + 1 AS day_of_week, COUNT(*) AS total_orders FROM orders GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1463,
+      "output_tokens": 680,
+      "latency_ms": 17189.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q053",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT o.customer_id, COUNT(*) AS order_count FROM orders AS o GROUP BY o.customer_id HAVING COUNT(*) > 80 ORDER BY order_count DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1453,
+      "output_tokens": 672,
+      "latency_ms": 18287.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q054",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH revenue_q4 AS (SELECT CAST(EXTRACT(YEAR FROM o.order_date) AS INT) AS year, SUM(o.total_amount) AS revenue FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded') AND ((o.order_date >= CAST('2024-10-01' AS TIMESTAMPTZ) AND o.order_date < CAST('2025-01-01' AS TIMESTAMPTZ)) OR (o.order_date >= CAST('2025-10-01' AS TIMESTAMPTZ) AND o.order_date < CAST('2026-01-01' AS TIMESTAMPTZ))) GROUP BY CAST(EXTRACT(YEAR FROM o.order_date) AS INT)) SELECT year, revenue FROM revenue_q4 ORDER BY year LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1958,
+      "output_tokens": 1233,
+      "latency_ms": 19501.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q055",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(CAST(line_count AS DECIMAL)) FROM (SELECT o.order_id, COUNT(oi.order_item_id) AS line_count FROM orders AS o LEFT JOIN order_items AS oi ON oi.order_id = o.order_id GROUP BY o.order_id) AS sub LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1361,
+      "output_tokens": 610,
+      "latency_ms": 16668.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q056",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(orders.discount_amount / NULLIF(orders.subtotal_amount, 0)) AS avg_discount_percentage FROM orders WHERE orders.discount_amount > 0 AND orders.subtotal_amount > 0 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1356,
+      "output_tokens": 507,
+      "latency_ms": 9156.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q057",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT carrier, COUNT(*) AS order_count FROM shipments WHERE shipped_at >= CAST('2025-01-01' AS DATE) AND shipped_at < CAST('2026-01-01' AS DATE) GROUP BY carrier ORDER BY carrier LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1399,
+      "output_tokens": 536,
+      "latency_ms": 10032.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q058",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(DATE_TRUNC('MONTH', customers.signup_date) AS DATE) AS month, COUNT(*) AS customer_count FROM customers WHERE customers.signup_date >= CAST('2025-01-01' AS DATE) AND customers.signup_date < CAST('2026-01-01' AS DATE) GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1580,
+      "output_tokens": 633,
+      "latency_ms": 10450.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q059",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT customers.country, customers.segment, COUNT(*) AS customer_count FROM customers GROUP BY customers.country, customers.segment ORDER BY customers.country, customers.segment LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2172,
+      "output_tokens": 761,
+      "latency_ms": 18114.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q060",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY customer_count DESC LIMIT 10",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1453,
+      "output_tokens": 503,
+      "latency_ms": 15038.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q061",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS order_count FROM (SELECT payments.order_id FROM payments GROUP BY payments.order_id HAVING COUNT(*) > 1) AS sub LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1317,
+      "output_tokens": 368,
+      "latency_ms": 7628.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q062",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(NULL AS DECIMAL) AS avg_days LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1309,
+      "output_tokens": 649,
+      "latency_ms": 11236.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q063",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.method, COUNT(*) * 100.0 / SUM(COUNT(*)) OVER () AS percentage FROM payments AS p WHERE p.status = 'succeeded' GROUP BY p.method LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1331,
+      "output_tokens": 545,
+      "latency_ms": 10069.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q064",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT dept.name AS department, AVG(p.unit_price) AS average_list_price FROM products AS p JOIN categories AS c ON p.category_id = c.category_id JOIN categories AS dept ON c.parent_id = dept.category_id WHERE dept.parent_id IS NULL GROUP BY dept.name ORDER BY dept.name LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1456,
+      "output_tokens": 678,
+      "latency_ms": 12217.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q065",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(EXTRACT(YEAR FROM orders.order_date) AS INT) AS year, SUM(orders.total_amount) AS total_revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1845,
+      "output_tokens": 697,
+      "latency_ms": 19859.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q066",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.segment AS customer_type, AVG(o.subtotal_amount - o.discount_amount + o.shipping_fee) AS average_order_value FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.segment LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1396,
+      "output_tokens": 741,
+      "latency_ms": 12131.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q067",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DATE_TRUNC('MONTH', orders.order_date) AS month, COUNT(DISTINCT orders.customer_id) AS distinct_customers FROM orders WHERE orders.order_date >= CAST('2025-01-01' AS DATE) AND orders.order_date < CAST('2026-01-01' AS DATE) GROUP BY 1 ORDER BY 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1735,
+      "output_tokens": 671,
+      "latency_ms": 13326.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q068",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT segment, (COUNT(*) FILTER(WHERE marketing_opt_in) * 100.0 / COUNT(*)) AS opt_in_percentage FROM customers GROUP BY segment LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1364,
+      "output_tokens": 591,
+      "latency_ms": 13108.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q069",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT orders.channel, AVG(orders.discount_amount) AS avg_discount_amount FROM orders WHERE EXTRACT(YEAR FROM orders.order_date) = 2025 GROUP BY orders.channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1386,
+      "output_tokens": 520,
+      "latency_ms": 8124.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q070",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH revenue_orders AS (SELECT DISTINCT o.order_id, o.customer_id, o.total_amount FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id WHERE p.status = 'succeeded'), per_customer AS (SELECT customer_id, SUM(total_amount) AS revenue FROM revenue_orders GROUP BY customer_id) SELECT AVG(revenue) AS avg_revenue_per_customer FROM per_customer LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1408,
+      "output_tokens": 914,
+      "latency_ms": 13844.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q071",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.segment, COUNT(o.order_id) AS order_count FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.order_date >= CAST('2025-12-01' AS DATE) AND o.order_date < CAST('2026-01-01' AS DATE) GROUP BY c.segment ORDER BY c.segment LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1378,
+      "output_tokens": 760,
+      "latency_ms": 14079.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q072",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.method AS payment_method, SUM(o.total_amount) AS total_paid_amount FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id WHERE o.channel = 'web' AND p.status = 'succeeded' GROUP BY p.method LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1442,
+      "output_tokens": 725,
+      "latency_ms": 11440.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q073",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS total_shipments FROM shipments WHERE shipments.delivered_at IS NULL LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1235,
+      "output_tokens": 333,
+      "latency_ms": 11916.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q074",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.customer_id, c.first_name, c.last_name, c.email, SUM(o.total_amount) AS total_spent FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') AND o.order_date >= CAST('2025-01-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_date < CAST('2026-01-01 00:00:00+00' AS TIMESTAMPTZ) GROUP BY c.customer_id, c.first_name, c.last_name, c.email ORDER BY total_spent DESC LIMIT 5",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1699,
+      "output_tokens": 976,
+      "latency_ms": 17743.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 5 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q075",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH monthly_rev AS (SELECT DATE_TRUNC('MONTH', orders.order_date) AS month, SUM(orders.total_amount) AS revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') AND orders.order_date >= CAST('2025-01-01' AS DATE) AND orders.order_date < CAST('2026-01-01' AS DATE) GROUP BY 1) SELECT TO_CHAR(m.month, 'YYYY-MM') AS month, CASE WHEN p.revenue = 0 THEN NULL ELSE ROUND(((m.revenue - p.revenue) / p.revenue) * 100, 2) END AS mom_percentage_growth FROM monthly_rev AS m LEFT JOIN monthly_rev AS p ON p.month = (m.month - INTERVAL '1 MONTH') ORDER BY m.month LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1710,
+      "output_tokens": 1277,
+      "latency_ms": 18855.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 2 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q076",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH monthly AS (SELECT DATE_TRUNC('MONTH', orders.order_date) AS month, SUM(orders.total_amount) AS revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM orders.order_date) = 2025 GROUP BY DATE_TRUNC('MONTH', orders.order_date)) SELECT month, SUM(revenue) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_revenue FROM monthly ORDER BY month LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1800,
+      "output_tokens": 1106,
+      "latency_ms": 16291.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q077",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH product_sales AS (SELECT p.product_id, p.name, p.category_id AS department, SUM(oi.quantity) AS total_units FROM orders AS o JOIN order_items AS oi ON oi.order_id = o.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY p.product_id, p.name, p.category_id) SELECT ps.department, ps.product_id, ps.name, ps.total_units FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY department ORDER BY total_units DESC) AS rn FROM product_sales) AS ps WHERE rn = 1 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2067,
+      "output_tokens": 937,
+      "latency_ms": 18302.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 4 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q078",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_revenue AS (SELECT c.country, c.customer_id, c.first_name, c.last_name, c.email, SUM(o.total_amount) AS total_revenue FROM customers AS c JOIN orders AS o ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.country, c.customer_id, c.first_name, c.last_name, c.email), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY country ORDER BY total_revenue DESC) AS rn FROM customer_revenue) SELECT country, customer_id, first_name, last_name, email, total_revenue FROM ranked WHERE rn <= 3 ORDER BY country, total_revenue DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2488,
+      "output_tokens": 1104,
+      "latency_ms": 27200.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 6 != gold 4"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q079",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT (CAST(COUNT(*) FILTER(WHERE order_count > 1) AS DECIMAL) / COUNT(*)) * 100 AS percentage FROM (SELECT o.customer_id, COUNT(*) AS order_count FROM orders AS o GROUP BY o.customer_id) AS c LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1383,
+      "output_tokens": 722,
+      "latency_ms": 14707.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q080",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH first_orders AS (SELECT o.customer_id, MIN(o.order_date) AS first_order_date FROM orders AS o GROUP BY o.customer_id) SELECT COUNT(*) AS count FROM first_orders AS fo WHERE EXTRACT(YEAR FROM fo.first_order_date) = 2025 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1338,
+      "output_tokens": 670,
+      "latency_ms": 13966.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q081",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH ordered AS (SELECT o.customer_id, o.order_date, LAG(o.order_date) OVER (PARTITION BY o.customer_id ORDER BY o.order_date) AS prev_date FROM orders AS o), diffs AS (SELECT EXTRACT(EPOCH FROM (order_date - prev_date)) / 86400 AS days_diff FROM ordered WHERE prev_date IS NOT NULL) SELECT AVG(days_diff) AS avg_days_between_orders FROM diffs LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1372,
+      "output_tokens": 1083,
+      "latency_ms": 11869.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q082",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT o.channel, SUM(o.total_amount) * 100.0 / SUM(SUM(o.total_amount)) OVER () AS revenue_pct FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY o.channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1418,
+      "output_tokens": 570,
+      "latency_ms": 14099.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q083",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH dept_sales AS (SELECT p.category_id AS department, SUM(oi.quantity * oi.unit_price) AS total_line_sales FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY p.category_id), avg_sales AS (SELECT AVG(total_line_sales) AS avg_total FROM dept_sales) SELECT d.department FROM dept_sales AS d, avg_sales AS a WHERE d.total_line_sales > a.avg_total LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1524,
+      "output_tokens": 1095,
+      "latency_ms": 12338.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q084",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT o.customer_id) AS distinct_customers FROM orders AS o WHERE o.order_date >= CAST('2024-01-01' AS DATE) AND o.order_date < CAST('2025-01-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM orders AS o2 WHERE o2.customer_id = o.customer_id AND o2.order_date >= CAST('2025-01-01' AS DATE) AND o2.order_date < CAST('2026-01-01' AS DATE)) LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1443,
+      "output_tokens": 1093,
+      "latency_ms": 17754.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q085",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM (SELECT c.customer_id FROM customers AS c JOIN orders AS o ON o.customer_id = c.customer_id JOIN payments AS p ON p.order_id = o.order_id WHERE p.status = 'succeeded' AND p.method IN ('card', 'paypal') GROUP BY c.customer_id HAVING COUNT(DISTINCT CASE WHEN p.method = 'card' THEN p.payment_id END) > 0 AND COUNT(DISTINCT CASE WHEN p.method = 'paypal' THEN p.payment_id END) > 0) AS sub LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1466,
+      "output_tokens": 894,
+      "latency_ms": 15119.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q086",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_year AS (SELECT c.customer_id, EXTRACT(YEAR FROM c.signup_date) AS signup_year FROM customers AS c) SELECT cy.signup_year, COUNT(DISTINCT cy.customer_id) AS num_customers, COALESCE(SUM(o.total_amount), 0) AS total_revenue FROM customer_year AS cy LEFT JOIN orders AS o ON o.customer_id = cy.customer_id AND NOT o.status IN ('cancelled', 'refunded') GROUP BY cy.signup_year ORDER BY cy.signup_year LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1505,
+      "output_tokens": 923,
+      "latency_ms": 17813.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q087",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DATE_TRUNC('MONTH', orders.order_date) AS month, SUM(orders.total_amount) AS total_revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY month ORDER BY total_revenue DESC LIMIT 3",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1475,
+      "output_tokens": 569,
+      "latency_ms": 14909.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q088",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.category_id AS department_id, SUM(oi.quantity * (oi.unit_price - p.unit_cost)) AS gross_margin FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY p.category_id LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2274,
+      "output_tokens": 1085,
+      "latency_ms": 17291.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 21 != gold 6"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q089",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY (orders.subtotal_amount - orders.discount_amount + orders.shipping_fee)) AS median_order_value FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1338,
+      "output_tokens": 651,
+      "latency_ms": 14886.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q090",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS customer_count FROM (SELECT o.customer_id FROM orders AS o WHERE EXTRACT(YEAR FROM o.order_date) = 2025 GROUP BY o.customer_id HAVING COUNT(DISTINCT EXTRACT(MONTH FROM o.order_date)) = 12) AS sub LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1378,
+      "output_tokens": 585,
+      "latency_ms": 10985.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q091",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH revenue_by_year AS (SELECT c.country, EXTRACT(YEAR FROM o.order_date) AS yr, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') AND EXTRACT(YEAR FROM o.order_date) IN (2024, 2025) GROUP BY c.country, EXTRACT(YEAR FROM o.order_date)), pivot AS (SELECT country, MAX(CASE WHEN yr = 2024 THEN revenue END) AS rev_2024, MAX(CASE WHEN yr = 2025 THEN revenue END) AS rev_2025 FROM revenue_by_year GROUP BY country) SELECT country, rev_2024, rev_2025, CASE WHEN rev_2024 = 0 OR rev_2024 IS NULL THEN NULL ELSE ((rev_2025 - rev_2024) / rev_2024) * 100 END AS pct_change FROM pivot ORDER BY country LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1922,
+      "output_tokens": 1291,
+      "latency_ms": 16820.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q092",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH customer_revenue AS (SELECT c.customer_id, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY c.customer_id), ranked AS (SELECT revenue, NTILE(10) OVER (ORDER BY revenue DESC) AS decile FROM customer_revenue), totals AS (SELECT SUM(revenue) AS total_revenue, SUM(CASE WHEN decile = 1 THEN revenue END) AS top_10_revenue FROM ranked) SELECT ROUND((top_10_revenue / total_revenue) * 100, 2) AS top_10_percent_revenue_pct FROM totals LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2325,
+      "output_tokens": 1953,
+      "latency_ms": 28482.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q093",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT shipments.carrier, ROUND(CAST(100.0 * SUM(CASE WHEN shipments.delivered_at - shipments.shipped_at > INTERVAL '4 DAYS' THEN 1 ELSE 0 END) / COUNT(*) AS DECIMAL), 2) AS percentage_over_4_days FROM shipments WHERE shipments.status = 'delivered' GROUP BY shipments.carrier ORDER BY shipments.carrier LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1442,
+      "output_tokens": 794,
+      "latency_ms": 16271.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q094",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 445,
+      "output_tokens": 223,
+      "latency_ms": 11986.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: HTTP 400 after 2 attempt(s): {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_fa"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q095",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH order_revenue AS (SELECT o.order_id, o.customer_id, o.order_date, (o.subtotal_amount - o.discount_amount + o.shipping_fee) AS revenue, ROW_NUMBER() OVER (PARTITION BY o.customer_id ORDER BY o.order_date) AS rn FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded')), agg AS (SELECT AVG(CASE WHEN rn = 1 THEN revenue END) AS avg_first_order_value, AVG(CASE WHEN rn > 1 THEN revenue END) AS avg_repeat_order_value FROM order_revenue) SELECT avg_first_order_value, avg_repeat_order_value FROM agg LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1464,
+      "output_tokens": 1050,
+      "latency_ms": 13345.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q096",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.product_id, p.name, COALESCE(SUM(oi.quantity), 0) AS units_sold FROM products AS p LEFT JOIN order_items AS oi ON oi.product_id = p.product_id WHERE EXTRACT(YEAR FROM p.created_at) = 2025 GROUP BY p.product_id, p.name ORDER BY units_sold DESC LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1918,
+      "output_tokens": 846,
+      "latency_ms": 19510.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q097",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS product_count FROM products AS p WHERE p.unit_price > (SELECT AVG(p2.unit_price) FROM products AS p2 WHERE p2.category_id = p.category_id) LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1348,
+      "output_tokens": 546,
+      "latency_ms": 14749.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q098",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 442,
+      "output_tokens": 243,
+      "latency_ms": 6385.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Which tables and columns record payment attempts and their success status?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q099",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH quarterly AS (SELECT DATE_TRUNC('QUARTER', orders.order_date) AS quarter_start, CAST(EXTRACT(YEAR FROM orders.order_date) AS INT) AS yr, CAST(EXTRACT(QUARTER FROM orders.order_date) AS INT) AS qtr, SUM(orders.total_amount) AS revenue FROM orders WHERE NOT orders.status IN ('cancelled', 'refunded') GROUP BY 1, 2, 3) SELECT q.yr, q.qtr, q.revenue, q.revenue - prev.revenue AS revenue_diff FROM quarterly AS q LEFT JOIN quarterly AS prev ON q.qtr = prev.qtr AND q.yr = prev.yr + 1 ORDER BY q.yr, q.qtr LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1750,
+      "output_tokens": 1022,
+      "latency_ms": 20767.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 4 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q100",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT o.channel, COUNT(*) FILTER(WHERE EXTRACT(DOW FROM o.order_date) IN (0, 6)) * 100.0 / COUNT(*) AS weekend_order_percentage FROM orders AS o WHERE EXTRACT(YEAR FROM o.order_date) = 2025 GROUP BY o.channel ORDER BY o.channel LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1430,
+      "output_tokens": 899,
+      "latency_ms": 15298.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(orders.total_amount) AS avg_total, MIN(orders.total_amount) AS min_total, MAX(orders.total_amount) AS max_total FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.country = 'France' LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1377,
+      "output_tokens": 540,
+      "latency_ms": 14078.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT products.sku, products.name, products.unit_price FROM products WHERE products.is_active = TRUE ORDER BY products.unit_price DESC LIMIT 10",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2141,
+      "output_tokens": 688,
+      "latency_ms": 12103.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name FROM products AS p WHERE NOT EXISTS(SELECT 1 FROM order_items AS oi JOIN orders AS o ON oi.order_id = o.order_id WHERE oi.product_id = p.product_id AND o.channel = 'marketplace') LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1369,
+      "output_tokens": 579,
+      "latency_ms": 11113.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT country FROM customers WHERE segment = 'business' AND signup_date >= CAST('2024-01-01' AS DATE) AND signup_date < CAST('2026-01-01' AS DATE) GROUP BY country HAVING COUNT(CASE WHEN signup_date >= CAST('2024-01-01' AS DATE) AND signup_date < CAST('2025-01-01' AS DATE) THEN 1 END) > 0 AND COUNT(CASE WHEN signup_date >= CAST('2025-01-01' AS DATE) AND signup_date < CAST('2026-01-01' AS DATE) THEN 1 END) > 0 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1570,
+      "output_tokens": 1053,
+      "latency_ms": 14269.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH carrier_avg AS (SELECT shipments.carrier, AVG(orders.total_amount) AS avg_total FROM shipments JOIN orders ON shipments.order_id = orders.order_id GROUP BY shipments.carrier) SELECT carrier, avg_total FROM carrier_avg ORDER BY avg_total DESC LIMIT 1",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1400,
+      "output_tokens": 701,
+      "latency_ms": 14814.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "s06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.city, COUNT(*) AS customer_count FROM customers AS c GROUP BY c.city HAVING COUNT(*) >= 40 LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2108,
+      "output_tokens": 713,
+      "latency_ms": 14259.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s07",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT o_mobile.customer_id) AS total_customers FROM orders AS o_mobile WHERE o_mobile.channel = 'mobile' AND NOT EXISTS(SELECT 1 FROM orders AS o_web WHERE o_web.customer_id = o_mobile.customer_id AND o_web.channel = 'web') LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1378,
+      "output_tokens": 569,
+      "latency_ms": 11804.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT dept.name AS department, AVG(((p.unit_price - p.unit_cost) / p.unit_price) * 100) AS avg_gross_margin_pct FROM products AS p JOIN categories AS c ON p.category_id = c.category_id JOIN categories AS dept ON c.parent_id = dept.category_id WHERE p.is_active = TRUE AND dept.parent_id IS NULL GROUP BY dept.name LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1569,
+      "output_tokens": 828,
+      "latency_ms": 12317.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH delivered AS (SELECT * FROM shipments WHERE status = 'delivered' AND delivered_at >= CAST('2025-01-01' AS TIMESTAMP) AND delivered_at < CAST('2026-01-01' AS TIMESTAMP)), delayed AS (SELECT COUNT(*) AS delayed_count FROM delivered WHERE delivered_at - shipped_at > INTERVAL '4 DAYS'), total AS (SELECT COUNT(*) AS total_count FROM delivered) SELECT delayed.delayed_count, CASE WHEN total.total_count = 0 THEN 0 ELSE ROUND(delayed.delayed_count * 100.0 / total.total_count, 2) END AS percentage FROM delayed, total LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1533,
+      "output_tokens": 1009,
+      "latency_ms": 15938.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.segment, COUNT(*) AS customer_count FROM (SELECT o.customer_id, SUM(o.total_amount) AS revenue FROM orders AS o WHERE NOT o.status IN ('cancelled', 'refunded') GROUP BY o.customer_id HAVING SUM(o.total_amount) > 5000) AS rc JOIN customers AS c ON c.customer_id = rc.customer_id GROUP BY c.segment LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1449,
+      "output_tokens": 918,
+      "latency_ms": 14000.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "WITH method_counts AS (SELECT p.method, COUNT(*) AS total_attempts, COUNT(*) FILTER(WHERE p.status = 'succeeded') AS succeeded_attempts FROM payments AS p WHERE EXTRACT(YEAR FROM p.paid_at) = 2025 GROUP BY p.method) SELECT method, CASE WHEN total_attempts = 0 THEN 0 ELSE (CAST(succeeded_attempts AS DECIMAL) / total_attempts) * 100 END AS success_rate FROM method_counts ORDER BY method LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1518,
+      "output_tokens": 786,
+      "latency_ms": 14117.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) AS customer_count FROM (SELECT o.customer_id FROM orders AS o GROUP BY o.customer_id HAVING MAX(o.order_date) <= CAST('2025-07-04' AS DATE)) AS sub LIMIT 1001",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1446,
+      "output_tokens": 708,
+      "latency_ms": 12093.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "b06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, AVG((o.discount_amount / NULLIF(o.subtotal_amount, 0)) * 100) AS avg_discount_rate FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE EXTRACT(YEAR FROM o.order_date) = 2025 AND NOT o.status IN ('cancelled', 'refunded') GROUP BY c.country ORDER BY avg_discount_rate DESC LIMIT 3",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 1527,
+      "output_tokens": 845,
+      "latency_ms": 13070.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    }
+  ]
+}

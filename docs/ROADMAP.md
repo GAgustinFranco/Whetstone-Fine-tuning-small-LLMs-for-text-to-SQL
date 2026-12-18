@@ -162,3 +162,13 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     docs/adr/; video script and resume bullets in docs/PRESENTATION.md; model card generator
     checked (`--strict` blocks publishing until results exist). HF user `GAgustinFranco` set in
     README, RUNBOOK and docstrings. Code released under MIT (LICENSE).
+
+- [x] **T19 [core] Cloud-only runs**
+  - Goal: as in Quarry and Assay, no model runs on the maintainer's machine. Move the Quarry runs
+    (RUNBOOK 3.6) to a Colab/Kaggle VM, use Quarry's hash embedder, keep the demo's live tab on
+    ZeroGPU only, and add Quarry's own hosted-model runs as reference rows.
+  - Done when: RUNBOOK 3.6 runs every model call on the VM; 3.5/3.7 local steps load no model
+    (or are marked optional); the report pairs the fine-tuned model with the reference runs;
+    ADR 0005; provenance of the copied files documented.
+  - Status: done (code, tests, docs, `results/quarry/REFERENCE.md`). The Quarry grid of the base
+    and fine-tuned models still waits on the maintainer's GPU runs (RUNBOOK 3.6).
