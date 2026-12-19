@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "abdd8312dfc03d03213c71456fff2aeb48387616",
+    "git_dirty": true,
+    "config_hash": "e5fdaa59544f8ed2d6a5dc241d7426725e4eaed40d620c5922cc17cbbcd71918",
+    "seed": 0,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-19T15:32:19+00:00"
+  },
+  "tolerance": 0.05,
+  "runs": [
+    {
+      "run": "lora-qwen05b",
+      "source": "results/train/lora-qwen05b/train_metrics.json",
+      "n_eval_points": 5,
+      "best_eval_step": 497,
+      "best_eval_loss": 0.18866145610809326,
+      "final_eval_step": 497,
+      "final_eval_loss": 0.18866145610809326,
+      "rise_from_best": 0.0,
+      "train_loss_at_best": 0.10603352785110473,
+      "final_train_loss": 0.10603352785110473,
+      "final_gap": 0.08262792825698853,
+      "verdict": "still_improving"
+    },
+    {
+      "run": "qlora-qwen05b",
+      "source": "results/train/qlora-qwen05b/train_metrics.json",
+      "n_eval_points": 5,
+      "best_eval_step": 497,
+      "best_eval_loss": 0.1972809135913849,
+      "final_eval_step": 497,
+      "final_eval_loss": 0.1972809135913849,
+      "rise_from_best": 0.0,
+      "train_loss_at_best": 0.1067213773727417,
+      "final_train_loss": 0.1067213773727417,
+      "final_gap": 0.09055953621864318,
+      "verdict": "still_improving"
+    }
+  ]
+}

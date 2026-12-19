@@ -171,3 +171,11 @@ interview question with a short answer.
 - Trade-off: QLoRA cut peak memory (1.74 vs 7.97 GB) but took longer (38.0 vs 20.9 min) on a T4.
 - Q: Few-shot helped on Quarry gold but not on Spider dev; why report both? A: Significance depends
   on set and size; quoting only the favourable set would overstate prompting.
+
+## Results integration — error analysis and checks (RUNBOOK 3.4)
+- Concepts: rule-based failure labels from an AST diff; "still_improving" = best eval loss at the
+  last point; forgetting via a paired bootstrap on 40 general questions, replies read by hand.
+- Trade-off: an exact-SQL leakage rule is strict and cheap but flags generic `SELECT COUNT(*)`
+  queries (6 Spider dev items) that are not leaked questions; kept the rule, explained the hits.
+- Q: QLoRA's forgetting CI is [-22.5, 0.0]; did it forget? A: Not significant at 95%: no evidence
+  of forgetting, but 40 items cannot rule out a drop of that size; more items would.

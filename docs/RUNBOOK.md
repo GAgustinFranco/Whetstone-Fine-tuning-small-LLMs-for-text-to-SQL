@@ -269,6 +269,10 @@ plus the eval/training data; only the forgetting check loads models. Run on the 
 3.1 and 3.2 (the data cells of 3.1 must have run in this session, and `results/` must hold the
 metrics files brought back or produced in this session).
 
+Shortcut (Colab): `notebooks/colab_analysis.ipynb` runs sections 2, the 3.1 data cells and 3.4
+without Drive access. Upload `adapter_lora-qwen05b.zip` and `adapter_qlora-qwen05b.zip` (from
+3.2) to `/content` first; the last cell downloads `whetstone_analysis.zip`.
+
 ```bash
 %%bash
 A="uv run python -m whetstone.analysis"
