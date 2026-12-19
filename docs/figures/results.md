@@ -98,8 +98,43 @@ Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_ac
 
 ### Error analysis and checks (T11)
 
+**Failure taxonomy** (rule-based labels from predicted vs gold SQL and the execution error, docs/EVALUATION.md; primary label per failed item, summed over seeds).
+
+| Eval set | System | Failures / scored | syntax_error | hallucinated_schema | wrong_join | aggregation | date_logic | filter | projection | ordering_limit | execution_error | other |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| quarry_gold | zero_shot | 83 / 100 | 4 (5%) | 37 (45%) | 19 (23%) | 11 (13%) | 5 (6%) | 3 (4%) | 2 (2%) | 0 (0%) | 0 (0%) | 2 (2%) |
+| quarry_gold | few_shot | 229 / 300 | 5 (2%) | 97 (42%) | 43 (19%) | 46 (20%) | 12 (5%) | 15 (7%) | 1 (0%) | 5 (2%) | 0 (0%) | 5 (2%) |
+| quarry_gold | lora-qwen05b | 65 / 100 | 5 (8%) | 11 (17%) | 20 (31%) | 15 (23%) | 3 (5%) | 9 (14%) | 0 (0%) | 1 (2%) | 0 (0%) | 1 (2%) |
+| quarry_gold | qlora-qwen05b | 66 / 100 | 4 (6%) | 13 (20%) | 17 (26%) | 15 (23%) | 2 (3%) | 12 (18%) | 0 (0%) | 2 (3%) | 0 (0%) | 1 (2%) |
+| quarry_adapted | zero_shot | 13 / 13 | 0 (0%) | 10 (77%) | 2 (15%) | 0 (0%) | 1 (8%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | few_shot | 37 / 39 | 1 (3%) | 18 (49%) | 11 (30%) | 1 (3%) | 1 (3%) | 2 (5%) | 0 (0%) | 3 (8%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | lora-qwen05b | 10 / 13 | 0 (0%) | 3 (30%) | 4 (40%) | 0 (0%) | 0 (0%) | 1 (10%) | 0 (0%) | 2 (20%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | qlora-qwen05b | 10 / 13 | 0 (0%) | 4 (40%) | 3 (30%) | 2 (20%) | 0 (0%) | 1 (10%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| spider_dev | zero_shot | 579 / 1034 | 2 (0%) | 387 (67%) | 108 (19%) | 32 (6%) | 1 (0%) | 29 (5%) | 6 (1%) | 3 (1%) | 2 (0%) | 9 (2%) |
+| spider_dev | few_shot | 1684 / 3102 | 30 (2%) | 941 (56%) | 409 (24%) | 125 (7%) | 0 (0%) | 101 (6%) | 14 (1%) | 7 (0%) | 7 (0%) | 50 (3%) |
+| spider_dev | lora-qwen05b | 438 / 1034 | 4 (1%) | 252 (58%) | 87 (20%) | 36 (8%) | 0 (0%) | 32 (7%) | 7 (2%) | 6 (1%) | 0 (0%) | 14 (3%) |
+| spider_dev | qlora-qwen05b | 466 / 1034 | 2 (0%) | 275 (59%) | 104 (22%) | 29 (6%) | 0 (0%) | 30 (6%) | 9 (2%) | 5 (1%) | 0 (0%) | 12 (3%) |
+
+![Failure taxonomy](error_taxonomy.png)
+
+**Overfitting diagnosis** (eval-loss curves; rule in docs/EVALUATION.md).
+
+| Run | Eval points | Best eval loss | Final eval loss | Rise from best | Final eval - train loss | Verdict |
+|---|---|---|---|---|---|---|
+| lora-qwen05b | 5 | 0.1887 (step 497) | 0.1887 (step 497) | +0.0% | 0.0826 | still_improving |
+| qlora-qwen05b | 5 | 0.1973 (step 497) | 0.1973 (step 497) | +0.0% | 0.0906 | still_improving |
+
 **Leakage audit** (eval items with a training match; skeleton = same SQL template with other literals, informational).
 
 | Audit | Train records | Eval items | Question exact | Question fuzzy | SQL exact | SQL skeleton | Shared DBs | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | quarry | 405 | 113 | 0 | 0 | 0 | 1 | quarry_ecommerce (by design) | clean |
+| spider | 8219 | 1034 | 0 | 0 | 6 | 6 | none | leak_found |
+
+**Catastrophic-forgetting check** (short general questions, data/general_check.json; paired bootstrap vs the base model).
+
+| Model | Accuracy % [CI] | Diff vs base (pp) [CI] | Significant |
+|---|---|---|---|
+| Qwen/Qwen2.5-Coder-0.5B-Instruct | 70.0 [55.0, 82.5] | (base) |  |
+| outputs/lora-qwen05b/adapter | 67.5 [52.5, 82.5] | -2.5 [-12.5, 7.5] | no |
+| outputs/qlora-qwen05b/adapter | 60.0 [42.5, 75.0] | -10.0 [-22.5, 0.0] | no |

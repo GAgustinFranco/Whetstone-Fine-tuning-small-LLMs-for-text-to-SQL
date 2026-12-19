@@ -5,15 +5,17 @@ analytics schema as well as (or better than) prompting the same model or wrappin
 retrieval + repair agent? This report describes how Whetstone answers that question, the results
 the committed metrics files support, how the model fails, and what the setup cannot show.
 
-> **Status (2026-12-18).** Committed result files: base-model baselines (RUNBOOK 3.1,
+> **Status (2026-12-19).** Committed result files: base-model baselines (RUNBOOK 3.1,
 > `results/baselines/`, code at `9ba76ff`), the LoRA and QLoRA runs (RUNBOOK 3.2,
 > `results/train/{lora,qlora}-qwen05b/`, code at `bdcdaaf`: the only change from `9ba76ff` is
 > micro-batch 4 x accumulation 4 instead of 8 x 2, same effective batch 16, after micro-batch 8 ran
-> out of memory on a Colab T4), the Quarry leakage audit and two reference runs copied from Quarry
-> (`results/quarry/REFERENCE.md`). The 3.2 files are flagged `git_dirty` because the 3.1 result
-> files were untracked in the same checkout. **Not run yet:** sweeps (3.3), taxonomy, overfitting,
-> forgetting and Spider leakage (3.4), GGUF parity (3.5), the Quarry runs of the base and
-> fine-tuned model (3.6) and DPO (3.8), so the retrieval + repair part of the question has no
+> out of memory on a Colab T4), the error analysis and checks (RUNBOOK 3.4, `results/analysis/`,
+> code at `abdd831`: taxonomy, overfitting, forgetting, Spider and Quarry leakage audits) and two
+> reference runs copied from Quarry (`results/quarry/REFERENCE.md`). The 3.2 files are flagged
+> `git_dirty` because the 3.1 result files were untracked in the same checkout; likewise every 3.4
+> file after `taxonomy.json` (the first one written). **Not run yet:**
+> sweeps (3.3), GGUF parity (3.5), the Quarry runs of the base and fine-tuned model (3.6) and DPO
+> (3.8), so the retrieval + repair part of the question has no
 > answer yet ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
 > regenerated from `results/` by `uv run python -m whetstone.report`.
 
@@ -200,11 +202,46 @@ Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_ac
 
 ### Error analysis and checks (T11)
 
+**Failure taxonomy** (rule-based labels from predicted vs gold SQL and the execution error, docs/EVALUATION.md; primary label per failed item, summed over seeds).
+
+| Eval set | System | Failures / scored | syntax_error | hallucinated_schema | wrong_join | aggregation | date_logic | filter | projection | ordering_limit | execution_error | other |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| quarry_gold | zero_shot | 83 / 100 | 4 (5%) | 37 (45%) | 19 (23%) | 11 (13%) | 5 (6%) | 3 (4%) | 2 (2%) | 0 (0%) | 0 (0%) | 2 (2%) |
+| quarry_gold | few_shot | 229 / 300 | 5 (2%) | 97 (42%) | 43 (19%) | 46 (20%) | 12 (5%) | 15 (7%) | 1 (0%) | 5 (2%) | 0 (0%) | 5 (2%) |
+| quarry_gold | lora-qwen05b | 65 / 100 | 5 (8%) | 11 (17%) | 20 (31%) | 15 (23%) | 3 (5%) | 9 (14%) | 0 (0%) | 1 (2%) | 0 (0%) | 1 (2%) |
+| quarry_gold | qlora-qwen05b | 66 / 100 | 4 (6%) | 13 (20%) | 17 (26%) | 15 (23%) | 2 (3%) | 12 (18%) | 0 (0%) | 2 (3%) | 0 (0%) | 1 (2%) |
+| quarry_adapted | zero_shot | 13 / 13 | 0 (0%) | 10 (77%) | 2 (15%) | 0 (0%) | 1 (8%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | few_shot | 37 / 39 | 1 (3%) | 18 (49%) | 11 (30%) | 1 (3%) | 1 (3%) | 2 (5%) | 0 (0%) | 3 (8%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | lora-qwen05b | 10 / 13 | 0 (0%) | 3 (30%) | 4 (40%) | 0 (0%) | 0 (0%) | 1 (10%) | 0 (0%) | 2 (20%) | 0 (0%) | 0 (0%) |
+| quarry_adapted | qlora-qwen05b | 10 / 13 | 0 (0%) | 4 (40%) | 3 (30%) | 2 (20%) | 0 (0%) | 1 (10%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| spider_dev | zero_shot | 579 / 1034 | 2 (0%) | 387 (67%) | 108 (19%) | 32 (6%) | 1 (0%) | 29 (5%) | 6 (1%) | 3 (1%) | 2 (0%) | 9 (2%) |
+| spider_dev | few_shot | 1684 / 3102 | 30 (2%) | 941 (56%) | 409 (24%) | 125 (7%) | 0 (0%) | 101 (6%) | 14 (1%) | 7 (0%) | 7 (0%) | 50 (3%) |
+| spider_dev | lora-qwen05b | 438 / 1034 | 4 (1%) | 252 (58%) | 87 (20%) | 36 (8%) | 0 (0%) | 32 (7%) | 7 (2%) | 6 (1%) | 0 (0%) | 14 (3%) |
+| spider_dev | qlora-qwen05b | 466 / 1034 | 2 (0%) | 275 (59%) | 104 (22%) | 29 (6%) | 0 (0%) | 30 (6%) | 9 (2%) | 5 (1%) | 0 (0%) | 12 (3%) |
+
+![Failure taxonomy](figures/error_taxonomy.png)
+
+**Overfitting diagnosis** (eval-loss curves; rule in docs/EVALUATION.md).
+
+| Run | Eval points | Best eval loss | Final eval loss | Rise from best | Final eval - train loss | Verdict |
+|---|---|---|---|---|---|---|
+| lora-qwen05b | 5 | 0.1887 (step 497) | 0.1887 (step 497) | +0.0% | 0.0826 | still_improving |
+| qlora-qwen05b | 5 | 0.1973 (step 497) | 0.1973 (step 497) | +0.0% | 0.0906 | still_improving |
+
 **Leakage audit** (eval items with a training match; skeleton = same SQL template with other literals, informational).
 
 | Audit | Train records | Eval items | Question exact | Question fuzzy | SQL exact | SQL skeleton | Shared DBs | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | quarry | 405 | 113 | 0 | 0 | 0 | 1 | quarry_ecommerce (by design) | clean |
+| spider | 8219 | 1034 | 0 | 0 | 6 | 6 | none | leak_found |
+
+**Catastrophic-forgetting check** (short general questions, data/general_check.json; paired bootstrap vs the base model).
+
+| Model | Accuracy % [CI] | Diff vs base (pp) [CI] | Significant |
+|---|---|---|---|
+| Qwen/Qwen2.5-Coder-0.5B-Instruct | 70.0 [55.0, 82.5] | (base) |  |
+| outputs/lora-qwen05b/adapter | 67.5 [52.5, 82.5] | -2.5 [-12.5, 7.5] | no |
+| outputs/qlora-qwen05b/adapter | 60.0 [42.5, 75.0] | -10.0 [-22.5, 0.0] | no |
 <!-- report:full:end -->
 
 ## 3. Fine-tuning vs RAG vs prompting (T14)
@@ -272,20 +309,41 @@ How failures are analysed (`whetstone.analysis`, rules in docs/EVALUATION.md, "E
   (sqlglot AST diff) and the execution error: missing, syntax_error, hallucinated_schema,
   wrong_join, aggregation, date_logic, filter, projection, ordering_limit, execution_error, other.
   Labels are heuristics that name a difference, not a proven cause; per-item labels are kept in
-  `results/analysis/taxonomy.json` for manual review. Produced by RUNBOOK 3.4. **Not run yet.**
+  `results/analysis/taxonomy.json` for manual review. Produced by RUNBOOK 3.4. Results
+  ("Failure taxonomy" table): on Quarry gold, `hallucinated_schema` is the largest label of the
+  base model (37 of 83 failures zero-shot, 45%; 97 of 229 few-shot, 42%) and drops to 11 of 65
+  (17%) for LoRA and 13 of 66 (20%) for QLoRA, whose failures are mostly semantic: LoRA
+  `wrong_join` 31%, `aggregation` 23%, `filter` 14%. `syntax_error` stays at 4-5 items per 100 for
+  every system and `execution_error` at 0. On Spider dev, `hallucinated_schema` remains the
+  largest label for every system (67% zero-shot, 56% few-shot, 58% LoRA, 59% QLoRA), while LoRA's
+  failures fall from 579 to 438 of 1034. Quarry adapted has 13 items, too few to read shares.
 - **Agent stage of each miss** (Quarry runs): the stage that lost the item
   (`whetstone.assay_export.stage`), in the "Inside Quarry" grid. It separates SQL errors from
   failures of Quarry's JSON protocol. Produced by RUNBOOK 3.6. **Not run yet.**
 - **Overfitting**: eval-loss curve rule (final eval loss >= 5% above its minimum while train
-  loss keeps falling). RUNBOOK 3.4. **Not run yet.**
+  loss keeps falling). RUNBOOK 3.4. Both runs are `still_improving` ("Overfitting diagnosis"
+  table): the lowest eval loss is the last of 5 eval points (step 497; LoRA 0.1887, QLoRA
+  0.1973), with a final eval - train gap of 0.0826 and 0.0906. No sign of overfitting within the
+  training budget; whether longer training would help is not measured.
 - **Catastrophic forgetting**: 40 general questions (`data/general_check.json`), adapter vs base,
   paired bootstrap. With 40 items only large drops are detectable: a CI that includes 0 means "no
-  evidence of forgetting", not "no forgetting". RUNBOOK 3.4. **Not run yet.**
+  evidence of forgetting", not "no forgetting". RUNBOOK 3.4. Results ("Catastrophic-forgetting
+  check" table): base 70.0% [55.0, 82.5], LoRA 67.5% (difference -2.5 pp [-12.5, 7.5]), QLoRA
+  60.0% (-10.0 pp [-22.5, 0.0]). Neither difference is significant: no evidence of forgetting
+  for either adapter. QLoRA's interval ends exactly at 0, so a real drop of that size cannot be
+  ruled out with 40 items. Every reply marked wrong (17 questions with at least one miss) was read
+  by hand and is wrong (e.g. "Sydney" for Canberra), so the lenient matching did not hide errors.
 - **Leakage audit**: the only committed result. Quarry's 405 training records vs its 113 eval
   items: 0 exact or fuzzy question matches, 0 exact SQL matches, 1 SQL-skeleton overlap (`q034`,
   the same template as training items with other dates; informational, not a leak by the rules,
   but `q034` is in-template for the fine-tuned model). The shared database is expected by design
-  (docs/DATA.md). The Spider audit (training splits vs Spider dev) is RUNBOOK 3.4. **Not run yet.**
+  (docs/DATA.md). Spider audit (RUNBOOK 3.4; 8219 training-split records vs 1034 dev items): 0
+  exact or fuzzy question matches and no shared database, but 6 exact SQL matches (dev ids 187,
+  188, 259, 260, 509, 510), so the rule's verdict is `leak_found`. They are three paraphrase pairs
+  whose base-model prediction, which matches the gold result, is a one-table
+  `SELECT COUNT(*) FROM <table>` (`airlines`, `employee`, `Courses`): the same generic query text
+  on a training database with a table of the same name, not a leaked question or database. They
+  can affect at most 6 of 1034 Spider dev items (0.6%); Quarry's eval set is not involved.
 
 What the committed files already show (generated "By difficulty" and "Execution accuracy" tables):
 
@@ -295,13 +353,13 @@ What the committed files already show (generated "By difficulty" and "Execution 
   the adapters ([7.9, 31.6]) are wide: the gains in section 3 come from easy and medium questions.
 - **Invalid SQL**: on the 113 Quarry items, valid SQL rises from 41.6% [32.7, 50.4] (base
   zero-shot) to 76.1% [68.1, 83.2] (LoRA), yet LoRA's EX is 33.6%: most of its valid queries
-  still return a wrong result. Why each item fails (schema, syntax, semantics) needs the taxonomy
-  of RUNBOOK 3.4.
+  still return a wrong result. The taxonomy above shows those wrong results are mostly semantic
+  (`wrong_join`, `aggregation`, `filter`), not schema or syntax errors.
 
-What the failure analysis should answer once the files exist, and nothing is claimed before:
-which labels dominate for each system, whether fine-tuning moves errors from
-`hallucinated_schema` / `syntax_error` to semantic labels (`filter`, `aggregation`,
-`date_logic`), and whether the agent's repairs fix execution errors but not wrong results.
+Answered so far: on Quarry, fine-tuning moves failures from `hallucinated_schema` to semantic
+labels (`wrong_join`, `aggregation`, `filter`); on Spider dev's unseen databases, schema
+hallucination stays the main failure. Not answered yet (needs RUNBOOK 3.6): whether the agent's
+repairs fix execution errors but not wrong results.
 
 ## 5. Limitations
 
@@ -360,7 +418,7 @@ rates, seeds, steps) are quoted from the config files named in section 1.
 | Baselines EX / valid SQL, paired differences | `results/baselines/*.json` | RUNBOOK 3.1 | yes |
 | LoRA / QLoRA EX, training runs, loss curves | `results/train/<run>/` | RUNBOOK 3.2 | yes |
 | Sweeps | `results/sweeps/<sweep>/` | RUNBOOK 3.3 | no |
-| Taxonomy, overfitting, forgetting, Spider leakage | `results/analysis/*.json` | RUNBOOK 3.4 | no |
+| Taxonomy, overfitting, forgetting, Spider leakage | `results/analysis/*.json` | RUNBOOK 3.4 | yes |
 | GGUF parity | `results/export/<run>/parity_*.json` | RUNBOOK 3.5 | no |
 | Reference runs inside Quarry: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite` (113 items each) | `results/quarry/{groq-gpt-oss-120b,gemini-3.5-flash-lite}/baseline/`, `results/assay/assay_results_{groq-gpt-oss-120b,gemini-3.5-flash-lite}.json` | Quarry's own harness (its T22), copied unchanged (`results/quarry/REFERENCE.md`) | yes |
 | Quarry runs of the base and fine-tuned model, grid, Assay comparisons | `results/quarry/{qwen05b-base,whetstone-sql}/`, `results/assay/` | RUNBOOK 3.6 | no |

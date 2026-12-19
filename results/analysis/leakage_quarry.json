@@ -1,12 +1,12 @@
 {
   "metadata": {
     "whetstone_version": "0.1.0",
-    "git_sha": "fdc788ca81c7072d269e0303315e094c4b95320a",
+    "git_sha": "abdd8312dfc03d03213c71456fff2aeb48387616",
     "git_dirty": true,
     "config_hash": "b0cddd83f6029fe167cee364c6c7d310fc95f665867b80267dccadb63e6eca04",
     "seed": 0,
-    "python_version": "3.12.16",
-    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "packages": {
       "torch": "2.15.0",
       "transformers": "5.27.1",
@@ -14,11 +14,11 @@
       "peft": "0.22.0",
       "trl": "1.20.0",
       "accelerate": "1.16.0",
-      "bitsandbytes": null,
+      "bitsandbytes": "0.51.0",
       "sqlglot": "30.41.0",
       "pydantic": "2.14.4"
     },
-    "created_at": "2026-12-18T01:00:51+00:00"
+    "created_at": "2026-12-19T15:32:31+00:00"
   },
   "name": "quarry",
   "train_files": [
