@@ -10,8 +10,9 @@ retrieval + repair agent.
 
 **Status:** the code, tests, configs and GPU runbook for every stage are done. Committed GPU
 results: base-model baselines and the LoRA/QLoRA runs (RUNBOOK 3.1-3.2), the error analysis and
-checks (RUNBOOK 3.4), plus two reference runs copied from Quarry. Sweeps, GGUF export, the Quarry
-runs of the base and fine-tuned model and DPO are not run yet. Every number in this README and in
+checks (RUNBOOK 3.4), GGUF export and parity with the adapter and GGUF files on the Hugging Face
+Hub (RUNBOOK 3.5), plus two reference runs copied from Quarry. Sweeps, the Quarry runs of the base
+and fine-tuned model, the demo Space and DPO are not run yet. Every number in this README and in
 [docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
 "not run yet". The full plan is in
 [docs/ROADMAP.md](docs/ROADMAP.md).

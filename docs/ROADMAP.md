@@ -100,8 +100,9 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     methodology and CIs, limitations and out-of-scope use, how to run (transformers and Ollama),
     links to the Space (after T15), repo, Quarry and Assay.
   - Status: code (`whetstone.export`, `whetstone.model_card`), `ollama/Modelfile`, tests and
-    runbook (RUNBOOK 3.5) done; GGUF, parity results and the published card come from the
-    maintainer's run.
+    runbook (RUNBOOK 3.5) done. Run 2026-12-20 (`notebooks/colab_export.ipynb`): adapter and
+    Q8_0/Q4_K_M GGUF on the Hub, parity in `results/export/lora-qwen05b/`; the card upload
+    (step 9) and its Space link (after T15) remain.
 
 - [x] **T13 [core] Integration with Quarry and Assay**
   - Goal: run Quarry's execution-accuracy harness with the fine-tuned model via Ollama; export
