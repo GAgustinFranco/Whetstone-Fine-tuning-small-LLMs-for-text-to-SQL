@@ -179,3 +179,10 @@ interview question with a short answer.
   queries (6 Spider dev items) that are not leaked questions; kept the rule, explained the hits.
 - Q: QLoRA's forgetting CI is [-22.5, 0.0]; did it forget? A: Not significant at 95%: no evidence
   of forgetting, but 40 items cannot rule out a drop of that size; more items would.
+
+## Results integration — export, GGUF and parity (RUNBOOK 3.5)
+- Concepts: merge LoRA into fp16 weights, llama.cpp GGUF conversion + Q8_0/Q4_K_M quantization,
+  parity = same prompts through HF vs Ollama, judged on the paired EX difference and its CI.
+- Trade-off: Q4_K_M is 25% smaller than Q8_0 (398 vs 531 MB) but changes 53% of SQL strings vs 25%.
+- Q: Q4_K_M rewrites half the queries; is it worse? A: EX diff -2.0 pp [-8.0, 4.0] includes 0:
+  no significant change on 100 items; greedy decoding flips near-tie tokens without hurting EX.

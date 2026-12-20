@@ -313,6 +313,11 @@ PostgreSQL needed), and `outputs/$RUN/adapter/` exists (Colab: on Drive since 3.
 the 3.2 notebook version's output as an input and copy `outputs/$RUN/` back). Tools: llama.cpp
 `v1.2.0` and Ollama, both MIT (docs/DATA.md); neither is a project dependency.
 
+Shortcut (Colab): `notebooks/colab_export.ipynb` runs section 2, the 3.1 Spider cell and steps
+1 to 7 without Drive access. Add the `HF_TOKEN` secret (section 1) and upload
+`adapter_lora-qwen05b.zip` (from 3.2) to `/content` first; the last cell downloads
+`whetstone_export.zip` (the parity files). Steps 8–9 then run on your machine.
+
 ```bash
 %%bash
 # 1. Merge the adapter into the base model (fp32 merge, fp16 weights saved, ~1 GB).
@@ -327,8 +332,10 @@ uv run python -m whetstone.export merge --adapter outputs/$RUN/adapter --out out
 git clone -q --depth 1 --branch v1.2.0 https://github.com/ggml-org/llama.cpp ../llama.cpp
 uv venv -q ../llama-venv
 uv pip install -q --python ../llama-venv -r ../llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
-cmake -S ../llama.cpp -B ../llama.cpp/build -DGGML_CUDA=OFF -DLLAMA_CURL=OFF > /dev/null
-cmake --build ../llama.cpp/build --target llama-quantize -j > /dev/null
+cmake -S ../llama.cpp -B ../llama.cpp/build -DGGML_CUDA=OFF -DLLAMA_OPENSSL=OFF \
+  -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
+  -DLLAMA_BUILD_APP=OFF > /dev/null
+cmake --build ../llama.cpp/build --target llama-quantize -j "$(nproc)" > /dev/null
 ls ../llama.cpp/build/bin/llama-quantize
 ```
 
@@ -338,6 +345,15 @@ ls ../llama.cpp/build/bin/llama-quantize
 RUN=lora-qwen05b
 G=outputs/$RUN/gguf
 mkdir -p $G
+# The converter's transformers 4.x reads `extra_special_tokens` as a dict; transformers 5 saves
+# a list. Rename it to `additional_special_tokens` for the conversion only, then restore.
+M=outputs/$RUN/merged
+cp $M/tokenizer_config.json /tmp/tokenizer_config.orig.json
+trap 'cp /tmp/tokenizer_config.orig.json $M/tokenizer_config.json' EXIT
+python3 -c "import json,sys; p=sys.argv[1]; c=json.load(open(p)); x=c.pop('extra_special_tokens',None)
+if isinstance(x,list): c.setdefault('additional_special_tokens',x)
+elif x is not None: c['extra_special_tokens']=x
+json.dump(c,open(p,'w'),indent=2)" $M/tokenizer_config.json
 ../llama-venv/bin/python ../llama.cpp/convert_hf_to_gguf.py outputs/$RUN/merged \
   --outtype f16 --outfile $G/whetstone-sql-f16.gguf
 for Q in q8_0 q4_k_m; do
