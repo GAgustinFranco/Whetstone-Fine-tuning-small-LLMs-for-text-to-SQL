@@ -1092,6 +1092,12 @@ def findings(
                 "(`understand_json` + `sql_json`): the model broke Quarry's structured-output "
                 "protocol before any SQL was judged, a format failure rather than wrong SQL."
             )
+        if asked := stages.get("needs_clarification", 0):
+            out.append(
+                f"- {name}: {asked} of {misses} misses stopped at the agent's triage step "
+                "(`needs_clarification`): the model called the question unanswerable, so no SQL "
+                "was generated or judged."
+            )
     out.append(
         "- Rows from the Whetstone harness and rows from the Quarry harness are different "
         "measurements (prompt, schema input, validator; docs/EVALUATION.md): no row of one is "

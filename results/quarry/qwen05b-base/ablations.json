@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "provider": "ollama",
+    "model": "qwen05b-base-quarry",
+    "embedder": "fake-hash-v1",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "ids": null,
+    "items": 113,
+    "pending": 0,
+    "generated_at": "2026-12-23T17:06:47+00:00"
+  },
+  "variants": [
+    {
+      "variant": "baseline",
+      "description": "hybrid retrieval, up to 3 repairs, zero-shot",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.20353982300884957,
+        "valid_sql_rate": 0.45132743362831856,
+        "repaired": 46,
+        "repair_success_rate": 0.0,
+        "blocked_rate": 0.035398230088495575,
+        "statuses": {
+          "answered": 51,
+          "needs_clarification": 9,
+          "error": 7,
+          "failed": 42,
+          "blocked": 4
+        },
+        "latency_ms_mean": 1892.3,
+        "latency_ms_p50": 1442.0,
+        "latency_ms_p95": 8546.2,
+        "input_tokens": 193493,
+        "output_tokens": 32329,
+        "tokens_per_item": 1998.424778761062,
+        "cost_usd": 0.0
+      },
+      "schema_recall": 0.9514563106796117,
+      "schema_items": 103,
+      "input_tokens_per_item": 1712.3274336283187,
+      "output_tokens_per_item": 286.0973451327434
+    },
+    {
+      "variant": "no_retrieval",
+      "description": "full schema in every prompt",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.168141592920354,
+        "valid_sql_rate": 0.3185840707964602,
+        "repaired": 57,
+        "repair_success_rate": 0.0,
+        "blocked_rate": 0.061946902654867256,
+        "statuses": {
+          "answered": 36,
+          "needs_clarification": 9,
+          "blocked": 7,
+          "failed": 50,
+          "error": 11
+        },
+        "latency_ms_mean": 2280.5,
+        "latency_ms_p50": 1695.9,
+        "latency_ms_p95": 8912.4,
+        "input_tokens": 284472,
+        "output_tokens": 37013,
+        "tokens_per_item": 2845.0,
+        "cost_usd": 0.0
+      },
+      "schema_recall": 1.0,
+      "schema_items": 103,
+      "input_tokens_per_item": 2517.451327433628,
+      "output_tokens_per_item": 327.5486725663717
+    },
+    {
+      "variant": "no_repair",
+      "description": "first rejected or failing SQL ends the run",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.21238938053097345,
+        "valid_sql_rate": 0.45132743362831856,
+        "repaired": 0,
+        "repair_success_rate": null,
+        "blocked_rate": 0.02654867256637168,
+        "statuses": {
+          "answered": 51,
+          "needs_clarification": 9,
+          "error": 7,
+          "failed": 43,
+          "blocked": 3
+        },
+        "latency_ms_mean": 1383.9,
+        "latency_ms_p50": 819.3,
+        "latency_ms_p95": 8699.0,
+        "input_tokens": 105862,
+        "output_tokens": 19800,
+        "tokens_per_item": 1112.0530973451328,
+        "cost_usd": 0.0
+      },
+      "schema_recall": 0.9514563106796117,
+      "schema_items": 103,
+      "input_tokens_per_item": 936.8318584070796,
+      "output_tokens_per_item": 175.2212389380531
+    },
+    {
+      "variant": "few_shot",
+      "description": "3 demo-DB examples in the prompt",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.23008849557522124,
+        "valid_sql_rate": 0.5398230088495575,
+        "repaired": 42,
+        "repair_success_rate": 0.0,
+        "blocked_rate": 0.017699115044247787,
+        "statuses": {
+          "answered": 61,
+          "needs_clarification": 9,
+          "failed": 40,
+          "blocked": 2,
+          "error": 1
+        },
+        "latency_ms_mean": 1420.6,
+        "latency_ms_p50": 1154.5,
+        "latency_ms_p95": 3114.6,
+        "input_tokens": 224237,
+        "output_tokens": 30756,
+        "tokens_per_item": 2256.575221238938,
+        "cost_usd": 0.0
+      },
+      "schema_recall": 0.9514563106796117,
+      "schema_items": 103,
+      "input_tokens_per_item": 1984.3982300884957,
+      "output_tokens_per_item": 272.17699115044246
+    }
+  ]
+}

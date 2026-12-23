@@ -1,0 +1,2399 @@
+{
+  "format": "quarry-assay-results/v1",
+  "run": {
+    "label": "quarry-no_retrieval-qwen05b-base",
+    "provider": "ollama",
+    "model": "qwen05b-base-quarry",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "cases": 113,
+    "repetitions": 1,
+    "checks": [
+      {
+        "name": "execution_match",
+        "type": "execution_match"
+      }
+    ],
+    "source_generated_at": [
+      "2026-12-23T17:04:02+00:00"
+    ],
+    "exported_at": "2026-12-23T17:12:10+00:00"
+  },
+  "results": [
+    {
+      "key": "q001",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1316,
+      "output_tokens": 71,
+      "latency_ms": 421.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q002",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM categories LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1315,
+      "output_tokens": 64,
+      "latency_ms": 338.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q003",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(product_id) FROM products WHERE is_active = TRUE LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1320,
+      "output_tokens": 89,
+      "latency_ms": 441.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q004",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 344,
+      "output_tokens": 70,
+      "latency_ms": 298.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: To find out how many products have been discontinued, you would need to look at the 'discontinued' column in the 'products' table. This column will show the number of products that have been discontin"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q005",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1321,
+      "output_tokens": 67,
+      "latency_ms": 348.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q006",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(order_id) FROM orders WHERE status = 'cancelled' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1319,
+      "output_tokens": 116,
+      "latency_ms": 582.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q007",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers WHERE segment = 'business' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1324,
+      "output_tokens": 70,
+      "latency_ms": 361.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q008",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM marketing_opt_in",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3781,
+      "output_tokens": 147,
+      "latency_ms": 749.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Table marketing_opt_in is not allowed. Allowed tables: categories, customers, order_items, orders, payments, products, shipments."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q009",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT country FROM customers ORDER BY country ASC LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1380,
+      "output_tokens": 116,
+      "latency_ms": 561.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q010",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name, p.unit_price FROM products AS p JOIN order_items AS oi ON p.product_id = oi.product_id ORDER BY oi.unit_price DESC LIMIT 1",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1362,
+      "output_tokens": 112,
+      "latency_ms": 547.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q011",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(T1.unit_price) FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id INNER JOIN orders AS T4 ON T4.order_id = T3.order_id INNER JOIN payments AS T5 ON T5.order_id = T4.order_id WHERE T3.is_active = TRUE LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3981,
+      "output_tokens": 466,
+      "latency_ms": 2101.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q012",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name, p.unit_price FROM products AS p JOIN order_items AS oi ON p.product_id = oi.product_id ORDER BY oi.unit_price ASC LIMIT 5",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1461,
+      "output_tokens": 117,
+      "latency_ms": 585.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q013",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT sales_channel, COUNT(*) FROM orders GROUP BY sales_channel LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3760,
+      "output_tokens": 265,
+      "latency_ms": 1405.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"sales_channel\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q014",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 345,
+      "output_tokens": 39,
+      "latency_ms": 1340.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q015",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT country, COUNT(customer_id) FROM customers GROUP BY country ORDER BY COUNT(customer_id) DESC LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1469,
+      "output_tokens": 147,
+      "latency_ms": 808.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q016",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(order_items.quantity * order_items.unit_price) AS total_revenue FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN products ON order_items.product_id = products.product_id JOIN categories ON categories.category_id = products.category_id WHERE products.is_active = TRUE LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1370,
+      "output_tokens": 138,
+      "latency_ms": 790.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q017",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 343,
+      "output_tokens": 68,
+      "latency_ms": 321.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: To find the number of payment attempts that failed, you need to check the 'payment_attempts' table in your PostgreSQL database. This table contains information about each payment attempt, including th"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q018",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT payment_id, method, COUNT(*) FROM payments GROUP BY payment_id, method LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1729,
+      "output_tokens": 120,
+      "latency_ms": 980.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: agent result was truncated"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q019",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT carrier FROM shipments ORDER BY carrier LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1350,
+      "output_tokens": 103,
+      "latency_ms": 503.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q020",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM shipments WHERE status = 'in_transit' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1324,
+      "output_tokens": 92,
+      "latency_ms": 460.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q021",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM shipments WHERE status = 'returned' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1316,
+      "output_tokens": 95,
+      "latency_ms": 472.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q022",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT category_id) FROM categories WHERE parent_id IS NULL LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1324,
+      "output_tokens": 98,
+      "latency_ms": 479.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q023",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT name FROM categories ORDER BY name ASC LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1460,
+      "output_tokens": 130,
+      "latency_ms": 598.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: row count 27 != gold 6"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q024",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(order_id) FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2024-12-31' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1364,
+      "output_tokens": 149,
+      "latency_ms": 682.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q025",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers WHERE signup_date LIKE '2025%' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3802,
+      "output_tokens": 289,
+      "latency_ms": 1361.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_function): operator does not exist: date ~~ unknown. Check the function name and argument types; add explicit casts."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q026",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(T1.discount_amount) FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN categories AS T3 ON T2.category_id = T3.category_id WHERE T3.parent_id IS NULL LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3891,
+      "output_tokens": 424,
+      "latency_ms": 1903.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q027",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT MAX(total_amount) FROM orders LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1322,
+      "output_tokens": 103,
+      "latency_ms": 499.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q028",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(order_id) FROM orders WHERE shipping_fee = 0 LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1323,
+      "output_tokens": 78,
+      "latency_ms": 426.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q029",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(T1.product_id) FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id INNER JOIN products AS T4 ON T3.product_id = T4.product_id WHERE T3.status = 'launched' AND T3.order_date >= '2025-01-01' AND T3.order_date < '2025-12-31' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4054,
+      "output_tokens": 527,
+      "latency_ms": 2381.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q030",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(DISTINCT customer_id) FROM orders LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1331,
+      "output_tokens": 156,
+      "latency_ms": 799.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q031",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(order_item_id) FROM order_items WHERE quantity >= 2 LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1341,
+      "output_tokens": 86,
+      "latency_ms": 503.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q032",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(order_items.quantity * order_items.unit_price) FROM order_items LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1344,
+      "output_tokens": 90,
+      "latency_ms": 548.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q033",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers WHERE country = 'Germany' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1321,
+      "output_tokens": 69,
+      "latency_ms": 529.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q034",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(*) FROM orders WHERE channel = 'marketplace' AND order_date >= '2025-12-01' AND order_date < '2025-12-31' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1379,
+      "output_tokens": 373,
+      "latency_ms": 1946.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q035",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(payments.amount) FROM payments WHERE payments.status = 'refunded' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1337,
+      "output_tokens": 143,
+      "latency_ms": 700.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q036",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(order_id) FROM orders WHERE total_amount > 1000 LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1349,
+      "output_tokens": 129,
+      "latency_ms": 606.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": true,
+          "details": "answered: result matches the gold result"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "key": "q037",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.channel, SUM(T2.subtotal_amount) AS revenue FROM orders AS T1 INNER JOIN order_items AS T2 ON T1.order_id = T2.order_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id INNER JOIN categories AS T4 ON T3.category_id = T4.category_id WHERE T4.parent_id IS NULL GROUP BY T1.channel ORDER BY revenue DESC LIMIT 1",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3998,
+      "output_tokens": 604,
+      "latency_ms": 2642.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.subtotal_amount does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q038",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 347,
+      "output_tokens": 41,
+      "latency_ms": 20375.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q039",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS order_count FROM orders GROUP BY strftime('%Y-%m', order_date)",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3826,
+      "output_tokens": 320,
+      "latency_ms": 1469.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Function strftime() is not on the allow-list; use standard SQL functions."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q040",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, SUM(o.subtotal_amount) AS revenue FROM customers AS c JOIN order_items AS oi ON c.customer_id = oi.customer_id JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id JOIN categories AS c ON p.category_id = c.category_id JOIN shipments AS s ON o.order_id = s.order_id WHERE c.country = 'Argentina' GROUP BY c.country ORDER BY revenue DESC LIMIT 1",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3998,
+      "output_tokens": 686,
+      "latency_ms": 3393.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q041",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT SUM(CASE WHEN T1.status = 'delivered' THEN T1.quantity * T1.unit_price ELSE 0 END) AS revenue FROM customers AS T1 INNER JOIN order_items AS T2 ON T1.customer_id = T2.customer_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id INNER JOIN products AS T4 ON T3.product_id = T4.product_id WHERE T4.category_id IN (SELECT category_id FROM categories WHERE parent_id IS NULL) AND T3.segment = 'consumer' AND T1.signup_date >= '2023-01-01' AND T1.signup_date <= '2023-12-31' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4169,
+      "output_tokens": 685,
+      "latency_ms": 3184.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q042",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.department, COUNT(p.product_id) FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN products AS p ON oi.product_id = p.product_id GROUP BY c.department LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3837,
+      "output_tokens": 562,
+      "latency_ms": 2466.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q043",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.category_id, c.name, COUNT(o.product_id) FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN order_items AS o ON oi.order_id = o.order_id JOIN products AS p ON o.product_id = p.product_id JOIN customers AS c ON p.customer_id = c.customer_id JOIN payments AS p ON o.order_id = p.order_id GROUP BY c.category_id ORDER BY COUNT(o.product_id) DESC, c.name LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4028,
+      "output_tokens": 656,
+      "latency_ms": 2959.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q044",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.first_name, c.last_name FROM customers AS c JOIN order_items AS oi ON c.customer_id = oi.customer_id JOIN orders AS o ON oi.order_id = o.order_id JOIN products AS p ON oi.product_id = p.product_id ORDER BY o.total_amount DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3896,
+      "output_tokens": 445,
+      "latency_ms": 2056.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q045",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name, SUM(o.quantity * o.unit_price) AS total_units_sold FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN order_items AS o ON oi.order_id = o.order_id JOIN orders AS o ON o.order_id = o.order_id JOIN payments AS p ON o.order_id = p.order_id WHERE o.status <> 'cancelled' AND o.status <> 'refunded' GROUP BY p.name ORDER BY total_units_sold DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4048,
+      "output_tokens": 652,
+      "latency_ms": 3263.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q046",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT p.name, p.unit_price, SUM(p.quantity * p.unit_price) AS total_sales FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN order_items AS pi ON oi.order_id = pi.order_id JOIN products AS p ON pi.product_id = p.product_id WHERE oi.status <> 'cancelled' AND oi.status <> 'refunded' GROUP BY p.name, p.unit_price ORDER BY total_sales DESC LIMIT 5",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4040,
+      "output_tokens": 596,
+      "latency_ms": 2879.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q047",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(order_items.unit_price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN products ON order_items.product_id = products.product_id JOIN categories ON products.category_id = categories.category_id WHERE orders.status = 'delivered' AND orders.channel = 'marketplace' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1392,
+      "output_tokens": 179,
+      "latency_ms": 831.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q048",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 357,
+      "output_tokens": 84,
+      "latency_ms": 1224.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q049",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(CASE WHEN T2.status = 'delivered' THEN T1.delivered_at - T1.created_at ELSE NULL END) AS avg_delivery_time FROM orders AS T1 INNER JOIN shipments AS T2 ON T1.order_id = T2.order_id INNER JOIN categories AS T3 ON T3.category_id = T1.category_id WHERE T3.country = 'United States' AND T2.carrier = 'DHL' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4010,
+      "output_tokens": 486,
+      "latency_ms": 2208.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q050",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 346,
+      "output_tokens": 88,
+      "latency_ms": 379.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: To determine how many customers have never placed an order, we need to check the 'orders' table for any orders that have not been placed yet. This can be achieved by selecting the 'customer_id' from t"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q051",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.channel, COUNT(CASE WHEN o.status = 'cancelled' THEN 1 ELSE NULL END) AS cancelled_count FROM categories AS c JOIN order_items AS o ON c.category_id = o.category_id JOIN orders AS o ON o.order_id = o.order_id JOIN payments AS p ON o.order_id = p.order_id JOIN products AS p ON p.product_id = o.product_id JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.channel LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3987,
+      "output_tokens": 571,
+      "latency_ms": 2665.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column o.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q052",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.day, COUNT(T2.order_id) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id JOIN categories AS T3 ON T2.product_id = T3.product_id WHERE T1.day IN ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday') GROUP BY T1.day LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3988,
+      "output_tokens": 492,
+      "latency_ms": 2315.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t3.product_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q053",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.first_name, c.last_name, COUNT(o.order_id) AS order_count, o.order_id FROM customers AS c JOIN order_items AS o ON c.customer_id = o.customer_id JOIN orders AS o ON o.order_id = o.order_id JOIN categories AS c ON c.category_id = o.category_id GROUP BY c.customer_id ORDER BY order_count DESC LIMIT 80",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3987,
+      "output_tokens": 580,
+      "latency_ms": 2900.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column o.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q054",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 356,
+      "output_tokens": 168,
+      "latency_ms": 770.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: To calculate the revenue difference, you need to compare the revenue for Q4 2024 and Q4 2025. You can do this by selecting the revenue column from the relevant table and then subtracting the revenue f"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q055",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(quantity) FROM order_items LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1339,
+      "output_tokens": 120,
+      "latency_ms": 629.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q056",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN T2.discount_amount > 0 THEN T2.discount_amount / T2.subtotal_amount * 100 ELSE 0 END) AS REAL) * 100 / COUNT(T2.order_id) FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN categories AS T3 ON T3.category_id = T1.category_id INNER JOIN products AS T4 ON T4.product_id = T1.product_id WHERE T2.status = 'cancelled' AND T1.discount_amount > 0 LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4130,
+      "output_tokens": 628,
+      "latency_ms": 2766.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q057",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 351,
+      "output_tokens": 80,
+      "latency_ms": 1395.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q058",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT strftime('%Y-%m', signup_date) AS month, COUNT(customer_id) AS new_customers FROM customers WHERE signup_date >= '2025-01-01' GROUP BY strftime('%Y-%m', signup_date) ORDER BY new_customers DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3931,
+      "output_tokens": 515,
+      "latency_ms": 2188.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Function strftime() is not on the allow-list; use standard SQL functions."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q059",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, c.segment, COUNT(c.customer_id) FROM customers AS c JOIN categories AS c ON c.category_id = c.category_id GROUP BY c.country, c.segment LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3824,
+      "output_tokens": 334,
+      "latency_ms": 1558.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (invalid_query): Invalid query: table name \"c\" specified more than once."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q060",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT city FROM customers GROUP BY city ORDER BY COUNT(*) DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1384,
+      "output_tokens": 176,
+      "latency_ms": 798.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 3"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q061",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 347,
+      "output_tokens": 42,
+      "latency_ms": 188.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: One short clarifying question when not answerable."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q062",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(T1.shipped_at - T1.order_date) AS average_time_days FROM orders AS T1 JOIN shipments AS T2 ON T1.order_id = T2.order_id LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3868,
+      "output_tokens": 377,
+      "latency_ms": 1876.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.shipped_at does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q063",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT payment_id, payment_method, CAST(SUM(CASE WHEN status = 'succeeded' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) AS percent FROM payments GROUP BY payment_id, payment_method LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3891,
+      "output_tokens": 440,
+      "latency_ms": 2198.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"payment_method\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q064",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name, AVG(p.unit_price) AS avg_list_price FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN products AS p ON oi.product_id = p.product_id GROUP BY c.department_id LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3868,
+      "output_tokens": 443,
+      "latency_ms": 2163.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q065",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT strftime('%Y', order_date) AS year, SUM(order_items.quantity * order_items.unit_price) AS revenue FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN categories ON orders.category_id = categories.category_id JOIN products ON order_items.product_id = products.product_id WHERE order_items.status = 'delivered' GROUP BY year",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3926,
+      "output_tokens": 396,
+      "latency_ms": 1698.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Function strftime() is not on the allow-list; use standard SQL functions."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q066",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(order_items.quantity * order_items.unit_price) FROM order_items WHERE order_items.status = 'pending' AND order_items.customer_id IN (SELECT customer_id FROM customers WHERE segment = 'consumer') OR order_items.customer_id IN (SELECT customer_id FROM customers WHERE segment = 'business') LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3907,
+      "output_tokens": 371,
+      "latency_ms": 1695.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column order_items.status does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q067",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT DISTINCT customer_id FROM orders WHERE EXTRACT(MONTH FROM order_date) = 1 AND EXTRACT(YEAR FROM order_date) = 2025 GROUP BY customer_id LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1538,
+      "output_tokens": 204,
+      "latency_ms": 1020.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q068",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN marketing_opt_in THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) AS percentage FROM customers LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1358,
+      "output_tokens": 161,
+      "latency_ms": 733.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q069",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(T2.discount_amount) FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN categories AS T3 ON T3.category_id = T1.category_id WHERE T2.status = 'delivered' AND T3.country = '2025' GROUP BY T3.channel LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3969,
+      "output_tokens": 564,
+      "latency_ms": 2497.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q070",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 355,
+      "output_tokens": 127,
+      "latency_ms": 9366.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q071",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT segment, COUNT(order_id) FROM orders WHERE order_date >= '2025-12-01' GROUP BY segment LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3850,
+      "output_tokens": 373,
+      "latency_ms": 1742.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"segment\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q072",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT payment_id, payment_method, SUM(amount) AS total_amount FROM payments WHERE payment_method = 'web' GROUP BY payment_id, payment_method LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3851,
+      "output_tokens": 362,
+      "latency_ms": 1667.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"payment_method\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q073",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 350,
+      "output_tokens": 49,
+      "latency_ms": 217.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No delivery date is provided, so we cannot determine if any shipments have not been delivered yet."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q074",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 355,
+      "output_tokens": 111,
+      "latency_ms": 9422.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q075",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN T2.status = 'delivered' THEN T1.quantity * T1.unit_price ELSE 0 END) AS REAL) * 100 / SUM(CASE WHEN T2.status = 'delivered' THEN T1.quantity * T1.unit_price ELSE 0 END) OVER (PARTITION BY T1.month) AS PERCENT FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN categories AS T3 ON T3.category_id = T1.category_id INNER JOIN customers AS T4 ON T4.customer_id = T2.customer_id INNER JOIN payments AS T5 ON T5.order_id = T2.order_id INNER JOIN products AS T6 ON T6.product_id = T1.product_id WHERE T4.country = 'Argentina' AND T4.segment = 'consumer' AND T5.status = 'delivered' AND T5.month BETWEEN DATE_TRUNC('MONTH', CURRENT_DATE) AND DATE_TRUNC('MONTH', CURRENT_DATE - INTERVAL '1 YEAR') LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4403,
+      "output_tokens": 1108,
+      "latency_ms": 4719.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q076",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT strftime('%Y-%m', order_items.order_date) AS month, SUM(order_items.subtotal_amount) AS revenue FROM order_items INNER JOIN orders ON order_items.order_id = orders.order_id INNER JOIN categories ON order_items.product_id = categories.product_id INNER JOIN customers ON orders.customer_id = customers.customer_id INNER JOIN payments ON orders.order_id = payments.order_id WHERE strftime('%Y', order_items.order_date) = '2025' GROUP BY strftime('%Y-%m', order_items.order_date)",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4042,
+      "output_tokens": 590,
+      "latency_ms": 2480.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Function strftime() is not on the allow-list; use standard SQL functions."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q077",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name, SUM(o.quantity * o.unit_price) AS total_units_sold, c.department_id FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN orders AS o ON oi.order_id = o.order_id JOIN order_items AS pi ON o.order_id = pi.order_id JOIN payments AS p ON o.order_id = p.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' AND o.status <> 'refunded' GROUP BY c.department_id ORDER BY total_units_sold DESC LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4084,
+      "output_tokens": 610,
+      "latency_ms": 2812.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q078",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.first_name, c.last_name, c.country, SUM(o.subtotal_amount) AS revenue FROM customers AS c JOIN order_items AS oi ON c.customer_id = oi.customer_id JOIN orders AS o ON oi.order_id = o.order_id JOIN order_items AS pi ON o.order_id = pi.order_id JOIN products AS p ON pi.product_id = p.product_id JOIN categories AS c ON p.category_id = c.category_id JOIN shipments AS s ON o.order_id = s.order_id GROUP BY c.country ORDER BY revenue DESC LIMIT 3",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4047,
+      "output_tokens": 652,
+      "latency_ms": 3244.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q079",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN T1.quantity > 1 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.quantity) FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN customers AS T3 ON T2.customer_id = T3.customer_id INNER JOIN categories AS T4 ON T3.category_id = T4.category_id WHERE T4.name = 'consumer' AND T2.status = 'delivered' AND T2.signup_date IS NOT NULL AND T2.signup_date < CURRENT_DATE AND T2.signup_date > CURRENT_DATE - INTERVAL '1 YEAR' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4149,
+      "output_tokens": 687,
+      "latency_ms": 3089.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t3.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q080",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2025-12-31' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1369,
+      "output_tokens": 228,
+      "latency_ms": 1006.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: values differ"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q081",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T2.order_date - T1.order_date AS days_passed FROM orders AS T1 JOIN orders AS T2 ON T1.order_id = T2.order_id WHERE T1.status = 'delivered' AND T2.status = 'delivered' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1634,
+      "output_tokens": 258,
+      "latency_ms": 1156.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: agent result was truncated"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q082",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name, SUM(o.subtotal_amount * o.quantity) * 100 / SUM(o.subtotal_amount) AS channel_share FROM categories AS c JOIN order_items AS o ON c.category_id = o.category_id JOIN orders AS o ON o.order_id = o.order_id JOIN payments AS p ON o.order_id = p.order_id JOIN products AS p ON p.product_id = o.product_id JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.name LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4014,
+      "output_tokens": 658,
+      "latency_ms": 2919.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column o.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q083",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.department_id FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id INNER JOIN payments AS T4 ON T3.order_id = T4.order_id WHERE T3.status = 'cancelled' OR T3.status = 'refunded' AND T2.quantity * T2.unit_price > (SELECT AVG(T2.quantity * T2.unit_price) FROM order_items) AND T1.parent_id IS NOT NULL LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4089,
+      "output_tokens": 678,
+      "latency_ms": 3026.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q084",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM customers WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31' AND NOT order_date IN ('2025-01-01', '2025-12-31') LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3966,
+      "output_tokens": 435,
+      "latency_ms": 2204.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"order_date\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q085",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(T1.customer_id) FROM order_items AS T1 INNER JOIN payments AS T2 ON T1.order_id = T2.order_id WHERE T2.method = 'card' AND T2.method = 'paypal' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3871,
+      "output_tokens": 300,
+      "latency_ms": 1611.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.customer_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q086",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT signup_year, COUNT(customer_id) AS customer_count, SUM(total_amount) AS revenue_generated FROM customers WHERE signup_year IS NOT NULL GROUP BY signup_year LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3850,
+      "output_tokens": 319,
+      "latency_ms": 1640.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"signup_year\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q087",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT strftime('%Y-%m', order_items.order_date) AS month, SUM(order_items.quantity * order_items.unit_price) AS revenue FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN categories ON order_items.product_id = categories.product_id JOIN customers ON orders.customer_id = customers.customer_id JOIN payments ON orders.order_id = payments.order_id JOIN products ON order_items.product_id = products.product_id WHERE order_items.status = 'delivered' GROUP BY strftime('%Y-%m', order_items.order_date) ORDER BY revenue DESC LIMIT 3",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4082,
+      "output_tokens": 680,
+      "latency_ms": 2908.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Function strftime() is not on the allow-list; use standard SQL functions."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q088",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.department, SUM(T2.line_sales - T2.quantity * T2.unit_cost) AS gross_margin FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id INNER JOIN orders AS T4 ON T4.order_id = T2.order_id INNER JOIN payments AS T5 ON T5.order_id = T2.order_id WHERE T4.status = 'cancelled' OR T4.status = 'refunded' GROUP BY T1.department LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4144,
+      "output_tokens": 640,
+      "latency_ms": 2835.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q089",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(order_items.quantity * order_items.unit_price) FROM order_items WHERE order_items.status <> 'cancelled' AND order_items.status <> 'refunded' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3831,
+      "output_tokens": 229,
+      "latency_ms": 1141.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column order_items.status does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q090",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(customer_id) FROM orders WHERE month = (SELECT EXTRACT(MONTH FROM CURRENT_DATE) FROM CURRENT_DATE) AND status = 'delivered'",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3889,
+      "output_tokens": 353,
+      "latency_ms": 1536.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "blocked: Rejected by the safety validator: Table CURRENT_DATE is not allowed. Allowed tables: categories, customers, order_items, orders, payments, products, shipments."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q091",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN T2.country = 'Argentina' THEN T1.subtotal_amount ELSE 0 END) AS REAL) * 100 / SUM(T1.subtotal_amount) FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id INNER JOIN customers AS T4 ON T3.customer_id = T4.customer_id INNER JOIN payments AS T5 ON T4.customer_id = T5.customer_id WHERE T3.status = 'delivered' AND T4.country = 'Argentina' AND T5.status = 'delivered' AND T5.amount > 0 AND T5.paid_at IS NOT NULL AND T5.paid_at >= DATE_TRUNC('YEAR', CURRENT_DATE) - INTERVAL '1 YEAR' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4333,
+      "output_tokens": 908,
+      "latency_ms": 4245.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q092",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT CAST(SUM(CASE WHEN T2.status = 'delivered' THEN T1.quantity * T1.unit_price ELSE 0 END) AS REAL) * 100 / COUNT(T1.quantity) FROM order_items AS T1 INNER JOIN orders AS T2 ON T1.order_id = T2.order_id INNER JOIN customers AS T3 ON T2.customer_id = T3.customer_id INNER JOIN categories AS T4 ON T3.category_id = T4.category_id WHERE T4.name = 'top 10%' GROUP BY T3.customer_id ORDER BY CAST(SUM(CASE WHEN T2.status = 'delivered' THEN T1.quantity * T1.unit_price ELSE 0 END) AS REAL) * 100 / COUNT(T1.quantity) DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4253,
+      "output_tokens": 821,
+      "latency_ms": 3635.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t3.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q093",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.carrier, CAST(SUM(CASE WHEN T2.delivered_at > '2023-10-01' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T2.delivered_at) AS percentage FROM categories AS c JOIN order_items AS T1 ON c.category_id = T1.category_id JOIN order_items AS T2 ON T1.order_id = T2.order_id JOIN orders AS T3 ON T2.order_id = T3.order_id JOIN shipments AS T4 ON T3.order_id = T4.order_id JOIN products AS T5 ON T4.product_id = T5.product_id WHERE T4.carrier IN ('DHL', 'FedEx', 'UPS', 'USPS') AND T4.delivered_at > '2023-10-01' GROUP BY c.carrier LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4281,
+      "output_tokens": 933,
+      "latency_ms": 3997.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t1.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q094",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.department FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN orders AS T3 ON T2.order_id = T3.order_id INNER JOIN payments AS T4 ON T3.order_id = T4.order_id WHERE NOT T3.status IN ('cancelled', 'refunded') GROUP BY T1.department ORDER BY SUM(T2.quantity * T2.unit_price) DESC LIMIT 1",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4025,
+      "output_tokens": 626,
+      "latency_ms": 2760.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q095",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(o.subtotal_amount) AS average_order_value FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.first_name = 'John' AND c.last_name = 'Doe' AND o.status = 'delivered' AND o.order_date >= DATE_TRUNC('MONTH', o.order_date) - INTERVAL '1 MONTH' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1409,
+      "output_tokens": 183,
+      "latency_ms": 879.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: column count 1 != gold 2"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q096",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.name, SUM(o.quantity * o.unit_price) AS total_sold FROM categories AS c JOIN order_items AS o ON c.category_id = o.category_id JOIN products AS p ON o.product_id = p.product_id WHERE o.order_date >= '2025-01-01' GROUP BY c.name ORDER BY total_sold DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4014,
+      "output_tokens": 510,
+      "latency_ms": 2659.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column o.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q097",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(T1.product_id) FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id WHERE T3.unit_price > (SELECT AVG(T3.unit_price) FROM categories AS T1) LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3941,
+      "output_tokens": 382,
+      "latency_ms": 1995.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q098",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 352,
+      "output_tokens": 91,
+      "latency_ms": 8851.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q099",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 355,
+      "output_tokens": 76,
+      "latency_ms": 9418.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q100",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 355,
+      "output_tokens": 78,
+      "latency_ms": 9027.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT AVG(order_items.total_amount) AS avg_order_total, MIN(order_items.total_amount) AS min_order_total, MAX(order_items.total_amount) AS max_order_total FROM order_items INNER JOIN orders ON order_items.order_id = orders.order_id INNER JOIN customers ON orders.customer_id = customers.customer_id INNER JOIN categories ON categories.category_id = order_items.category_id WHERE customers.country = 'France' LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3981,
+      "output_tokens": 506,
+      "latency_ms": 2578.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column order_items.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT T1.sku, T1.name, T1.unit_price FROM categories AS T1 INNER JOIN order_items AS T2 ON T1.category_id = T2.category_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id WHERE T3.is_active ORDER BY T3.unit_price DESC LIMIT 10",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4003,
+      "output_tokens": 547,
+      "latency_ms": 2486.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 352,
+      "output_tokens": 46,
+      "latency_ms": 208.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: One short clarifying question when not answerable."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 8371.9,
+      "cost_usd": 0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid Understanding after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.carrier, AVG(o.total_amount) AS avg_order_total FROM categories AS c JOIN order_items AS oi ON c.category_id = oi.category_id JOIN orders AS o ON oi.order_id = o.order_id JOIN shipments AS s ON o.order_id = s.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS parent ON p.category_id = parent.category_id WHERE s.status = 'delivered' GROUP BY c.carrier ORDER BY avg_order_total DESC LIMIT 1",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4061,
+      "output_tokens": 620,
+      "latency_ms": 3179.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column oi.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*) >= 40 LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 1652,
+      "output_tokens": 331,
+      "latency_ms": 1831.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "answered: same rows, different order"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s07",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 352,
+      "output_tokens": 46,
+      "latency_ms": 214.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: One short clarifying question when not answerable."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 380,
+      "output_tokens": 116,
+      "latency_ms": 8912.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "error: invalid SqlDraft after 2 attempt(s)"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT COUNT(T1.order_id) AS late_deliveries, CAST(SUM(CASE WHEN T2.status = 'delivered' THEN 1 ELSE 0 END) AS REAL) / COUNT(T1.order_id) AS late_deliveries_share FROM orders AS T1 INNER JOIN order_items AS T2 ON T1.order_id = T2.order_id INNER JOIN products AS T3 ON T2.product_id = T3.product_id INNER JOIN categories AS T4 ON T3.category_id = T4.category_id WHERE T1.order_date >= '2025-01-01' AND T1.status = 'delivered' AND T4.name = 'delivery' AND T4.parent_id IS NULL LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4269,
+      "output_tokens": 824,
+      "latency_ms": 3959.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column t2.status does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT segment, COUNT(customer_id) AS vip_count FROM customers WHERE lifetime_revenue > 5000 AND NOT status IN ('cancelled', 'refunded') GROUP BY segment LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3960,
+      "output_tokens": 419,
+      "latency_ms": 2035.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"lifetime_revenue\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT payment_id, payment_method, CAST(COUNT(CASE WHEN status = 'success' THEN 1 ELSE NULL END) AS REAL) AS success_rate FROM payments WHERE payment_date >= '2025-01-01' GROUP BY payment_id, payment_method LIMIT 1001",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 3951,
+      "output_tokens": 548,
+      "latency_ms": 2409.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column \"payment_method\" does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 395,
+      "output_tokens": 105,
+      "latency_ms": 446.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: To determine the number of dormant customers in the last 180 days, we need to identify customers who placed orders but none in the last 180 days. This can be achieved by filtering orders placed on or "
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "SELECT c.country, AVG(od.discount_amount) AS avg_discount_rate FROM categories AS c JOIN order_items AS od ON c.category_id = od.category_id JOIN orders AS o ON od.order_id = o.order_id JOIN customers AS c ON o.customer_id = c.customer_id JOIN payments AS p ON o.order_id = p.order_id JOIN products AS p ON p.product_id = o.product_id WHERE o.status = 'delivered' AND o.order_date >= '2025-01-01' GROUP BY c.country ORDER BY avg_discount_rate DESC LIMIT 3",
+      "provider": "ollama",
+      "model": "qwen05b-base-quarry",
+      "input_tokens": 4160,
+      "output_tokens": 688,
+      "latency_ms": 3058.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "failed: Database error (undefined_column): column od.category_id does not exist. Check column names and table aliases."
+        }
+      ],
+      "checks_passed": false
+    }
+  ]
+}

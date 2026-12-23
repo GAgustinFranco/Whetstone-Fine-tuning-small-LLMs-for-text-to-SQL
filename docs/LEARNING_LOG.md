@@ -186,3 +186,10 @@ interview question with a short answer.
 - Trade-off: Q4_K_M is 25% smaller than Q8_0 (398 vs 531 MB) but changes 53% of SQL strings vs 25%.
 - Q: Q4_K_M rewrites half the queries; is it worse? A: EX diff -2.0 pp [-8.0, 4.0] includes 0:
   no significant change on 100 items; greedy decoding flips near-tie tokens without hurting EX.
+
+## Results integration — Quarry's harness and Assay (RUNBOOK 3.6)
+- Concepts: narrow fine-tuning can break other instructions; per-stage failure breakdown; an oracle
+  run (113/113) to validate a harness before trusting a surprising score.
+- Trade-off: training on bare SQL is simple and gains +18.6 pp alone, but an agent also needs triage.
+- Q: The fine-tuned model scores 0% in the agent; is its SQL worse? A: Unknown: all 113 items stop
+  at triage, no SQL was written. Train on the agent's prompts or route only the SQL step to it.
