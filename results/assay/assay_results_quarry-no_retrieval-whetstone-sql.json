@@ -1,0 +1,2399 @@
+{
+  "format": "quarry-assay-results/v1",
+  "run": {
+    "label": "quarry-no_retrieval-whetstone-sql",
+    "provider": "ollama",
+    "model": "whetstone-sql-quarry",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "cases": 113,
+    "repetitions": 1,
+    "checks": [
+      {
+        "name": "execution_match",
+        "type": "execution_match"
+      }
+    ],
+    "source_generated_at": [
+      "2026-12-23T16:47:59+00:00"
+    ],
+    "exported_at": "2026-12-23T17:12:01+00:00"
+  },
+  "results": [
+    {
+      "key": "q001",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 344,
+      "output_tokens": 44,
+      "latency_ms": 315.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the number of customers, which is a simple count query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q002",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 30,
+      "latency_ms": 236.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q003",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 344,
+      "output_tokens": 25,
+      "latency_ms": 209.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q004",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 344,
+      "output_tokens": 39,
+      "latency_ms": 283.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many products are still available?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q005",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 70,
+      "latency_ms": 469.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the total number of orders placed, which is not possible with a single SELECT query. It also asks about orders, which is not relevant to the total count."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q006",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 343,
+      "output_tokens": 67,
+      "latency_ms": 465.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the count of orders that have been cancelled, which is not possible with a SELECT query. The clarifying question is 'How many orders were cancelled?'."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q007",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 58,
+      "latency_ms": 403.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of customers, which is not possible with the given schema. The answer would be a list of all customers."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q008",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 43,
+      "latency_ms": 311.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers opted in to marketing emails?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q009",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 59,
+      "latency_ms": 408.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a list of distinct countries. It is not clear what constitutes a country, so we cannot answer with a SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q010",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 35,
+      "latency_ms": 293.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the most expensive product?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q011",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 32,
+      "latency_ms": 333.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q012",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 63,
+      "latency_ms": 490.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the cheapest products, which is not possible to answer with a single SELECT query. The clarifying question is 'What are the cheapest products?'."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q013",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 41,
+      "latency_ms": 385.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What are the most common orders by sales channel?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q014",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 35,
+      "latency_ms": 347.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No clarifying question"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q015",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 56,
+      "latency_ms": 496.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers are there in each country? What is the top 10 countries by number of customers?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q016",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 343,
+      "output_tokens": 42,
+      "latency_ms": 411.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The total revenue is the sum of all revenue figures."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q017",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 343,
+      "output_tokens": 37,
+      "latency_ms": 353.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many failed payment attempts?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q018",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 34,
+      "latency_ms": 350.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No clarifying question"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q019",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 36,
+      "latency_ms": 352.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What are the shipping carriers we use?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q020",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 41,
+      "latency_ms": 382.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many shipments are currently in transit?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q021",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 343,
+      "output_tokens": 52,
+      "latency_ms": 496.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of shipments that were returned, which is not possible with the given data."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q022",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 57,
+      "latency_ms": 457.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the number of departments, which is not possible with a simple SELECT query. The answer would be 'SELECT count(*) FROM departments'"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q023",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 31,
+      "latency_ms": 242.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q024",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 43,
+      "latency_ms": 307.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No metric, entity or period can be inferred"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q025",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 72,
+      "latency_ms": 480.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the number of customers who signed up in a specific period, which is not possible with a single SELECT query. The clarifying question is 'How many customers signed up?'"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q026",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 34,
+      "latency_ms": 263.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q027",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 75,
+      "latency_ms": 506.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the largest single order total, which is a measure of the maximum value of a single order. This can be calculated by grouping orders by customer and then finding the maximum valu"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q028",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 344,
+      "output_tokens": 40,
+      "latency_ms": 292.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders have free shipping? "
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q029",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 50,
+      "latency_ms": 362.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the total number of products that were launched in 2025?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q030",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 42,
+      "latency_ms": 308.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No metric, entity or period can be inferred"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q031",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 35,
+      "latency_ms": 263.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q032",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 38,
+      "latency_ms": 286.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q033",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 344,
+      "output_tokens": 36,
+      "latency_ms": 267.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers are there in total?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q034",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 353,
+      "output_tokens": 55,
+      "latency_ms": 375.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders were placed on the marketplace channel in December 2025?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q035",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 31,
+      "latency_ms": 245.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q036",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 47,
+      "latency_ms": 331.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the total amount of money in all orders?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q037",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 83,
+      "latency_ms": 550.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a single metric and grouping. The revenue by sales channel is not a metric that can be inferred from the data provided. It is a grouping of sales channels, so it cannot be answer"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q038",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 48,
+      "latency_ms": 340.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Revenue generated by each month in 2025"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q039",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 74,
+      "latency_ms": 493.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of orders, which is not possible with a simple SELECT query. The answer would be a table with a column for each month and a row for each order."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q040",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 69,
+      "latency_ms": 476.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a metric that can be calculated from data. It does not specify any metric or entity, so it cannot be answered with a single SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q041",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 45,
+      "latency_ms": 324.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the revenue generated by each customer segment?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q042",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 32,
+      "latency_ms": 244.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q043",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 38,
+      "latency_ms": 256.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Sort by count descending, then by name."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q044",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 42,
+      "latency_ms": 304.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers are there?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q045",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 40,
+      "latency_ms": 256.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q046",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 357,
+      "output_tokens": 42,
+      "latency_ms": 312.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q047",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 32,
+      "latency_ms": 246.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q048",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 357,
+      "output_tokens": 42,
+      "latency_ms": 268.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q049",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 79,
+      "latency_ms": 542.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the average delivery time in days per carrier for all shipments, which is not possible with the given data. The question is asking for a single metric, grouping and filtering unl"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q050",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 346,
+      "output_tokens": 31,
+      "latency_ms": 321.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q051",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 32,
+      "latency_ms": 262.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q052",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 57,
+      "latency_ms": 544.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count, so it cannot be answered with a single SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q053",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 356,
+      "output_tokens": 40,
+      "latency_ms": 316.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Show the number of orders placed by each customer."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q054",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 356,
+      "output_tokens": 65,
+      "latency_ms": 553.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How much more revenue did Q4 2025 have than Q4 2024?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q055",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 32,
+      "latency_ms": 326.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q056",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 356,
+      "output_tokens": 40,
+      "latency_ms": 324.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q057",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 69,
+      "latency_ms": 574.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of orders, which is not possible with a SELECT query. The clarifying question is 'How many orders did each carrier ship?'."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q058",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 51,
+      "latency_ms": 458.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many new customers signed up each month in 2025?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q059",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 348,
+      "output_tokens": 72,
+      "latency_ms": 617.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers are there in each country and segment? What is the top 10 countries by customer count, sorted by customer count in descending order?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q060",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 49,
+      "latency_ms": 415.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers do you expect to see in a given city?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q061",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 347,
+      "output_tokens": 45,
+      "latency_ms": 320.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders have more than one payment attempt?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q062",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 51,
+      "latency_ms": 360.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How long does it take to ship an order? "
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q063",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 35,
+      "latency_ms": 267.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q064",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 34,
+      "latency_ms": 255.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q065",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 345,
+      "output_tokens": 30,
+      "latency_ms": 232.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q066",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 34,
+      "latency_ms": 263.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q067",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 75,
+      "latency_ms": 471.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of distinct customers, which is not possible with a SELECT query. The answer would be a list of distinct customers, each on a new line."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q068",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 34,
+      "latency_ms": 259.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q069",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 353,
+      "output_tokens": 74,
+      "latency_ms": 497.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a single answer, so it cannot be answered with a SELECT query. It also asks for a specific metric (average), which is not possible with a SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q070",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 78,
+      "latency_ms": 517.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the average lifetime revenue per customer, but it does not specify any criteria for customers with at least one revenue order. Therefore, it cannot be answered with a single SELE"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q071",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 81,
+      "latency_ms": 503.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a breakdown of the segments that have increased orders by customers in December 2025. It does not specify any metric or period, so it cannot be answered with one SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q072",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 49,
+      "latency_ms": 344.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders were successful and how much did they cost?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q073",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 34,
+      "latency_ms": 258.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: No delivery date"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q074",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 43,
+      "latency_ms": 315.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How much did the most expensive customer spend?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q075",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 66,
+      "latency_ms": 442.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The revenue growth is calculated as the percentage change from 2025 to 2026."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q076",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 61,
+      "latency_ms": 415.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The cumulative revenue by month for 2025 is the sum of all revenue generated in that month and all previous months."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q077",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 40,
+      "latency_ms": 255.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q078",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 44,
+      "latency_ms": 317.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the revenue per customer in each country?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q079",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 43,
+      "latency_ms": 312.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers ordered more than one order?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q080",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 79,
+      "latency_ms": 541.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the number of customers who placed their first order in a specific year, which is not possible with a single SELECT query. The clarifying question is 'How many customers?'."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q081",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 79,
+      "latency_ms": 547.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the average number of days between consecutive orders, which is not possible with a simple SELECT query. The answer would be calculated by grouping the orders by customer and fin"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q082",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 35,
+      "latency_ms": 270.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q083",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 353,
+      "output_tokens": 38,
+      "latency_ms": 281.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q084",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 356,
+      "output_tokens": 51,
+      "latency_ms": 351.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers ordered in 2024?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q085",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 349,
+      "output_tokens": 47,
+      "latency_ms": 333.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers have paid with either card or PayPal?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q086",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 79,
+      "latency_ms": 600.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a count of customers and revenue, which is not possible with the given schema. The question also asks for a count of customers and revenue, which is not possible with the given s"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q087",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 72,
+      "latency_ms": 615.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the 3 highest-revenue months, which is not possible with a single SELECT query. The answer would be a list of the 3 highest-revenue months."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q088",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 361,
+      "output_tokens": 46,
+      "latency_ms": 442.2,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q089",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 350,
+      "output_tokens": 35,
+      "latency_ms": 347.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q090",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 54,
+      "latency_ms": 495.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders were placed in each month of 2025?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q091",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 364,
+      "output_tokens": 113,
+      "latency_ms": 909.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a percentage growth of revenue by customer country over a specific period (2024 to 2025). The answer should be calculated as the difference between the current year's revenue and"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q092",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 50,
+      "latency_ms": 448.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How much revenue do the top 10% of customers make?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q093",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 353,
+      "output_tokens": 34,
+      "latency_ms": 281.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q094",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 65,
+      "latency_ms": 498.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a department with the highest line sales excluding cancelled and refunded orders. This is a straightforward question that can be answered with a SELECT query."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q095",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 354,
+      "output_tokens": 43,
+      "latency_ms": 311.0,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q096",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 362,
+      "output_tokens": 76,
+      "latency_ms": 469.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: List the products launched in 2025 and their units sold for each, with the units sold being zero if not sold."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q097",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 351,
+      "output_tokens": 53,
+      "latency_ms": 371.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What is the average price of the products in the category?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q098",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 50,
+      "latency_ms": 350.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders have failed payments but are still paid?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q099",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 56,
+      "latency_ms": 396.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The revenue per quarter, with the change versus the same quarter one year earlier. "
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "q100",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 355,
+      "output_tokens": 47,
+      "latency_ms": 294.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many orders are placed on weekends?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 76,
+      "latency_ms": 470.3,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the average, minimum and maximum order total for customers from France. It does not provide any metric or entity to infer. Therefore, it cannot be answered with a single SELECT q"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 361,
+      "output_tokens": 39,
+      "latency_ms": 254.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 37,
+      "latency_ms": 277.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 367,
+      "output_tokens": 81,
+      "latency_ms": 528.7,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What countries have both a business customer who signed up in 2024 and a business customer who signed up in 2025?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 357,
+      "output_tokens": 76,
+      "latency_ms": 505.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for the average order total for all orders shipped by each carrier. This clarifies the question to ask about a single metric (average) and not a group of metrics (order totals)."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 356,
+      "output_tokens": 42,
+      "latency_ms": 273.9,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Show the city and the number of customers."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "s07",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 352,
+      "output_tokens": 39,
+      "latency_ms": 285.1,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers ordered through the mobile channel?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b01",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 380,
+      "output_tokens": 36,
+      "latency_ms": 241.8,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b02",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 385,
+      "output_tokens": 60,
+      "latency_ms": 379.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: What share of 2025 deliveries were late? "
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b03",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 371,
+      "output_tokens": 53,
+      "latency_ms": 350.4,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The average revenue of VIP customers is the sum of all revenue minus the sum of all cancelled and refunded orders."
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b04",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 373,
+      "output_tokens": 39,
+      "latency_ms": 251.5,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: Could you rephrase the question?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b05",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 395,
+      "output_tokens": 69,
+      "latency_ms": 473.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: How many customers are there that have not placed an order since 2025-07-04?"
+        }
+      ],
+      "checks_passed": false
+    },
+    {
+      "key": "b06",
+      "repetition": 0,
+      "status": "completed",
+      "output": "",
+      "provider": "ollama",
+      "model": "whetstone-sql-quarry",
+      "input_tokens": 391,
+      "output_tokens": 68,
+      "latency_ms": 433.6,
+      "cost_usd": 0.0,
+      "checks": [
+        {
+          "name": "execution_match",
+          "type": "execution_match",
+          "passed": false,
+          "details": "needs_clarification: The question asks for a customer country, which is not present in the data. The answer cannot be answered."
+        }
+      ],
+      "checks_passed": false
+    }
+  ]
+}

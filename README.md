@@ -11,8 +11,12 @@ retrieval + repair agent.
 **Status:** the code, tests, configs and GPU runbook for every stage are done. Committed GPU
 results: base-model baselines and the LoRA/QLoRA runs (RUNBOOK 3.1-3.2), the error analysis and
 checks (RUNBOOK 3.4), GGUF export and parity with the adapter and GGUF files on the Hugging Face
-Hub (RUNBOOK 3.5), plus two reference runs copied from Quarry. Sweeps, the Quarry runs of the base
-and fine-tuned model, the demo Space and DPO are not run yet. Every number in this README and in
+Hub (RUNBOOK 3.5), and the base and fine-tuned model inside Quarry's agent (RUNBOOK 3.6), next to
+two reference runs copied from Quarry. **Main finding so far:** fine-tuning beats prompting when the
+model writes SQL directly, but the fine-tuned model does not work inside Quarry's agent: it rejected
+all 113 questions at the triage step and never wrote SQL
+([report, section 3](docs/REPORT.md#3-fine-tuning-vs-rag-vs-prompting-t14)). Sweeps, the demo Space
+and DPO are not run yet. Every number in this README and in
 [docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
 "not run yet". The full plan is in
 [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -80,11 +84,9 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 |---|---|---|---|---|---|---|---|---|---|---|
 | Base, zero-shot | Whetstone | 113 | 1 | 15.0 [8.8, 22.1] | 41.6 [32.7, 50.4] | 0.38 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | lowest: one prompt template |
 | Base, few-shot (3 demos) | Whetstone | 113 | 3 | 21.5 [15.0, 29.2] | 50.7 [43.4, 58.7] | 0.51 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | low: + demo pool and leakage filter |
-| Base + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | none | - | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
+| Base + Quarry agent (retrieval + repair) | Quarry | 113 | 1 | 20.4 [13.3, 28.3] | 45.1 [36.3, 54.9] | p50 1442 / p95 8546 ms per question (agent) | 1998 (API $0.0000 total) | none | ollama `qwen05b-base-quarry` + embedder `fake-hash-v1`, PostgreSQL | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
 | Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | 113 | 1 | 33.6 [24.8, 43.4] | 76.1 [68.1, 83.2] | 0.68 s/item (batched) | not measured | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | transformers, unquantized (outputs/lora-qwen05b/adapter) | medium: data pipeline, GPU training, adapter/GGUF export |
-| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | - | highest: training pipeline + Quarry agent |
-
-Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | 113 | 1 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | p50 348 / p95 594 ms per question (agent) | 402 (API $0.0000 total) | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | ollama `whetstone-sql-quarry` + embedder `fake-hash-v1`, PostgreSQL | highest: training pipeline + Quarry agent |
 
 ![Main comparison by harness](docs/figures/comparison.png)
 
@@ -177,12 +179,15 @@ Full list in [docs/REPORT.md, section 5](docs/REPORT.md#5-limitations). In short
 - Free GPUs: a 0.5B model, 1024 tokens, one epoch, one training seed for the main runs.
 - Whetstone and Quarry use different harnesses, so their rows are never tested against each other.
 - Quarry runs use Quarry's hash embedder (no embedding model), so only BM25 ranks tables.
+- The fine-tuned model only follows its training prompt (bare SQL). It is not a drop-in model for
+  Quarry's JSON-based agent.
 
 ## Next steps
 
-1. Run RUNBOOK 3.1 to 3.8 on Colab/Kaggle, commit `results/`, regenerate the report.
-2. Publish the adapter, GGUF and model card to the Hub, and deploy the Space.
-3. Write the prose answer to "fine-tuning vs RAG vs prompting" from the generated tables only.
+1. Deploy the demo Space (RUNBOOK 3.7) and re-upload the model card with its link.
+2. Make the fine-tuned model usable in Quarry: train on the agent's own JSON prompts, or let the
+   base model do the triage and the fine-tuned model only write the SQL. Neither is tested.
+3. Run or drop the sweeps (RUNBOOK 3.3) and DPO (RUNBOOK 3.8).
 4. If the budget allows: more training seeds for the main run, the 1.5B model, and Quarry
    templates that cover the in-template eval item (`q034`).
 
@@ -195,10 +200,10 @@ Three projects, one text-to-SQL problem:
   Assay's format, so every system is compared case by case.
 - **[Quarry](https://github.com/GAgustinFranco/Quarry-Safe-text-to-SQL-analytics-agent) uses the
   model.** A safe text-to-SQL analytics agent with retrieval, validation and a repair loop. It
-  provides the schema, the eval set and the agent baseline, and it can serve Whetstone's model
-  through Ollama.
-- **Whetstone improves it.** It fine-tunes the small model Quarry runs on and shows, with
-  confidence intervals, when that beats prompting and retrieval.
+  provides the schema, the eval set and the agent baseline, and it can load Whetstone's model
+  through Ollama (today it fails at Quarry's triage step, see the status above).
+- **Whetstone improves it.** It fine-tunes a small model for Quarry's schema and shows, with
+  confidence intervals, when that beats prompting and where it breaks.
 
 ## How this was built (use of Claude Code)
 

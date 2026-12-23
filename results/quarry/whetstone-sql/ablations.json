@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "provider": "ollama",
+    "model": "whetstone-sql-quarry",
+    "embedder": "fake-hash-v1",
+    "datasets": [
+      "text_to_sql_gold.json",
+      "text_to_sql_adapted.json"
+    ],
+    "ids": null,
+    "items": 113,
+    "pending": 0,
+    "generated_at": "2026-12-23T16:48:45+00:00"
+  },
+  "variants": [
+    {
+      "variant": "baseline",
+      "description": "hybrid retrieval, up to 3 repairs, zero-shot",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.0,
+        "valid_sql_rate": 0.0,
+        "repaired": 0,
+        "repair_success_rate": null,
+        "blocked_rate": 0.0,
+        "statuses": {
+          "needs_clarification": 113
+        },
+        "latency_ms_mean": 2220.0,
+        "latency_ms_p50": 347.8,
+        "latency_ms_p95": 593.8,
+        "input_tokens": 39793,
+        "output_tokens": 5679,
+        "tokens_per_item": 402.4070796460177,
+        "cost_usd": 0.0
+      },
+      "schema_recall": null,
+      "schema_items": 0,
+      "input_tokens_per_item": 352.1504424778761,
+      "output_tokens_per_item": 50.256637168141594
+    },
+    {
+      "variant": "no_retrieval",
+      "description": "full schema in every prompt",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.0,
+        "valid_sql_rate": 0.0,
+        "repaired": 0,
+        "repair_success_rate": null,
+        "blocked_rate": 0.0,
+        "statuses": {
+          "needs_clarification": 113
+        },
+        "latency_ms_mean": 377.1,
+        "latency_ms_p50": 347.9,
+        "latency_ms_p95": 553.7,
+        "input_tokens": 39793,
+        "output_tokens": 5697,
+        "tokens_per_item": 402.56637168141594,
+        "cost_usd": 0.0
+      },
+      "schema_recall": null,
+      "schema_items": 0,
+      "input_tokens_per_item": 352.1504424778761,
+      "output_tokens_per_item": 50.415929203539825
+    },
+    {
+      "variant": "no_repair",
+      "description": "first rejected or failing SQL ends the run",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.0,
+        "valid_sql_rate": 0.0,
+        "repaired": 0,
+        "repair_success_rate": null,
+        "blocked_rate": 0.0,
+        "statuses": {
+          "needs_clarification": 113
+        },
+        "latency_ms_mean": 378.4,
+        "latency_ms_p50": 354.1,
+        "latency_ms_p95": 549.0,
+        "input_tokens": 39793,
+        "output_tokens": 5697,
+        "tokens_per_item": 402.56637168141594,
+        "cost_usd": 0.0
+      },
+      "schema_recall": null,
+      "schema_items": 0,
+      "input_tokens_per_item": 352.1504424778761,
+      "output_tokens_per_item": 50.415929203539825
+    },
+    {
+      "variant": "few_shot",
+      "description": "3 demo-DB examples in the prompt",
+      "metrics": {
+        "items": 113,
+        "execution_accuracy": 0.0,
+        "valid_sql_rate": 0.0,
+        "repaired": 0,
+        "repair_success_rate": null,
+        "blocked_rate": 0.0,
+        "statuses": {
+          "needs_clarification": 113
+        },
+        "latency_ms_mean": 377.2,
+        "latency_ms_p50": 353.5,
+        "latency_ms_p95": 558.2,
+        "input_tokens": 39793,
+        "output_tokens": 5697,
+        "tokens_per_item": 402.56637168141594,
+        "cost_usd": 0.0
+      },
+      "schema_recall": null,
+      "schema_items": 0,
+      "input_tokens_per_item": 352.1504424778761,
+      "output_tokens_per_item": 50.415929203539825
+    }
+  ]
+}

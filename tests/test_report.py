@@ -16,11 +16,13 @@ from whetstone.report import (
     NO_RESULTS,
     QUARRY_BASE,
     QUARRY_FINETUNED,
+    Scores,
     _pairs,
     comparison_systems,
     discover,
     discover_quarry,
     discover_sweeps,
+    findings,
     main,
     pair_rows,
     paired_difference,
@@ -275,6 +277,17 @@ def _quarry_report(path: Path, model: str, correct: int, json_fail: int = 0) -> 
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"meta": meta, "overall": overall, "by_difficulty": {}, "items": items}
     path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_findings_name_the_items_lost_at_quarrys_triage_step() -> None:
+    n = len(IDS)
+    zeros = dict.fromkeys(IDS, 0.0)
+    scores = Scores(harness="Quarry", sources=(), correct=zeros, valid=zeros, repetitions=1,
+                    latency="", tokens="", footprint="",
+                    stages={"needs_clarification": n})  # fmt: skip
+    text = findings([], [], {("ft", "no_repair"): scores})
+    assert f"`ft` / `no_repair`: {n} of {n} misses stopped at the agent's triage step" in text
+    assert "JSON-protocol failures" not in text
 
 
 def _quarry_grid(results: Path) -> None:

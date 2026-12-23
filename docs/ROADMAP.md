@@ -112,8 +112,9 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     documented honestly.
   - Status: code (`whetstone.assay_export`), tests, runbook (RUNBOOK 3.6) and docs (EVALUATION.md:
     official numbers, duplicated logic, proposed Quarry diff and Assay import text) done; Quarry
-    reports, exports and comparisons come from the maintainer's local run. Import into Assay's
-    database/UI waits on the proposed Assay change.
+    reports, exports and Assay comparisons committed (`results/quarry/`, `results/assay/`,
+    `notebooks/colab_quarry.ipynb`). Import into Assay's database/UI waits on the proposed Assay
+    change.
 
 - [x] **T14 [core] The main comparison**
   - Goal: base zero-shot vs few-shot vs retrieval + repair loop (Quarry) vs fine-tuned vs
@@ -121,6 +122,8 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: table with accuracy (CIs), valid-SQL rate, latency, token/GPU cost, hardware
     footprint and engineering complexity, plus the comparison figure in docs/figures/; a written
     answer to "fine-tuning vs RAG vs prompting" grounded in the data, flagging non-significant gaps.
+  - Status: done with RUNBOOK 3.6 (table, figure and answer in docs/REPORT.md, section 3). The
+    fine-tuned model fails at Quarry's triage step, so its SQL inside the agent is not measured.
 
 - [x] **T15 [core] Demo on Hugging Face Spaces**
   - Goal: Gradio app (also runnable locally) comparing base vs fine-tuned side by side, with
@@ -171,5 +174,5 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
   - Done when: RUNBOOK 3.6 runs every model call on the VM; 3.5/3.7 local steps load no model
     (or are marked optional); the report pairs the fine-tuned model with the reference runs;
     ADR 0005; provenance of the copied files documented.
-  - Status: done (code, tests, docs, `results/quarry/REFERENCE.md`). The Quarry grid of the base
-    and fine-tuned models still waits on the maintainer's GPU runs (RUNBOOK 3.6).
+  - Status: done (code, tests, docs, `results/quarry/REFERENCE.md`, and the Quarry grid of the base
+    and fine-tuned models from RUNBOOK 3.6).

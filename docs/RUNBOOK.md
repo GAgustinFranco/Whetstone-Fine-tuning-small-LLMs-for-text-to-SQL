@@ -477,6 +477,16 @@ on a checkout that has the committed T06 and T08 metrics files (3.1, 3.2); the f
 on the Hub (3.5 step 7); `HF_TOKEN` set (section 1). No Docker on Colab or Kaggle: PostgreSQL 17
 and pgvector come from the official PostgreSQL apt repository instead of Quarry's compose file.
 
+Shortcut (Colab): `notebooks/colab_quarry.ipynb` runs section 2 and steps 1 to 5 on the VM
+without Drive access or `HF_TOKEN` (both GGUF files are public). Steps 4 and 5 load no model, so
+running them there needs no local Quarry or Assay environment: the Whetstone exports of step 4
+run first, on the clean checkout (later result files would mark them `git_dirty`), and step 5
+applies the `assay_compare.py` change from docs/EVALUATION.md to a copy on the VM only. It also
+records Assay's commit in `results/assay/assay_commit.txt`. The last cell downloads
+`whetstone_quarry.zip` (`results/quarry/`, `results/assay/`): extract it at the repo root, then
+run step 6 on your machine. A `partial_<model>.zip` is also downloaded after each model of step 3:
+after a disconnect, upload it to `/content` to skip that model.
+
 ```bash
 %%bash
 # 1. PostgreSQL 17 + pgvector (Quarry's images: pgvector/pgvector:pg17 and postgres:17), one
@@ -525,9 +535,12 @@ uv run hf download Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF qwen2.5-coder-0.5b-inst
 uv run python -m whetstone.export modelfile --gguf qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --out outputs/qwen-base/Modelfile
 ollama create whetstone-sql -f outputs/whetstone-sql/gguf/Modelfile
 ollama create qwen05b-base -f outputs/qwen-base/Modelfile
+# In their own folder: Ollama reads FROM as a path next to the Modelfile first, and the folder
+# outputs/whetstone-sql/ would shadow the model of the same name.
+mkdir -p outputs/quarry-modelfiles
 for m in whetstone-sql qwen05b-base; do
-  printf 'FROM %s\nPARAMETER num_ctx 8192\n' $m > outputs/Modelfile.$m.quarry
-  ollama create $m-quarry -f outputs/Modelfile.$m.quarry
+  printf 'FROM %s\nPARAMETER num_ctx 8192\n' $m > outputs/quarry-modelfiles/Modelfile.$m
+  ollama create $m-quarry -f outputs/quarry-modelfiles/Modelfile.$m
 done
 ollama list
 ```
@@ -634,7 +647,8 @@ Bring back nothing: everything was written into this repo. Commit `results/quarr
 reports with every item's SQL and miss reason, `ablations.json`, `breakdown.json`) and
 `results/assay/` (exports and `compare_*.md`); never `outputs/` (GGUF files). Before quoting a
 number, read `breakdown.json`: if `understand_json` or `sql_json` dominate the misses, the model
-failed Quarry's JSON protocol, not the SQL; say so instead of calling it an accuracy gap. A
+failed Quarry's JSON protocol, not the SQL; say so instead of calling it an accuracy gap. The same
+holds for `needs_clarification`: the triage step rejected the question and no SQL was written. A
 difference whose CI includes 0 (`Significant: no`) is not a difference. The import of these runs
 into Assay's database and UI needs the Assay change described in docs/EVALUATION.md.
 

@@ -10,10 +10,10 @@ difference is not significant, say so instead of quoting it as a gain.
 |---|---|---|
 | 0:00-0:08 | README title, pipeline diagram | "Text-to-SQL agents usually call a big hosted model. Can a 0.5-billion-parameter model that runs on a laptop do the job instead?" |
 | 0:08-0:18 | `configs/lora.yaml`, Colab T4 cell | "Whetstone fine-tunes Qwen2.5-Coder 0.5B with LoRA on free GPUs, on Spider plus domain data for a real e-commerce schema. The split is by database, and every eval set is checked for leakage." |
-| 0:18-0:32 | Main comparison table and `comparison.png` | "Then it compares five setups on the same 113 questions: zero-shot, few-shot, Quarry's retrieval and repair agent, the fine-tuned model, and the fine-tuned model inside the agent. Fine-tuning gives 33.6% execution accuracy, 95% bootstrap interval 24.8 to 43.4, against 15.0% zero-shot: a paired gain of 18.6 points, interval 11.5 to 27.4." |
+| 0:18-0:32 | Main comparison table and `comparison.png` | "Then it compares five setups on the same 113 questions: zero-shot, few-shot, Quarry's retrieval and repair agent, the fine-tuned model, and the fine-tuned model inside the agent. Fine-tuning gives 33.6% execution accuracy, 95% bootstrap interval 24.8 to 43.4, against 15.0% zero-shot: a paired gain of 18.6 points, interval 11.5 to 27.4. Inside the agent it fails: it was trained to answer with bare SQL, and it rejects all 113 questions at the triage step." |
 | 0:32-0:44 | Space demo, base vs fine-tuned on one question | "Here's the same question on both models: [describe what this Space example actually shows, e.g. which one invents a column]." |
-| 0:44-0:52 | `ollama run whetstone-sql`, Quarry `.env` | "The model is exported to GGUF and runs in Ollama on CPU, so Quarry uses it by changing two settings. A parity check shows what quantization changes." |
-| 0:52-0:60 | "Part of a portfolio" section | "Assay measures it, Quarry uses the model, Whetstone improves it. Code, runbook and model card are linked below." |
+| 0:44-0:52 | `ollama run whetstone-sql`, Quarry `.env` | "The model is exported to GGUF and runs in Ollama, so Quarry can load it by changing two settings. That is how I found the triage failure. A parity check shows what quantization changes." |
+| 0:52-0:60 | "Part of a portfolio" section | "Assay measures, Quarry is the agent, Whetstone fine-tunes the model. Code, runbook and model card are linked below." |
 
 ## Resume bullets
 

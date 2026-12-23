@@ -265,8 +265,9 @@ def build_card(
         "",
         "- A 0.5B model: it misses complex joins and nested logic that larger models handle; "
         "check the failure taxonomy in the report before relying on it.",
-        "- Trained on one prompt format (below). Other prompts, such as an agent's own system "
-        "prompt, may lower accuracy; measure before use.",
+        "- Trained on one prompt format (below) to reply with bare SQL. Other prompts can fail "
+        "completely: inside Quarry's JSON-based agent it rejected every question at the triage "
+        "step and wrote no SQL (see the report).",
         "- Quarry's eval sets share the database of the domain training data: those scores "
         "measure in-domain adaptation, not transfer to new schemas.",
         "- English questions only. Few seeds and free GPUs: small differences may be noise.",

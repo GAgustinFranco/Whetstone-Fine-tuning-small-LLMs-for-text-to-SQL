@@ -5,21 +5,22 @@ analytics schema as well as (or better than) prompting the same model or wrappin
 retrieval + repair agent? This report describes how Whetstone answers that question, the results
 the committed metrics files support, how the model fails, and what the setup cannot show.
 
-> **Status (2026-12-20).** Committed result files: base-model baselines (RUNBOOK 3.1,
+> **Status (2026-12-23).** Committed result files: base-model baselines (RUNBOOK 3.1,
 > `results/baselines/`, code at `9ba76ff`), the LoRA and QLoRA runs (RUNBOOK 3.2,
 > `results/train/{lora,qlora}-qwen05b/`, code at `bdcdaaf`: the only change from `9ba76ff` is
 > micro-batch 4 x accumulation 4 instead of 8 x 2, same effective batch 16, after micro-batch 8 ran
 > out of memory on a Colab T4), the error analysis and checks (RUNBOOK 3.4, `results/analysis/`,
 > code at `abdd831`: taxonomy, overfitting, forgetting, Spider and Quarry leakage audits), GGUF
 > parity of `lora-qwen05b` (RUNBOOK 3.5, `results/export/lora-qwen05b/`, code at `42faf5f`; the
-> adapter and GGUF files are on the Hub as `GAgustinFranco/whetstone-sql-qwen05b`) and two
-> reference runs copied from Quarry (`results/quarry/REFERENCE.md`). The 3.2 files are flagged
+> adapter and GGUF files are on the Hub as `GAgustinFranco/whetstone-sql-qwen05b`), the base and
+> fine-tuned model inside Quarry's agent with their Assay comparisons (RUNBOOK 3.6,
+> `results/quarry/`, `results/assay/`, code at `8f05dee`, Quarry at `f0f06df`, Assay at `1d1c45c`)
+> and two reference runs copied from Quarry (`results/quarry/REFERENCE.md`). The 3.2 files are flagged
 > `git_dirty` because the 3.1 result files were untracked in the same checkout; likewise every 3.4
 > file after `taxonomy.json` (the first one written) and every 3.5 file after
-> `parity_q8_0_raw.json`. **Not run yet:**
-> sweeps (3.3), the Quarry runs of the base and fine-tuned model (3.6) and DPO
-> (3.8), so the retrieval + repair part of the question has no
-> answer yet ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
+> `parity_q8_0_raw.json`, and every Whetstone file of 3.6 (breakdowns and Assay exports) after
+> `assay_results_whetstone-zero_shot-base.json`. **Not run yet:** sweeps (3.3) and DPO (3.8)
+> ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
 > regenerated from `results/` by `uv run python -m whetstone.report`.
 
 ## 1. Method
@@ -113,11 +114,9 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 |---|---|---|---|---|---|---|---|---|---|---|
 | Base, zero-shot | Whetstone | 113 | 1 | 15.0 [8.8, 22.1] | 41.6 [32.7, 50.4] | 0.38 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | lowest: one prompt template |
 | Base, few-shot (3 demos) | Whetstone | 113 | 3 | 21.5 [15.0, 29.2] | 50.7 [43.4, 58.7] | 0.51 s/item (batched) | not measured | none | transformers, unquantized (Qwen/Qwen2.5-Coder-0.5B-Instruct) | low: + demo pool and leakage filter |
-| Base + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | none | - | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
+| Base + Quarry agent (retrieval + repair) | Quarry | 113 | 1 | 20.4 [13.3, 28.3] | 45.1 [36.3, 54.9] | p50 1442 / p95 8546 ms per question (agent) | 1998 (API $0.0000 total) | none | ollama `qwen05b-base-quarry` + embedder `fake-hash-v1`, PostgreSQL | high: Quarry agent (retriever + embedder, JSON protocol, validator, repair loop) |
 | Fine-tuned `lora-qwen05b`, zero-shot | Whetstone | 113 | 1 | 33.6 [24.8, 43.4] | 76.1 [68.1, 83.2] | 0.68 s/item (batched) | not measured | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | transformers, unquantized (outputs/lora-qwen05b/adapter) | medium: data pipeline, GPU training, adapter/GGUF export |
-| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | - | - | not run yet | - | - | - | - | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | - | highest: training pipeline + Quarry agent |
-
-Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_accuracy.json`, `results/quarry/whetstone-sql/baseline/execution_accuracy.json`
+| Fine-tuned + Quarry agent (retrieval + repair) | Quarry | 113 | 1 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | p50 348 / p95 594 ms per question (agent) | 402 (API $0.0000 total) | training: 20.9 min on Tesla T4 peak 7.97 GB (`lora-qwen05b`) | ollama `whetstone-sql-quarry` + embedder `fake-hash-v1`, PostgreSQL | highest: training pipeline + Quarry agent |
 
 ![Main comparison by harness](figures/comparison.png)
 
@@ -128,12 +127,48 @@ Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_ac
 | Prompting: few-shot vs zero-shot | Whetstone | 113 | +6.5 [+2.7, +10.9] | 95% | yes |
 | Fine-tuning: fine-tuned vs base zero-shot | Whetstone | 113 | +18.6 [+11.5, +27.4] | 95% | yes |
 | Fine-tuning vs prompting: fine-tuned vs base few-shot | Whetstone | 113 | +12.1 [+6.2, +19.5] | 95% | yes |
+| Fine-tuning inside Quarry (`baseline`): `whetstone-sql` vs `qwen05b-base` | Quarry | 113 | -20.4 [-27.4, -13.3] | 95% | yes |
+| Fine-tuning inside Quarry (`no_repair`): `whetstone-sql` vs `qwen05b-base` | Quarry | 113 | -21.2 [-29.2, -14.2] | 95% | yes |
+| Fine-tuning inside Quarry (`no_retrieval`): `whetstone-sql` vs `qwen05b-base` | Quarry | 113 | -16.8 [-23.9, -10.6] | 95% | yes |
+| Fine-tuning inside Quarry (`few_shot`): `whetstone-sql` vs `qwen05b-base` | Quarry | 113 | -23.0 [-31.0, -15.9] | 95% | yes |
+| Gap to a hosted model (`baseline`): `whetstone-sql` vs `gemini-3.5-flash-lite` | Quarry | 113 | -68.1 [-76.1, -59.3] | 95% | yes |
+| Gap to a hosted model (`baseline`): `whetstone-sql` vs `groq-gpt-oss-120b` | Quarry | 113 | -71.7 [-79.6, -63.7] | 95% | yes |
+| Repair loop (`qwen05b-base`): `baseline` vs `no_repair` | Quarry | 113 | -0.9 [-2.7, +0.0] | 95% | no (CI includes 0) |
+| Schema retrieval (`qwen05b-base`): `baseline` vs `no_retrieval` | Quarry | 113 | +3.5 [-2.7, +9.7] | 95% | no (CI includes 0) |
+| Few-shot demos inside Quarry (`qwen05b-base`): `few_shot` vs `baseline` | Quarry | 113 | +2.7 [-2.7, +8.8] | 95% | no (CI includes 0) |
+| Repair loop (`whetstone-sql`): `baseline` vs `no_repair` | Quarry | 113 | +0.0 [+0.0, +0.0] | 95% | no (CI includes 0) |
+| Schema retrieval (`whetstone-sql`): `baseline` vs `no_retrieval` | Quarry | 113 | +0.0 [+0.0, +0.0] | 95% | no (CI includes 0) |
+| Few-shot demos inside Quarry (`whetstone-sql`): `few_shot` vs `baseline` | Quarry | 113 | +0.0 [+0.0, +0.0] | 95% | no (CI includes 0) |
 
 **Findings** (generated from the tables above).
 
 - Prompting: few-shot vs zero-shot (Whetstone harness, 113 paired items): +6.5 pp [+2.7, +10.9], significant at 95%.
 - Fine-tuning: fine-tuned vs base zero-shot (Whetstone harness, 113 paired items): +18.6 pp [+11.5, +27.4], significant at 95%.
 - Fine-tuning vs prompting: fine-tuned vs base few-shot (Whetstone harness, 113 paired items): +12.1 pp [+6.2, +19.5], significant at 95%.
+- Fine-tuning inside Quarry (`baseline`): `whetstone-sql` vs `qwen05b-base` (Quarry harness, 113 paired items): -20.4 pp [-27.4, -13.3], significant at 95%.
+- Fine-tuning inside Quarry (`no_repair`): `whetstone-sql` vs `qwen05b-base` (Quarry harness, 113 paired items): -21.2 pp [-29.2, -14.2], significant at 95%.
+- Fine-tuning inside Quarry (`no_retrieval`): `whetstone-sql` vs `qwen05b-base` (Quarry harness, 113 paired items): -16.8 pp [-23.9, -10.6], significant at 95%.
+- Fine-tuning inside Quarry (`few_shot`): `whetstone-sql` vs `qwen05b-base` (Quarry harness, 113 paired items): -23.0 pp [-31.0, -15.9], significant at 95%.
+- Gap to a hosted model (`baseline`): `whetstone-sql` vs `gemini-3.5-flash-lite` (Quarry harness, 113 paired items): -68.1 pp [-76.1, -59.3], significant at 95%.
+- Gap to a hosted model (`baseline`): `whetstone-sql` vs `groq-gpt-oss-120b` (Quarry harness, 113 paired items): -71.7 pp [-79.6, -63.7], significant at 95%.
+- Repair loop (`qwen05b-base`): `baseline` vs `no_repair` (Quarry harness, 113 paired items): -0.9 pp [-2.7, +0.0], **not significant** (the CI includes 0: no evidence of a difference).
+- Schema retrieval (`qwen05b-base`): `baseline` vs `no_retrieval` (Quarry harness, 113 paired items): +3.5 pp [-2.7, +9.7], **not significant** (the CI includes 0: no evidence of a difference).
+- Few-shot demos inside Quarry (`qwen05b-base`): `few_shot` vs `baseline` (Quarry harness, 113 paired items): +2.7 pp [-2.7, +8.8], **not significant** (the CI includes 0: no evidence of a difference).
+- Repair loop (`whetstone-sql`): `baseline` vs `no_repair` (Quarry harness, 113 paired items): +0.0 pp [+0.0, +0.0], **not significant** (the CI includes 0: no evidence of a difference).
+- Schema retrieval (`whetstone-sql`): `baseline` vs `no_retrieval` (Quarry harness, 113 paired items): +0.0 pp [+0.0, +0.0], **not significant** (the CI includes 0: no evidence of a difference).
+- Few-shot demos inside Quarry (`whetstone-sql`): `few_shot` vs `baseline` (Quarry harness, 113 paired items): +0.0 pp [+0.0, +0.0], **not significant** (the CI includes 0: no evidence of a difference).
+- Base + Quarry agent (retrieval + repair): 7 of 90 misses are JSON-protocol failures (`understand_json` + `sql_json`): the model broke Quarry's structured-output protocol before any SQL was judged, a format failure rather than wrong SQL.
+- Base + Quarry agent (retrieval + repair): 9 of 90 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- Fine-tuned + Quarry agent (retrieval + repair): 113 of 113 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `qwen05b-base` / `few_shot`: 1 of 87 misses are JSON-protocol failures (`understand_json` + `sql_json`): the model broke Quarry's structured-output protocol before any SQL was judged, a format failure rather than wrong SQL.
+- `qwen05b-base` / `few_shot`: 9 of 87 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `qwen05b-base` / `no_repair`: 7 of 89 misses are JSON-protocol failures (`understand_json` + `sql_json`): the model broke Quarry's structured-output protocol before any SQL was judged, a format failure rather than wrong SQL.
+- `qwen05b-base` / `no_repair`: 9 of 89 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `qwen05b-base` / `no_retrieval`: 11 of 94 misses are JSON-protocol failures (`understand_json` + `sql_json`): the model broke Quarry's structured-output protocol before any SQL was judged, a format failure rather than wrong SQL.
+- `qwen05b-base` / `no_retrieval`: 9 of 94 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `whetstone-sql` / `few_shot`: 113 of 113 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `whetstone-sql` / `no_repair`: 113 of 113 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
+- `whetstone-sql` / `no_retrieval`: 113 of 113 misses stopped at the agent's triage step (`needs_clarification`): the model called the question unanswerable, so no SQL was generated or judged.
 - Rows from the Whetstone harness and rows from the Quarry harness are different measurements (prompt, schema input, validator; docs/EVALUATION.md): no row of one is compared with a row of the other, and latency units differ (batched generation vs end-to-end agent).
 
 **Inside Quarry: models x agent variants** (Quarry's harness; misses by the agent stage that lost them, `whetstone.assay_export.stage`).
@@ -142,6 +177,25 @@ Not run yet (expected files): `results/quarry/qwen05b-base/baseline/execution_ac
 |---|---|---|---|---|---|---|---|---|---|---|
 | gemini-3.5-flash-lite | baseline | 113 | 68.1 [59.3, 77.0] | 99.1 [96.5, 100.0] | 35 | 0 | 1 | 0 | p50 18053 / p95 24884 ms per question (agent) | 1501 (API $0.0000 total) |
 | groq-gpt-oss-120b | baseline | 113 | 71.7 [63.7, 79.6] | 94.7 [90.3, 98.2] | 26 | 0 | 0 | 6 | p50 12948 / p95 19510 ms per question (agent) | 2071 (API $0.0000 total) |
+| qwen05b-base | baseline | 113 | 20.4 [13.3, 28.3] | 45.1 [36.3, 54.9] | 28 | 7 | 46 | 9 | p50 1442 / p95 8546 ms per question (agent) | 1998 (API $0.0000 total) |
+| qwen05b-base | no_repair | 113 | 21.2 [14.2, 29.2] | 45.1 [36.3, 54.9] | 27 | 7 | 46 | 9 | p50 819 / p95 8699 ms per question (agent) | 1112 (API $0.0000 total) |
+| qwen05b-base | no_retrieval | 113 | 16.8 [9.7, 24.8] | 31.9 [23.9, 41.6] | 17 | 11 | 57 | 9 | p50 1696 / p95 8912 ms per question (agent) | 2845 (API $0.0000 total) |
+| qwen05b-base | few_shot | 113 | 23.0 [15.9, 31.0] | 54.0 [45.1, 62.8] | 35 | 1 | 42 | 9 | p50 1154 / p95 3115 ms per question (agent) | 2257 (API $0.0000 total) |
+| whetstone-sql | baseline | 113 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 113 | p50 348 / p95 594 ms per question (agent) | 402 (API $0.0000 total) |
+| whetstone-sql | no_repair | 113 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 113 | p50 354 / p95 549 ms per question (agent) | 403 (API $0.0000 total) |
+| whetstone-sql | no_retrieval | 113 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 113 | p50 348 / p95 554 ms per question (agent) | 403 (API $0.0000 total) |
+| whetstone-sql | few_shot | 113 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 113 | p50 354 / p95 558 ms per question (agent) | 403 (API $0.0000 total) |
+
+**Assay's own paired comparisons** (cross-check with Assay's statistics engine):
+
+- `results/assay/compare_gemini-3.5-flash-lite__vs__quarry-baseline-whetstone-sql.md`
+- `results/assay/compare_groq-gpt-oss-120b__vs__quarry-baseline-whetstone-sql.md`
+- `results/assay/compare_quarry-baseline-qwen05b-base__vs__quarry-baseline-whetstone-sql.md`
+- `results/assay/compare_quarry-few_shot-qwen05b-base__vs__quarry-few_shot-whetstone-sql.md`
+- `results/assay/compare_quarry-no_repair-qwen05b-base__vs__quarry-no_repair-whetstone-sql.md`
+- `results/assay/compare_quarry-no_repair-whetstone-sql__vs__quarry-baseline-whetstone-sql.md`
+- `results/assay/compare_whetstone-zero_shot-base__vs__whetstone-zero_shot-lora-qwen05b.md`
+- `results/assay/compare_whetstone-zero_shot-lora-qwen05b__vs__quarry-baseline-whetstone-sql.md`
 
 **Execution accuracy** (mean over seeds; percentile bootstrap over items).
 
@@ -268,8 +322,12 @@ detectable.
 
 ## 3. Fine-tuning vs RAG vs prompting (T14)
 
-**Status: partial (RUNBOOK 3.1 and 3.2 committed; 3.6 not run).** Every number below is quoted
-from the generated tables in section 2; one training seed (42) per fine-tuned run.
+**Short answer:** for a 0.5B model that writes SQL directly, fine-tuning beats prompting. Inside
+Quarry's agent the same fine-tuned model is unusable as it is: it never reaches the SQL step. For
+the base model, neither the repair loop nor schema retrieval shows a significant gain.
+
+Every number below is quoted from the generated tables in section 2 or the files named; one
+training seed (42) per fine-tuned run, one repetition per Quarry run.
 
 - **Prompting** (main comparison, "Prompting: few-shot vs zero-shot", Whetstone harness, 113
   paired items, few-shot over seeds 1-3): +6.5 pp [+2.7, +10.9], significant at 95%. By eval set,
@@ -287,9 +345,23 @@ from the generated tables in section 2; one training seed (42) per fine-tuned ru
   [54.4, 60.7] vs 54.9% [51.8, 57.9]. No paired LoRA-vs-QLoRA test is generated, so no difference
   is claimed. From the training table: QLoRA peaked at 1.74 GB of GPU memory vs 7.97 GB for LoRA,
   and took 38.0 vs 20.9 min on a T4 (497 steps each).
-- **Retrieval + repair, fine-tuning inside the agent, gap to hosted models**: not answered yet
-  (RUNBOOK 3.6 not run). The two hosted reference rows (68.1% and 71.7% EX) are on Quarry's
-  harness and are not compared with any Whetstone-harness row.
+- **Retrieval + repair, base model** (Quarry harness, 113 paired items): the full agent reaches
+  20.4% [13.3, 28.3]. The repair loop (-0.9 pp [-2.7, +0.0]), schema retrieval (+3.5 pp [-2.7,
+  +9.7]) and Quarry's few-shot demos (+2.7 pp [-2.7, +8.8]) show **no significant difference**.
+  Quarry's report gives a repair success of 0.0% for every variant with repairs
+  (`results/quarry/qwen05b-base/ablations.md`).
+- **Fine-tuning inside the agent** (Quarry harness, 113 paired items): `whetstone-sql` scores 0.0%
+  in all four variants, against 20.4% for the base model in `baseline` (-20.4 pp [-27.4, -13.3],
+  significant at 95%). **This is not an SQL-accuracy result.** All 113 items stop at the agent's
+  first step, a triage prompt that returns JSON (`needs_clarification`): the model marks every
+  question as unanswerable, so it never writes SQL, and retrieval, repair and few-shot examples
+  never run. It returned valid JSON; the wrong part is the decision. On the 9 items where the base
+  model also stops there, both models read the same number of input tokens, so the prompt and
+  template are the same. The model was trained only to reply with bare SQL, and the result is
+  consistent with losing the triage task, but no experiment here isolates the cause.
+- **Gap to hosted models** (Quarry harness, 113 paired items): -68.1 pp [-76.1, -59.3] vs Gemini
+  `gemini-3.5-flash-lite` and -71.7 pp [-79.6, -63.7] vs Groq `gpt-oss-120b`, both significant.
+  The same triage failure explains all of it, so it does not measure the gap in SQL quality.
 - **Cost**: base zero-shot 0.38 s/item, few-shot 0.51 s/item, fine-tuned 0.68 s/item (batched
   generation on a T4, Whetstone harness); fine-tuning adds 20.9 min of T4 training for LoRA.
 
@@ -308,8 +380,8 @@ How each part of the question is answered, and by which measurement:
    model; there is no paired test of a Quarry row against a Whetstone row (different prompts,
    schema input and validator).
 4. **Fine-tuning inside the agent**: Quarry harness, "Fine-tuning inside Quarry (`baseline`)".
-   Read the JSON-protocol findings first: if the fine-tuned model's misses are mostly
-   `understand_json` / `sql_json`, it failed Quarry's structured-output protocol (it was trained
+   Read the stage findings first: if the fine-tuned model's misses are mostly
+   `needs_clarification`, `understand_json` or `sql_json`, it failed Quarry's agent protocol (it was trained
    on bare SQL), which is an integration gap, not an SQL-accuracy result.
 5. **Cost of each option**: latency, tokens, training GPU time, serving footprint and complexity
    columns; latency is comparable only within one harness.
@@ -341,7 +413,9 @@ How failures are analysed (`whetstone.analysis`, rules in docs/EVALUATION.md, "E
   failures fall from 579 to 438 of 1034. Quarry adapted has 13 items, too few to read shares.
 - **Agent stage of each miss** (Quarry runs): the stage that lost the item
   (`whetstone.assay_export.stage`), in the "Inside Quarry" grid. It separates SQL errors from
-  failures of Quarry's JSON protocol. Produced by RUNBOOK 3.6. **Not run yet.**
+  failures of Quarry's JSON protocol. RUNBOOK 3.6. Results (`baseline`): the base model loses 46
+  of its 90 misses to blocked or failing SQL, 28 to wrong results, 9 at triage and 7 to invalid
+  JSON. The fine-tuned model loses all 113 at triage, in every variant.
 - **Overfitting**: eval-loss curve rule (final eval loss >= 5% above its minimum while train
   loss keeps falling). RUNBOOK 3.4. Both runs are `still_improving` ("Overfitting diagnosis"
   table): the lowest eval loss is the last of 5 eval points (step 497; LoRA 0.1887, QLoRA
@@ -353,7 +427,8 @@ How failures are analysed (`whetstone.analysis`, rules in docs/EVALUATION.md, "E
   check" table): base 70.0% [55.0, 82.5], LoRA 67.5% (difference -2.5 pp [-12.5, 7.5]), QLoRA
   60.0% (-10.0 pp [-22.5, 0.0]). Neither difference is significant: no evidence of forgetting
   for either adapter. QLoRA's interval ends exactly at 0, so a real drop of that size cannot be
-  ruled out with 40 items. Every reply marked wrong (17 questions with at least one miss) was read
+  ruled out with 40 items. This check did not predict the triage failure inside Quarry (section 3):
+  40 general questions do not test following a new system prompt. Every reply marked wrong (17 questions with at least one miss) was read
   by hand and is wrong (e.g. "Sydney" for Canberra), so the lenient matching did not hide errors.
 - **Leakage audit**: the only committed result. Quarry's 405 training records vs its 113 eval
   items: 0 exact or fuzzy question matches, 0 exact SQL matches, 1 SQL-skeleton overlap (`q034`,
@@ -380,8 +455,8 @@ What the committed files already show (generated "By difficulty" and "Execution 
 
 Answered so far: on Quarry, fine-tuning moves failures from `hallucinated_schema` to semantic
 labels (`wrong_join`, `aggregation`, `filter`); on Spider dev's unseen databases, schema
-hallucination stays the main failure. Not answered yet (needs RUNBOOK 3.6): whether the agent's
-repairs fix execution errors but not wrong results.
+hallucination stays the main failure. Inside Quarry, the base model's repairs rescued no item
+(repair success 0.0%), and the fine-tuned model never produced SQL to repair.
 
 ## 5. Limitations
 
@@ -404,6 +479,9 @@ repairs fix execution errors but not wrong results.
   and latency is measured on a cloud GPU VM, not on a laptop CPU.
 - **Known confounds**: the base GGUF is quantized by Qwen, the fine-tuned one by our llama.cpp
   pin; Whetstone prompts omit the `evidence` hint on 6 adapted items; Whetstone counts no tokens.
+- **Fine-tuned SQL inside Quarry is not measured**: the triage step rejects every question, so the
+  Quarry rows say nothing about how good its SQL would be with Quarry's prompts. The bootstrap CI
+  [0.0, 0.0] of a 0 of 113 result is degenerate and understates the uncertainty.
 - **Heuristic labels**: failure labels and the forgetting check are rule-based and can mislabel
   equivalent or partially correct answers.
 - **Dialects**: training mixes SQLite (Spider) and PostgreSQL (Quarry); no other
@@ -443,7 +521,7 @@ rates, seeds, steps) are quoted from the config files named in section 1.
 | Taxonomy, overfitting, forgetting, Spider leakage | `results/analysis/*.json` | RUNBOOK 3.4 | yes |
 | GGUF parity (`lora-qwen05b`, Q8_0 and Q4_K_M, 100 Spider dev items) | `results/export/lora-qwen05b/parity_*.json` | RUNBOOK 3.5 | yes |
 | Reference runs inside Quarry: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite` (113 items each) | `results/quarry/{groq-gpt-oss-120b,gemini-3.5-flash-lite}/baseline/`, `results/assay/assay_results_{groq-gpt-oss-120b,gemini-3.5-flash-lite}.json` | Quarry's own harness (its T22), copied unchanged (`results/quarry/REFERENCE.md`) | yes |
-| Quarry runs of the base and fine-tuned model, grid, Assay comparisons | `results/quarry/{qwen05b-base,whetstone-sql}/`, `results/assay/` | RUNBOOK 3.6 | no |
+| Quarry runs of the base and fine-tuned model, grid, Assay comparisons | `results/quarry/{qwen05b-base,whetstone-sql}*/`, `results/assay/` | RUNBOOK 3.6 (`notebooks/colab_quarry.ipynb`) | yes |
 | DPO vs SFT | `results/train/dpo-qwen05b/` | RUNBOOK 3.8 | no |
 
 When a row changes to "yes", re-run `uv run python -m whetstone.report`, update the status note

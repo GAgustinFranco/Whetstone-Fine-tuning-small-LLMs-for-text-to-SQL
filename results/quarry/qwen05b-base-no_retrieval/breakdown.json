@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "8f05dee252532bfc62867502183dfa03306712ae",
+    "git_dirty": true,
+    "config_hash": "15c47dba76791fae81aae302fb53f39475ef8193fc651c487c5b3fb4090c071b",
+    "seed": 0,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-23T17:12:15+00:00"
+  },
+  "label": "qwen05b-base-no_retrieval",
+  "provider": "ollama",
+  "model": "qwen05b-base-quarry",
+  "datasets": [
+    "text_to_sql_gold.json",
+    "text_to_sql_adapted.json"
+  ],
+  "max_repairs": 3,
+  "incomplete": false,
+  "confidence": 0.95,
+  "repetitions": [
+    {
+      "generated_at": "2026-12-23T17:04:02+00:00",
+      "items": 113,
+      "pending": 0,
+      "execution_accuracy": {
+        "value": 0.168141592920354,
+        "ci_low": 0.09734513274336283,
+        "ci_high": 0.24778761061946902
+      },
+      "valid_sql_rate": 0.3185840707964602,
+      "stages": {
+        "correct": 19,
+        "wrong_result": 17,
+        "understand_json": 1,
+        "sql_json": 10,
+        "needs_clarification": 9,
+        "blocked": 7,
+        "failed": 50,
+        "provider_transient": 0,
+        "provider_error": 0,
+        "other": 0
+      }
+    }
+  ]
+}
