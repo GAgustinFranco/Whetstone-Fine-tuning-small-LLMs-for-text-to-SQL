@@ -27,6 +27,7 @@ from whetstone.report import (
     pair_rows,
     paired_difference,
     replace_block,
+    sweep_tables,
 )
 
 SYNTHETIC = "SYNTHETIC TEST FIXTURE, not a result"
@@ -249,6 +250,34 @@ def test_sweep_results_are_discovered_and_summarized(tmp_path: Path) -> None:
     # Without sweep results, the sweep figure is removed on the next run.
     _run(tmp_path, tmp_path / "empty")
     assert not (figures / "sweep_synthetic.png").exists()
+
+
+def test_sweep_values_are_sorted_and_paired_with_the_default(tmp_path: Path) -> None:
+    root = tmp_path / "results" / "sweeps" / "synthetic"
+    default = {"rank": 16, "learning_rate": 2e-4, "data_mix": "mixed", "train_size": 4000}
+    # (changed factor, axes, items right of 30), the default first as whetstone.sweep lists it
+    points: list[tuple[dict[str, Any], list[str], int]] = [
+        ({}, ["rank", "learning_rate"], 15),
+        ({"rank": 8}, ["rank"], 16),
+        ({"learning_rate": 1e-4}, ["learning_rate"], 3),
+        ({"learning_rate": 4e-4}, ["learning_rate"], 28),
+    ]
+    runs = []
+    for seed in (1, 2):
+        for k, (change, axes, right) in enumerate(points):
+            runs.append({"run": f"p{k}-s{seed}", "seed": seed, **default, **change, "axes": axes,
+                         "evals": ["spider_val"]})  # fmt: skip
+            _write_eval(root / f"p{k}-s{seed}" / "spider_val.json", 30,
+                        {seed: set(range(right))}, quarry=False)  # fmt: skip
+    manifest = {"note": SYNTHETIC, "sweep": {"evals": [{"name": "spider_val"}]}, "runs": runs}
+    (root / "sweep.json").write_text(json.dumps(manifest), encoding="utf-8")
+    text = sweep_tables(discover_sweeps(tmp_path / "results"))
+    rates = [line.split("|")[2].strip() for line in text.splitlines()
+             if line.startswith("| learning_rate")]  # fmt: skip
+    assert rates == ["0.0001", "0.0002", "0.0004", "0.0001 - 0.0002", "0.0004 - 0.0002"]
+    assert "| learning_rate | 0.0001 - 0.0002 | spider_val | 2 | 30 | -40.0 [" in text
+    small = next(line for line in text.splitlines() if "| 8 - 16 |" in line)
+    assert "+3.3 [" in small and "no (CI includes 0)" in small
 
 
 # --- main comparison (T14), SYNTHETIC fixtures ---------------------------------------------------

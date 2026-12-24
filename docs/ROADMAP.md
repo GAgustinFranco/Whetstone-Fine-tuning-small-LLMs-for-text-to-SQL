@@ -83,6 +83,8 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     dataset size; resumable sweep runner; multiple seeds.
   - Done when: sweep runner skips completed runs and resumes; the maintainer's sweep results are
     committed and summarized by T09 scripts.
+  - Status: runner, configs, tests, runbook (RUNBOOK 3.3) and `notebooks/colab_sweeps.ipynb`
+    done; the GPU results are pending (27 runs, one seed per Colab session).
 
 - [x] **T11 [core] Error analysis and checks**
   - Goal: failure taxonomy (wrong joins, aggregation, date logic, hallucinated columns),

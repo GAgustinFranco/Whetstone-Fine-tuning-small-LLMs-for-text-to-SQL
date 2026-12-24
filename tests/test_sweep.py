@@ -14,6 +14,7 @@ from whetstone.config import load_config
 from whetstone.prompt import build_completion, build_prompt
 from whetstone.sweep import (
     SweepConfig,
+    check_same_sweep,
     eval_file,
     expand,
     is_complete,
@@ -21,6 +22,7 @@ from whetstone.sweep import (
     run_sweep,
     targets_for,
     train_config,
+    write_manifest,
 )
 from whetstone.train import CHECKPOINT_DIR, TrainRunConfig, subsample
 
@@ -206,6 +208,25 @@ def test_sweep_skips_completed_runs_and_resumes(tmp_path: Path, tiny_model: Path
     manifest = json.loads((cfg.results_root / "toy" / "sweep.json").read_text())
     assert [r["run"] for r in manifest["runs"]] == [first.name, second.name]
     assert manifest["runs"][0]["evals"] == ["toy_val"]
+
+
+def test_retraining_discards_scores_of_the_lost_adapter(tmp_path: Path, tiny_model: Path) -> None:
+    # A new VM: only a partial results folder was restored, its adapter and predictions are gone.
+    cfg = sweep_config(tmp_path, tiny_model, axes={"rank": [2]})
+    run = expand(cfg)[0]
+    _, res = run_dirs(cfg, run)
+    res.mkdir(parents=True)
+    (res / "toy_val.json").write_text('{"stale": true}')
+    assert run_sweep(cfg, tokenizer=tokenizer_of(tiny_model)) == [run.name]
+    assert "stale" not in json.loads((res / "toy_val.json").read_text())
+
+
+def test_changed_config_does_not_join_an_existing_sweep(tmp_path: Path, tiny_model: Path) -> None:
+    cfg = sweep_config(tmp_path, tiny_model)
+    write_manifest(cfg, expand(cfg))
+    check_same_sweep(cfg)
+    with pytest.raises(ValueError, match="another config"):
+        run_sweep(cfg.model_copy(update={"max_steps": 3}))
 
 
 def test_dry_run_changes_nothing(tmp_path: Path, tiny_model: Path) -> None:

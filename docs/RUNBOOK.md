@@ -224,6 +224,20 @@ size. The data-mix runs are also scored on `quarry_gold`, as an ablation only. N
 used to choose hyperparameters. Runs are ordered seed-major: after the first 9, every point has
 one seed.
 
+**Planning calculation (not a measurement)** from the committed 3.2 LoRA run on a T4
+(`results/train/lora-qwen05b/`): 1256 s for 497 steps, of which 161 s are 5 evaluations, so about
+2.2 s per step; 250 steps + 3 evaluations + 400 `spider_val` answers at that run's Spider dev
+speed (499 s for 1034) is about 14 min per run, plus 1 min for the data-mix runs. That is about
+2.2 h per seed (9 runs) and 6.5 h for all 27, without setup, model loading and SQL execution.
+Runs with longer prompts (domain only) will differ. So: one seed per session, three sessions.
+
+Shortcut (Colab): `notebooks/colab_sweeps.ipynb` runs section 2, the 3.1 data cells and 9 runs
+(one seed) per session, without Drive access. After every run it downloads
+`whetstone_sweeps_NNof27.zip` (cumulative, metrics only). For the next session, upload the newest
+zip to `/content` first: finished runs are skipped and the same commit is checked out. When the
+27 runs are done (or you stop earlier), unzip the newest one at the repo root. The manual steps
+below do the same with Drive or Kaggle.
+
 Prerequisites: sections 2 and 3.1's PostgreSQL + T04 and Spider + T03 cells have run in this
 session (same commit). Keep the sweep's folders across sessions:
 
@@ -240,7 +254,7 @@ as an input and copy back `outputs/sweeps/` and `results/sweeps/` before running
 
 ```bash
 %%bash
-export CUDA_VISIBLE_DEVICES=0                                         # Kaggle T4 x2: one GPU
+export CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # one GPU
 uv run python -m whetstone.sweep --config configs/sweep.yaml --dry-run   # status of all 27 runs
 uv run python -m whetstone.sweep --config configs/sweep.yaml --max-runs 1
 ```
@@ -253,7 +267,7 @@ shows 27 complete. Completed runs are skipped. An interrupted run resumes from i
 checkpoint (saved every `save_steps`; checkpoints are deleted once its training ends).
 Evaluation steps whose output already exists are skipped too. Never change `configs/sweep.yaml`
 or `configs/lora.yaml` in the middle of a sweep: a changed config is a new sweep, so give it a
-new `name`. If quarry_gold fails because PostgreSQL is not running, re-run the 3.1 PostgreSQL
+new `name` (a changed `sweep.yaml` is refused; `lora.yaml` is not checked). If quarry_gold fails because PostgreSQL is not running, re-run the 3.1 PostgreSQL
 cell and the same sweep command.
 
 Bring back the whole `results/sweeps/t10/` folder (`sweep.json`, and per run
