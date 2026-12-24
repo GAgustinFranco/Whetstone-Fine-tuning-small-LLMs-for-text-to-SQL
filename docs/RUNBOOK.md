@@ -660,7 +660,7 @@ files exist (`results/baselines/quarry_gold_zero_shot.json` from 3.1,
 `results/train/lora-qwen05b/quarry_gold.json` from 3.2) and the adapter is on the Hub (3.5).
 Without them `build` stops and lists the missing files: the demo never shows invented outputs.
 
-**Free Spaces limits** (verified 2026-12-17 in the official docs:
+**Free Spaces limits** (verified 2026-12-23 in the official docs:
 [overview](https://huggingface.co/docs/hub/spaces-overview),
 [hardware](https://huggingface.co/docs/hub/spaces-gpus),
 [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu),
@@ -670,7 +670,7 @@ Without them `build` stops and lists the missing files: the demo never shows inv
 | | Free account |
 |---|---|
 | Creating a Gradio Space | CPU Basic (2 vCPU, 16 GB RAM, 50 GB non-persistent disk) is free hardware, but creating a new Gradio/Docker Space on it needs a paid plan; free accounts in good standing (verified email, account > 30 days) can host **up to 2 Gradio Spaces on ZeroGPU** |
-| ZeroGPU | NVIDIA RTX Pro 6000 Blackwell (48 GB slice by default), attached per call (`@spaces.GPU`, 60 s default); Gradio SDK only; Python 3.12.12 or 3.10.13; PyTorch 2.8+ |
+| ZeroGPU | NVIDIA RTX Pro 6000 Blackwell (48 GB slice by default), attached per call (`@spaces.GPU`, 60 s default); Gradio SDK only; Python 3.12.12 or 3.10.13; PyTorch 2.8.0 to 2.13.0 listed, so `space/requirements.txt` pins 2.13.0 |
 | Visitor GPU quota (daily) | unauthenticated 2 min, free account 5 min, PRO 40 min |
 | Sleep | free hardware sleeps after 48 h without use; a visit restarts it (cold start: model download + load) |
 | Storage | Space disk is ephemeral (lost on restart); old persistent-storage add-on no longer available (Storage Buckets recommended, not needed here) |
@@ -678,6 +678,9 @@ Without them `build` stops and lists the missing files: the demo never shows inv
 
 So the demo runs on **ZeroGPU** (zero spend). The precomputed tab needs no GPU, so it still works
 when a visitor's quota is used up or the Space is waking up. Re-check these limits before deploy.
+
+**When:** the maintainer's HF account was created on 2026-12-18, so it passes the 30-day rule from
+2027-01-18 (the email must be verified too). Steps 1-3 work before that date; steps 4-7 do not.
 
 ```powershell
 # 1. Quarry's schema for the live tab (introspected like the training data).
@@ -691,10 +694,13 @@ uv run python -m whetstone.demo serve --examples outputs/space/examples.json --n
 
 4. Create the Space in the browser at <https://huggingface.co/new-space>: owner `GAgustinFranco`, name
    `whetstone-sql-demo`, license `cc-by-sa-4.0`, SDK **Gradio**, hardware **ZeroGPU**, public.
-5. Upload the staged folder (write token when asked) and wait for the build in the Space's logs:
+   If ZeroGPU is not offered for free, the account does not qualify yet: stop, do not pick paid
+   hardware.
+5. Upload the staged folder and wait for the build in the Space's logs. `auth whoami` shows whether
+   you are logged in; if not, run `uv run hf auth login` (the token needs write access to Spaces):
 
 ```powershell
-uv run hf auth login
+uv run hf auth whoami
 uv run hf upload GAgustinFranco/whetstone-sql-demo outputs/space . --repo-type space --commit-message "Deploy Whetstone demo"
 ```
 
@@ -703,7 +709,7 @@ uv run hf upload GAgustinFranco/whetstone-sql-demo outputs/space . --repo-type s
    generation can be switched off with the Space variable `WHETSTONE_LIVE=0` (Settings ->
    Variables); `WHETSTONE_ADAPTER` overrides the adapter repo.
 7. Link it: re-run 3.5 steps 8–9 with `--space-url https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo`
-   (model card). README.md already links to this Space URL.
+   (model card), and add the link to README.md (it says the Space is not deployed yet).
 
 Commit nothing from `outputs/space/` (it is rebuilt from `results/` and `space/`). If results
 change, re-run steps 2 and 5.

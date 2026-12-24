@@ -193,3 +193,10 @@ interview question with a short answer.
 - Trade-off: training on bare SQL is simple and gains +18.6 pp alone, but an agent also needs triage.
 - Q: The fine-tuned model scores 0% in the agent; is its SQL worse? A: Unknown: all 113 items stop
   at triage, no SQL was written. Train on the agent's prompts or route only the SQL step to it.
+
+## Results integration — Space pre-deploy checks (RUNBOOK 3.7)
+- Concepts: ZeroGPU emulates CUDA at startup by patching torch when `spaces` is imported, so that
+  import must come before the model load; platform limits (torch <= 2.13, 60-character description).
+- Trade-off: the Space pins an older torch than `uv.lock`: supported by ZeroGPU, but one more
+  environment to test (the demo tests also pass with the Space's exact pins).
+- Q: How do you test a GPU Space without a GPU? A: Real pins, a tiny model, live mode off, Hub validator.

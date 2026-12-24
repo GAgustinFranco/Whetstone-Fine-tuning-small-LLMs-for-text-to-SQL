@@ -5,12 +5,12 @@ colorFrom: gray
 colorTo: blue
 sdk: gradio
 sdk_version: 6.34.0
-python_version: "3.12"
+python_version: "3.12.12"
 app_file: app.py
 license: cc-by-sa-4.0
 models:
   - Qwen/Qwen2.5-Coder-0.5B-Instruct
-short_description: Base vs LoRA fine-tuned Qwen2.5-Coder-0.5B for PostgreSQL text-to-SQL
+short_description: Base vs LoRA fine-tuned Qwen 0.5B for text-to-SQL
 ---
 
 # Whetstone: base vs fine-tuned text-to-SQL

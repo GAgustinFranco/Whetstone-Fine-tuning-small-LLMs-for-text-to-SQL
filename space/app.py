@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+import spaces  # noqa: F401  # first: it patches CUDA for ZeroGPU before the model is loaded
+
 from whetstone.demo import BASE_MODEL, serve
 
 live = os.environ.get("WHETSTONE_LIVE", "1") != "0"

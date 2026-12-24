@@ -19,7 +19,8 @@ the committed metrics files support, how the model fails, and what the setup can
 > `git_dirty` because the 3.1 result files were untracked in the same checkout; likewise every 3.4
 > file after `taxonomy.json` (the first one written) and every 3.5 file after
 > `parity_q8_0_raw.json`, and every Whetstone file of 3.6 (breakdowns and Assay exports) after
-> `assay_results_whetstone-zero_shot-base.json`. **Not run yet:** sweeps (3.3) and DPO (3.8)
+> `assay_results_whetstone-zero_shot-base.json`. **Not run yet:** sweeps (3.3) and DPO (3.8);
+> the demo Space (3.7) is built but not deployed
 > ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
 > regenerated from `results/` by `uv run python -m whetstone.report`.
 
@@ -504,7 +505,8 @@ hallucination stays the main failure. Inside Quarry, the base model's repairs re
   `uv run python -m whetstone.report` (CPU) rewrites `docs/figures/` and the generated blocks of
   this file and README.md.
 - **Artifacts**: weights are never committed; the adapter, GGUF files and model card go to the
-  Hugging Face Hub (RUNBOOK 3.5), the demo to a Space (RUNBOOK 3.7).
+  Hugging Face Hub (RUNBOOK 3.5), the demo to a Space (RUNBOOK 3.7,
+  not deployed yet).
 
 ## 7. Traceability: every number and its file
 
