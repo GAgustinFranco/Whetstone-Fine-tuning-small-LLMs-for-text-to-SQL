@@ -25,6 +25,7 @@ exists. Layout:
 """
 
 import argparse
+import gc
 import json
 import random
 import shutil
@@ -198,15 +199,33 @@ def _engine_args(target: EvalTarget) -> list[str]:
     return ["--engine", "postgres", "--db-url", target.db_url]
 
 
+def _reset_gpu() -> None:
+    """Drop the previous model and zero the peak counter: runs share one process, so without this
+    a run would start with less free memory and report an earlier run's peak as its own."""
+    import torch
+
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats()
+
+
 def run_one(
     cfg: SweepConfig, base: TrainRunConfig, run: SweepRun, eval_files: dict[str, Path], **kw: Any
 ) -> None:
     """Train (or resume) one run, then predict and evaluate each pending eval set."""
     out, res = run_dirs(cfg, run)
-    trained = (out / "train_metrics.json").is_file()
-    # train() resumes from <out>/checkpoints; None = stopped early (``stop_after``, tests).
-    if not trained and train(train_config(cfg, base, run), **kw) is None:
-        return
+    _reset_gpu()
+    if not (out / "train_metrics.json").is_file():
+        # A new adapter invalidates scores of an earlier one (partial results restored into a new
+        # session without their adapter): never mix two trainings in one run.
+        shutil.rmtree(out / "predictions", ignore_errors=True)
+        for target in targets_for(cfg, run):
+            (res / f"{target.name}.json").unlink(missing_ok=True)
+        # train() resumes from <out>/checkpoints; None = stopped early (``stop_after``, tests).
+        if train(train_config(cfg, base, run), **kw) is None:
+            return
+        _reset_gpu()
     res.mkdir(parents=True, exist_ok=True)
     shutil.copy2(out / "train_metrics.json", res / "train_metrics.json")
     shutil.rmtree(out / CHECKPOINT_DIR, ignore_errors=True)  # only needed to resume training
@@ -218,6 +237,7 @@ def run_one(
         meta = preds.with_name(f"{preds.stem}.meta.json")  # written last: predictions complete
         file = str(eval_files[target.name])
         if not meta.is_file():
+            _reset_gpu()
             predict.main(
                 ["--config", str(cfg.predict_config), "--model", str(out / "adapter"),
                  "--eval-file", file, *_engine_args(target), "--seed", str(run.seed),
@@ -246,6 +266,15 @@ def write_manifest(cfg: SweepConfig, runs: list[SweepRun]) -> Path:
     return write_result(path, payload, collect_metadata(cfg, cfg.seeds[0]))
 
 
+def check_same_sweep(cfg: SweepConfig) -> None:
+    """Refuse to add runs of a changed config to an existing sweep folder."""
+    path = cfg.results_root / cfg.name / "sweep.json"
+    if not path.is_file():
+        return
+    if json.loads(path.read_text(encoding="utf-8"))["sweep"] != cfg.model_dump(mode="json"):
+        raise ValueError(f"{path} was written with another config: use a new sweep name")
+
+
 def run_sweep(
     cfg: SweepConfig, *, max_runs: int | None = None, dry_run: bool = False, **kw: Any
 ) -> list[str]:
@@ -258,6 +287,7 @@ def run_sweep(
         print(f"  {'pending' if r in pending else 'done   '}  {r.name}  axes={','.join(r.axes)}")
     if dry_run:
         return []
+    check_same_sweep(cfg)
     write_manifest(cfg, runs)
     base = load_config(cfg.base_config, TrainRunConfig)
     eval_files = {t.name: eval_file(cfg, t) for t in cfg.evals}

@@ -2,7 +2,7 @@
 # Validated by whetstone.sweep.SweepConfig (unknown keys are errors). 9 distinct points
 # (the defaults are shared by all four axes) x 3 seeds = 27 runs; see docs/RUNBOOK.md 3.3.
 name: t10
-base_config: configs/lora.yaml       # everything not listed here (fp16 LoRA, batch 8 x accum 2)
+base_config: configs/lora.yaml       # everything not listed here (fp16 LoRA, batch 4 x accum 4)
 predict_config: configs/base.yaml
 output_root: outputs/sweeps          # checkpoints, adapters, predictions (git-ignored)
 results_root: results/sweeps         # committed: sweep.json + per-run metrics

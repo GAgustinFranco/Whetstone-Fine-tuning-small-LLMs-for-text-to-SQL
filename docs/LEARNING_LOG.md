@@ -200,3 +200,10 @@ interview question with a short answer.
 - Trade-off: the Space pins an older torch than `uv.lock`: supported by ZeroGPU, but one more
   environment to test (the demo tests also pass with the Space's exact pins).
 - Q: How do you test a GPU Space without a GPU? A: Real pins, a tiny model, live mode off, Hub validator.
+
+## Results integration — sweep pre-flight (RUNBOOK 3.3)
+- Concepts: runs that share a process share GPU state (reset the peak counter, free the old model);
+  paired bootstrap against the default point; pin one commit for a sweep that spans several days.
+- Trade-off: one seed per Colab session gives a usable partial sweep early, but needs 3 sessions.
+- Q: A sweep CI resamples items; what does it miss? A: Training-seed variance (only 3 seeds) and
+  multiple comparisons: with 8 values tested, one "significant" gap can be luck.

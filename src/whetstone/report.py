@@ -25,6 +25,7 @@ and writes ``docs/figures/{accuracy,by_difficulty,training_curves,sweep_<sweep>}
 
 import argparse
 import json
+import math
 import os
 import re
 import statistics
@@ -481,10 +482,16 @@ def _value(axis: str, value: Any) -> str:
 
 
 def _sweep_groups(runs: list[SweepEntry]) -> list[tuple[str, str, list[SweepEntry]]]:
-    """``(axis, value label, runs)`` per axis value, axes in SWEEP_AXES order, values as listed."""
+    """``(axis, value label, runs)`` per axis value, axes in SWEEP_AXES order; numbers ascending
+    ("all" last), names as listed."""
+
+    def order(axis: str, run: SweepEntry) -> float:
+        value = run.point[axis]
+        return math.inf if value is None else 0.0 if isinstance(value, str) else float(value)
+
     groups: dict[tuple[str, str], list[SweepEntry]] = {}
     for axis in SWEEP_AXES:
-        for r in runs:
+        for r in sorted(runs, key=lambda r: order(axis, r)):
             if axis in r.axes:
                 groups.setdefault((axis, _value(axis, r.point[axis])), []).append(r)
     return [(axis, label, rs) for (axis, label), rs in groups.items()]
@@ -531,7 +538,58 @@ def sweep_tables(runs: list[SweepEntry]) -> str:
             )
         header = ["Axis", "Value", "Train records", *[f"{n} EX %" for n in names]]
         tables.append(f"Sweep `{sweep}`\n\n" + _table([*header, "Final eval loss"], rows))
+        if (diff := sweep_difference_table(rs)) is not None:
+            tables.append(diff)
     return "\n\n".join(tables)
+
+
+def sweep_difference_table(runs: list[SweepEntry]) -> str | None:
+    """Paired EX difference of each value against the defaults (the point shared by every axis),
+    over the training seeds both have. Items are resampled, seeds are not."""
+    used = {a for r in runs for a in r.axes}
+    default = {r.seed: r for r in runs if set(r.axes) == used}
+    if len({tuple(r.point.values()) for r in default.values()}) != 1:
+        return None  # one swept axis (every value "is on every axis"): no single reference
+    rows = []
+    for axis, label, group in _sweep_groups(runs):
+        for name in runs[0].eval_order:
+            pairs = [(r, default[r.seed]) for r in group if r.seed in default
+                     and r is not default[r.seed]
+                     and name in r.evals and name in default[r.seed].evals]  # fmt: skip
+            if not pairs:
+                continue
+            mine = _seed_mean([_item_means(r.evals[name]) for r, _ in pairs])
+            ref = _seed_mean([_item_means(d.evals[name]) for _, d in pairs])
+            s = pairs[0][0].evals[name].settings
+            diff = _paired(mine, ref, s.bootstrap_samples, s.confidence, s.bootstrap_seed)
+            if diff is None:
+                continue
+            mean, low, high, n = diff
+            rows.append(
+                [
+                    axis,
+                    f"{label} - {_value(axis, pairs[0][1].point[axis])}",
+                    name,
+                    str(len(pairs)),
+                    str(n),
+                    f"{100 * mean:+.1f} [{100 * low:+.1f}, {100 * high:+.1f}]",
+                    "yes" if low > 0 or high < 0 else "no (CI includes 0)",
+                ]
+            )
+    if not rows:
+        return None
+    header = ["Axis", "Value - default", "Eval set", "Seeds", "Items", "Δ EX pp [CI]"]
+    return (
+        "Paired difference against the default point (same items and seeds; the CI resamples "
+        "items only, not training seeds, and is not corrected for the number of comparisons)\n\n"
+        + _table([*header, "Significant"], rows)
+    )
+
+
+def _seed_mean(runs: list[dict[str, float]]) -> dict[str, float]:
+    """Per-item mean over runs, on the items every run scored."""
+    shared = set(runs[0]).intersection(*runs[1:])
+    return {i: statistics.mean(r[i] for r in runs) for i in runs[0] if i in shared}
 
 
 # --- figures -----------------------------------------------------------------------------------
