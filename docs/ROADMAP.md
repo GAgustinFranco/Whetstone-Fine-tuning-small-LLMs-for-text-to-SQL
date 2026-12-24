@@ -101,8 +101,8 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     links to the Space (after T15), repo, Quarry and Assay.
   - Status: code (`whetstone.export`, `whetstone.model_card`), `ollama/Modelfile`, tests and
     runbook (RUNBOOK 3.5) done. Run 2026-12-20 (`notebooks/colab_export.ipynb`): adapter and
-    Q8_0/Q4_K_M GGUF on the Hub, parity in `results/export/lora-qwen05b/`; the card upload
-    (step 9) and its Space link (after T15) remain.
+    Q8_0/Q4_K_M GGUF on the Hub, parity in `results/export/lora-qwen05b/`; the card is
+    published; a re-upload with the 3.6 limitation and the Space link (after T15) remain.
 
 - [x] **T13 [core] Integration with Quarry and Assay**
   - Goal: run Quarry's execution-accuracy harness with the fine-tuned model via Ollama; export
@@ -130,10 +130,10 @@ Each session: "Execute Txx per docs/ROADMAP.md" on branch `feat/<id>-<slug>`.
     precomputed examples so it works when the model is slow or the Space is asleep.
   - Done when: current free Spaces limits are verified and documented; the Space is live; its link
     is in the model card and README.
-  - Status: code (`whetstone.demo` build/serve, `space/` template), tests, limits (verified
-    2026-12-17, RUNBOOK 3.7) and README link done. Free accounts host Gradio Spaces only on
-    ZeroGPU, so the Space targets ZeroGPU. Deploy, live URL and the model card re-upload with
-    `--space-url` come from the maintainer's run (RUNBOOK 3.7).
+  - Status: code (`whetstone.demo` build/serve, `space/` template), tests and limits
+    (verified 2026-12-23, RUNBOOK 3.7) done; the Space folder is built and checked locally. Free accounts host
+    Gradio Spaces only on ZeroGPU, so the Space targets ZeroGPU. Not deployed yet: the HF account passes the 30-day rule from 2027-01-18. Deploy, README link and the model card
+    re-upload with `--space-url` remain (RUNBOOK 3.7, steps 4-7).
 
 - [x] **T16 [opt] Preference tuning with execution feedback**
   - Goal: build preference pairs (executes correctly vs not) and try DPO; compare with SFT.

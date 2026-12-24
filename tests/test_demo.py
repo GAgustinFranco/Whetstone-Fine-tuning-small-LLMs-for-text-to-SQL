@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 
 from whetstone import demo
 from whetstone.evaluate import EvalSettings, QueryResult, Run, evaluate, load_eval_cases
@@ -144,6 +145,15 @@ def test_cli_stages_a_self_contained_space(tmp_path: Path, files: tuple[Path, Pa
         "assert not bad, bad"
     )
     subprocess.run([sys.executable, "-c", code], cwd=out, check=True)
+
+
+def test_space_template_meets_hub_and_zerogpu_rules() -> None:
+    readme = (demo.SPACE_TEMPLATE / "README.md").read_text(encoding="utf-8")
+    meta = yaml.safe_load(readme.split("---")[1])
+    assert len(meta["short_description"]) <= 60  # the Hub rejects the upload otherwise
+    app = (demo.SPACE_TEMPLATE / "app.py").read_text(encoding="utf-8")
+    # `spaces` patches CUDA at import time, so it must come before the code that loads the model.
+    assert app.index("import spaces") < app.index("from whetstone")
 
 
 def test_load_examples_missing_and_wrong_version(tmp_path: Path) -> None:

@@ -60,7 +60,8 @@ requires when redistributing the weights.
 
 Demo (T15), checked on PyPI on 2026-12-17: Gradio 6.34.0 (Apache-2.0; project dependency, pinned
 in `uv.lock` and as the Space's `sdk_version`) and `spaces` 0.53.0 (Apache-2.0; Space-only,
-listed in `space/requirements.txt`, not a project dependency). The Space bundles only Whetstone
+listed in `space/requirements.txt`, not a project dependency). The Space pins torch 2.13.0, the
+newest version ZeroGPU lists (checked 2026-12-23), not the 2.15.0 of `uv.lock`. The Space bundles only Whetstone
 code, `examples.json` (questions and gold SQL from Quarry's eval set, model outputs and metrics
 from our evaluation files) and loads the base model (Apache-2.0) and the adapter (CC BY-SA 4.0)
 from the Hub at startup; it is released under CC BY-SA 4.0. The repository itself has no LICENSE

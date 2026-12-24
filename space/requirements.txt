@@ -1,5 +1,6 @@
-# Gradio itself comes from sdk_version in README.md. Pins match the project's uv.lock.
-torch==2.15.0
+# Gradio itself comes from sdk_version in README.md. Pins match the project's uv.lock,
+# except torch: 2.13.0 is the newest version in ZeroGPU's supported list (checked 2026-12-23).
+torch==2.13.0
 transformers==5.27.1
 peft==0.22.0
 pydantic>=2.9

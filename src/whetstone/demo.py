@@ -278,7 +278,8 @@ def load_live_model(base_model: str, adapter: str, device: str | None = None) ->
     from whetstone.generate import load_model
 
     model, tokenizer = load_model(base_model, device or _device())
-    peft_model: Any = PeftModel.from_pretrained(model, adapter)
+    # Read the adapter file on CPU: ZeroGPU has no real CUDA device at startup.
+    peft_model: Any = PeftModel.from_pretrained(model, adapter, torch_device="cpu")
     peft_model.eval()
     return peft_model, tokenizer
 

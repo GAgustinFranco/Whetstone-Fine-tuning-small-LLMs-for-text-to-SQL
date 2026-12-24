@@ -15,9 +15,9 @@ Hub (RUNBOOK 3.5), and the base and fine-tuned model inside Quarry's agent (RUNB
 two reference runs copied from Quarry. **Main finding so far:** fine-tuning beats prompting when the
 model writes SQL directly, but the fine-tuned model does not work inside Quarry's agent: it rejected
 all 113 questions at the triage step and never wrote SQL
-([report, section 3](docs/REPORT.md#3-fine-tuning-vs-rag-vs-prompting-t14)). Sweeps, the demo Space
-and DPO are not run yet. Every number in this README and in
-[docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
+([report, section 3](docs/REPORT.md#3-fine-tuning-vs-rag-vs-prompting-t14)). Sweeps and DPO
+are not run yet, and the demo Space is built and tested locally but not deployed yet. Every
+number in this README and in [docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
 "not run yet". The full plan is in
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -133,12 +133,13 @@ Error analysis and checks (T11) are in docs/REPORT.md.
 - **Model card and weights:** [`GAgustinFranco/whetstone-sql-qwen05b`](https://huggingface.co/GAgustinFranco/whetstone-sql-qwen05b)
   holds the LoRA adapter, the GGUF files and the Modelfile. The card is generated from the result
   files by `whetstone.model_card` (RUNBOOK 3.5).
-- **Demo:** [Hugging Face Space](https://huggingface.co/spaces/GAgustinFranco/whetstone-sql-demo)
+- **Demo (not deployed yet):** a Gradio app for Hugging Face Spaces that
   shows base vs fine-tuned side by side. It uses precomputed examples from the evaluation files,
   so it works while the Space is asleep, plus live generation on ZeroGPU (RUNBOOK 3.7).
 
-Both links go live once the maintainer publishes the model (RUNBOOK 3.5) and deploys the Space
-(RUNBOOK 3.7). Build it and preview the precomputed tab locally (no model is loaded):
+The Space link will be added here once it is live. Free ZeroGPU hosting needs a Hugging Face account
+older than 30 days (RUNBOOK 3.7). Until then, build the demo and preview the precomputed tab locally
+(no model is loaded):
 
 ```bash
 uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --out outputs/space
