@@ -187,8 +187,7 @@ nothing else); every number comes from the metrics files, with its CI and the sa
 
 - [x] **UI-1 Design system and page structure**: theme, stylesheet, header, navigation, footer
 - [x] **UI-2 Results view**: metrics with 95% CIs and outcome counts as visuals
-- [ ] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts (also: long SQL is cut
-  off, dropdown text runs under its arrow at 375px, no deep link to a tab or example)
+- [x] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts, deep links
 - [ ] **UI-4 Live view**: form, loading, error, quota and disabled states
 - [ ] **UI-5 Motion**: restrained, interruptible, reduced-motion aware
 - [ ] **UI-6 Mobile, accessibility, layout shift**: final audit and README screenshots (also:
@@ -216,3 +215,6 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
   write such lists out.
 - Results (`results_html`): charts drawn inside tables, so every value is also text; interval plots
   on one 0-100% axis, outcome bars in `--ws-mark` with two squares (filled = that model was right).
+- Examples (`explorer_html`): native radio buttons grouped by outcome, switched by CSS with no server
+  call; example beside the list, or under its question below 860px. SQL wraps, never scrolls
+  (`sql_html`, reusable). Verdicts are words from `VERDICTS`. Links: `?example=ID`, `?view=live`.
