@@ -2,6 +2,8 @@
    Gradio theme (`demo_theme`); this file adds what a theme cannot express.
    Gradio also emits every rule prefixed with `.gradio-container ... .contain`, and inside @media
    only that copy: a selector that repeats `.gradio-container` matches nothing there.
+   It also splits on commas inside `:is(a, b)`, which raises specificity and breaks in @media:
+   write such lists out.
    Colour roles: --ws-base (straw) = base model, --ws-tuned (blue) = fine-tuned model, everywhere. */
 
 :root {
@@ -9,6 +11,7 @@
   --ws-tuned: #2858a6;
   --ws-sql-keyword: #6b4a9e;
   --ws-sql-value: #2f6b57;
+  --ws-mark: #66757d;
   --ws-width: 1120px;
   --ws-measure: 70ch;
   --ws-gap: 16px;
@@ -22,6 +25,7 @@
   --ws-tuned: #8bb1e8;
   --ws-sql-keyword: #c2a8ec;
   --ws-sql-value: #8cc9b0;
+  --ws-mark: #a3b0b6;
 }
 
 :root:has(.dark) {
@@ -62,31 +66,6 @@ h3 {
 
 .prose code {
   overflow-wrap: anywhere;
-}
-
-.prose table {
-  display: block;
-  overflow-x: auto;
-  padding: 0;
-  border: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.prose tr {
-  border: 0;
-  background: none;
-}
-
-.prose :is(th, td) {
-  padding: 12px 24px 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--border-color-primary);
-  white-space: nowrap;
-}
-
-.prose th {
-  color: var(--body-text-color-subdued);
-  font-weight: 400;
 }
 
 a:focus-visible,
@@ -243,6 +222,269 @@ button:focus-visible {
 
 .ws-views > .tab-wrapper button[role="tab"]:focus-visible {
   outline-offset: -2px;
+}
+
+/* --- results ---------------------------------------------------------------------------------
+   Charts drawn inside tables: the numbers stay text, the plot column is decoration for screen
+   readers. Colour is the model's; counts that belong to no single model use --ws-mark. */
+
+.ws-results,
+.ws-note {
+  color: var(--body-text-color);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ws-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--ws-section);
+}
+
+.ws-figure {
+  margin: 0;
+}
+
+.ws-figure h3 {
+  margin: 0;
+  color: var(--body-text-color);
+  font-size: 18px;
+}
+
+.ws-figure figcaption p {
+  margin: 4px 0 16px;
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-data,
+.ws-data tr {
+  margin: 0;
+  padding: 0;
+}
+
+.ws-data {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ws-data th,
+.ws-data td {
+  padding: 0;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ws-data thead {
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-data .ws-plot {
+  width: 100%;
+  padding-inline: 24px;
+}
+
+.ws-data .ws-value,
+.ws-data .ws-range {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-data td.ws-value {
+  font-weight: 700;
+}
+
+.ws-data .ws-range {
+  padding-left: 16px;
+}
+
+.ws-data .ws-group th {
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--border-color-primary);
+  color: var(--body-text-color-subdued);
+  white-space: normal;
+}
+
+.ws-group strong {
+  margin-right: 8px;
+  color: var(--body-text-color);
+}
+
+.ws-axis {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* The end labels are centred on their gridlines, like the middle one. */
+.ws-axis span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ws-scale {
+  position: relative;
+  height: 40px;
+  border-right: 1px solid var(--border-color-primary);
+  background: linear-gradient(to right, var(--border-color-primary) 1px, transparent 1px) 0 0 / 25%
+    100%;
+}
+
+.ws-is-base {
+  --ws-model: var(--ws-base);
+}
+
+.ws-is-tuned {
+  --ws-model: var(--ws-tuned);
+}
+
+.ws-scale i,
+.ws-track i,
+.ws-pair i {
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.ws-ci {
+  position: absolute;
+  top: 14px;
+  height: 12px;
+  border-inline: 2px solid var(--ws-model);
+  background: linear-gradient(var(--ws-model), var(--ws-model)) center / 100% 2px no-repeat;
+}
+
+.ws-dot {
+  position: absolute;
+  top: 12px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border: 2px solid var(--body-background-fill);
+  border-radius: 50%;
+  background: var(--ws-model);
+}
+
+.ws-outcomes th[scope="row"],
+.ws-outcomes td {
+  height: 48px;
+  border-top: 1px solid var(--border-color-primary);
+}
+
+.ws-pair {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 12px;
+}
+
+.ws-pair i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ws-model);
+}
+
+.ws-pair .ws-right {
+  background: var(--ws-model);
+}
+
+.ws-track {
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--border-color-primary);
+}
+
+.ws-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--ws-mark);
+}
+
+.ws-note {
+  max-width: var(--ws-measure);
+  margin: 24px 0 0;
+}
+
+.ws-files {
+  margin: 16px 0 0;
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-files div {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+}
+
+.ws-files dd {
+  margin: 0;
+}
+
+.ws-files code {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .ws-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Narrow: numbers beside the name, plot on its own line below (table roles are set in the HTML). */
+@media (max-width: 640px) {
+  .ws-data,
+  .ws-data thead,
+  .ws-data tbody,
+  .ws-data td,
+  .ws-data th {
+    display: block;
+  }
+
+  .ws-data tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+  }
+
+  .ws-data .ws-plot,
+  .ws-data .ws-group th {
+    grid-column: 1 / -1;
+  }
+
+  .ws-data .ws-plot {
+    order: 1;
+    width: auto;
+  }
+
+  .ws-intervals tbody tr:not(.ws-group) {
+    padding-top: 8px;
+  }
+
+  .ws-outcomes tbody tr {
+    padding-block: 8px 12px;
+    border-top: 1px solid var(--border-color-primary);
+  }
+
+  .ws-outcomes th[scope="row"],
+  .ws-outcomes td {
+    height: auto;
+    border-top: 0;
+  }
+
+  .ws-outcomes .ws-plot {
+    padding: 4px 0 0;
+  }
+
+  .ws-files div {
+    display: block;
+  }
+
+  .ws-files div + div {
+    margin-top: 8px;
+  }
 }
 
 /* --- SQL ------------------------------------------------------------------------------------- */
