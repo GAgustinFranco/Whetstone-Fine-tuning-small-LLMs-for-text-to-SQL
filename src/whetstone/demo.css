@@ -1,0 +1,301 @@
+/* Whetstone demo: tokens and page structure. Component colours, fonts and radii come from the
+   Gradio theme (`demo_theme`); this file adds what a theme cannot express.
+   Gradio also emits every rule prefixed with `.gradio-container ... .contain`, and inside @media
+   only that copy: a selector that repeats `.gradio-container` matches nothing there.
+   Colour roles: --ws-base (straw) = base model, --ws-tuned (blue) = fine-tuned model, everywhere. */
+
+:root {
+  --ws-base: #8a6116;
+  --ws-tuned: #2858a6;
+  --ws-sql-keyword: #6b4a9e;
+  --ws-sql-value: #2f6b57;
+  --ws-width: 1120px;
+  --ws-measure: 70ch;
+  --ws-gap: 16px;
+  --ws-section: 40px;
+  --ws-display: "Chakra Petch", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --ws-base: #d9ae5f;
+  --ws-tuned: #8bb1e8;
+  --ws-sql-keyword: #c2a8ec;
+  --ws-sql-value: #8cc9b0;
+}
+
+:root:has(.dark) {
+  color-scheme: dark;
+}
+
+/* --- page ------------------------------------------------------------------------------------ */
+
+.gradio-container .main.app {
+  max-width: var(--ws-width);
+  margin-inline: auto;
+  padding: 24px clamp(16px, 4vw, 40px) 32px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ws-display);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.prose h2 {
+  margin: 16px 0 0;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.ws-section {
+  margin-top: calc(var(--ws-section) - var(--ws-gap));
+}
+
+.prose p {
+  max-width: var(--ws-measure);
+  line-height: 1.55;
+}
+
+.prose code {
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose tr {
+  border: 0;
+  background: none;
+}
+
+.prose :is(th, td) {
+  padding: 12px 24px 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-color-primary);
+  white-space: nowrap;
+}
+
+.prose th {
+  color: var(--body-text-color-subdued);
+  font-weight: 400;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ws-tuned);
+  outline-offset: 2px;
+}
+
+:is(a, button) {
+  touch-action: manipulation;
+}
+
+/* --- header ---------------------------------------------------------------------------------- */
+
+.ws-header,
+.ws-footer {
+  color: var(--body-text-color);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ws-frame .html-container {
+  padding: 0;
+}
+
+.ws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+
+.ws-name {
+  margin: 0;
+  font-family: var(--ws-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ws-links {
+  display: flex;
+  gap: 24px;
+}
+
+.ws-header a,
+.ws-footer a {
+  color: var(--link-text-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ws-header a:hover,
+.ws-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.ws-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ws-header h1 {
+  max-width: 28ch;
+  margin: 32px 0 16px;
+  color: var(--body-text-color);
+  font-size: clamp(32px, 5.2vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.ws-lede {
+  max-width: var(--ws-measure);
+  margin: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* The signature: a blade seen side-on, blunt at the base model and ground to an edge at the
+   fine-tuned one. It is also the colour key for the rest of the page. */
+.ws-edge {
+  display: flex;
+  height: 16px;
+  margin-top: 32px;
+  clip-path: polygon(0 0, 100% calc(100% - 1px), 100% 100%, 0 100%);
+}
+
+.ws-edge span {
+  flex: 1;
+  background: var(--ws-base);
+}
+
+.ws-edge span + span {
+  background: var(--ws-tuned);
+}
+
+.ws-key {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-key li {
+  margin: 0;
+  color: var(--ws-base);
+  font-weight: 600;
+}
+
+.ws-key li + li {
+  color: var(--ws-tuned);
+  text-align: right;
+}
+
+/* --- view navigation (gr.Tabs) --------------------------------------------------------------- */
+
+.ws-views {
+  margin-top: 16px;
+}
+
+.ws-views > .tab-wrapper {
+  height: auto;
+  padding: 0;
+}
+
+.ws-views > .tab-wrapper .tab-container[role="tablist"] {
+  height: auto;
+  gap: 24px;
+}
+
+.ws-views > .tab-wrapper button[role="tab"] {
+  height: auto;
+  min-height: 48px;
+  padding: 0;
+  color: var(--body-text-color-subdued);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ws-views > .tab-wrapper button[role="tab"]:hover,
+.ws-views > .tab-wrapper button[role="tab"].selected {
+  background: none;
+  color: var(--body-text-color);
+}
+
+.ws-views > .tab-wrapper button[role="tab"].selected::after {
+  height: 3px;
+  background: var(--body-text-color);
+}
+
+.ws-views > .tab-wrapper button[role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- SQL ------------------------------------------------------------------------------------- */
+
+.prose pre .token:is(.keyword, .boolean) {
+  color: var(--ws-sql-keyword);
+}
+
+.prose pre .token:is(.number, .string) {
+  color: var(--ws-sql-value);
+}
+
+.prose pre .token:is(.function, .operator, .punctuation) {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .row:has(> .ws-base) {
+    flex-direction: column;
+  }
+}
+
+/* gr.Code hardcodes its token colours in generated class names: too pale on white (about 1.6:1) and
+   with orange or blue keywords that read as a model's colour. Shift them as a group instead, which
+   turns the keywords violet like --ws-sql-keyword. */
+:root:not(.dark) body:not(.dark) .cm-line {
+  filter: brightness(0.5) saturate(1.6) hue-rotate(50deg);
+}
+
+.dark .cm-line {
+  filter: saturate(0.6) hue-rotate(235deg);
+}
+
+.ws-base,
+.ws-tuned {
+  border-top: 3px solid var(--ws-base);
+}
+
+.ws-tuned {
+  border-top-color: var(--ws-tuned);
+}
+
+/* --- footer ---------------------------------------------------------------------------------- */
+
+.ws-footer {
+  margin-top: var(--ws-section);
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color-primary);
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-footer p {
+  max-width: var(--ws-measure);
+  margin: 0 0 8px;
+}

@@ -18,9 +18,9 @@ short_description: Base vs LoRA fine-tuned Qwen 0.5B for text-to-SQL
 Side-by-side demo of `Qwen/Qwen2.5-Coder-0.5B-Instruct` zero-shot and the same model with
 Whetstone's LoRA adapter (see the model card for method, data, licenses and full results).
 
-- **Precomputed examples**: predictions and metrics copied from the project's evaluation files
+- **Results and examples**: predictions and metrics copied from the project's evaluation files
   (`examples.json`), so this tab works even when live generation is slow or out of quota.
-- **Live**: both models answer your question (one copy of the weights; the adapter is switched
+- **Try it live**: both models answer your question (one copy of the weights; the adapter is switched
   off for the base model). Runs on ZeroGPU, with a small daily GPU quota per visitor.
 
 Licenses: base model Apache-2.0; adapter CC BY-SA 4.0 (trained on Spider, CC BY-SA 4.0);

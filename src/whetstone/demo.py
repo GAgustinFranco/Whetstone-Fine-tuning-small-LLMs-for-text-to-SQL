@@ -8,20 +8,21 @@ Usage::
     # 2. Run it locally (CPU is fine for 0.5B), or upload outputs/space to a Space (RUNBOOK 3.7).
     uv run python -m whetstone.demo serve --examples outputs/space/examples.json [--no-live]
 
-The "Precomputed examples" tab only shows predictions and metrics read from ``whetstone.evaluate``
+The "Results and examples" tab only shows predictions and metrics read from ``whetstone.evaluate``
 files (base zero-shot vs fine-tuned run, same eval set), so it works when the Space is asleep or
 the live model is slow. Examples are a seeded sample of each outcome (both right, only fine-tuned
 right, only base right, both wrong), shown next to the real counts of every outcome: no
-cherry-picking. The "Live" tab loads the base model once with the LoRA adapter on top and gets
-the base model's reply by disabling the adapter, so both columns share one copy of the weights.
+cherry-picking. The "Try it live" tab loads the base model once with the LoRA adapter on top and
+gets the base model's reply by disabling the adapter, so both columns share one copy of the weights.
 
 On a ZeroGPU Space the ``spaces`` package (preinstalled there) gives the GPU per call; elsewhere
 the decorator is a no-op and generation runs on CPU or a local GPU. Only ``whetstone.prompt`` and
 ``whetstone.generate`` are needed at runtime (build-time imports are local to ``build``), so the
-Space bundles four small modules and no database driver.
+Space bundles four small modules, one stylesheet and no database driver.
 """
 
 import argparse
+import html
 import json
 import os
 import random
@@ -46,8 +47,16 @@ OUTCOME_LABELS = {
 }
 SPACE_TEMPLATE = Path(__file__).resolve().parents[2] / "space"
 SPACE_FILES = ("app.py", "requirements.txt", "README.md")
-RUNTIME_MODULES = ("__init__.py", "prompt.py", "generate.py", "demo.py")
+RUNTIME_MODULES = ("__init__.py", "prompt.py", "generate.py", "demo.py", "demo.css")
 LIVE_MAX_NEW_TOKENS = 192
+GITHUB = "https://github.com/GAgustinFranco"
+REPO_URL = f"{GITHUB}/Whetstone-Fine-tuning-small-LLMs-for-text-to-SQL"
+CSS_FILE = Path(__file__).with_name("demo.css")
+HEAD = """
+<meta name="theme-color" content="#eff2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182025" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+"""
 
 
 class DemoSettings(BaseModel):
@@ -295,6 +304,119 @@ def compare_live(
     return extract_sql(base), extract_sql(tuned)
 
 
+# --- look and page frame (tokens documented in docs/ROADMAP.md, "Demo UI") ------------------------
+
+
+def demo_theme() -> Any:
+    """Slate neutrals and the temper colours of steel.
+
+    Gradio 6.34 bundles some fonts without Latin letters (Chakra Petch, IBM Plex at 600), so body
+    and code use the complete 400/700 files. The heading font needs weight 700: it is not bundled,
+    so it comes from Google Fonts (any bundled weight would be swapped for the broken file).
+    """
+    from gradio import themes
+    from gradio.themes.utils import colors, fonts, sizes
+
+    slate = colors.Color(
+        "#f7f9f9", "#eff2f3", "#d3dadd", "#b3bec3", "#a3b0b6", "#66757d",
+        "#4f5d65", "#37444b", "#212b31", "#182025", "#131a1e", name="slate",
+    )  # fmt: skip
+    blue = colors.Color(
+        "#edf3fc", "#d9e6f8", "#b5cef1", "#8bb1e8", "#5c8fda", "#3a70c4",
+        "#2858a6", "#214785", "#1d3a6a", "#1a3157", "#111f38", name="temper_blue",
+    )  # fmt: skip
+    sans = fonts.LocalFont("IBM Plex Sans", weights=(400, 700))
+    # Listed last only so Gradio loads it; demo.css uses it for headings.
+    display = fonts.GoogleFont("Chakra Petch", weights=(700,))
+    return themes.Base(
+        primary_hue=blue,
+        secondary_hue=blue,
+        neutral_hue=slate,
+        radius_size=sizes.radius_sm,
+        text_size=sizes.text_lg,
+        font=(sans, "ui-sans-serif", "system-ui", "sans-serif", display),
+        font_mono=(
+            fonts.LocalFont("IBM Plex Mono", weights=(400, 700)),
+            "ui-monospace",
+            "monospace",
+        ),
+    ).set(
+        body_background_fill="*neutral_100",
+        body_background_fill_dark="*neutral_900",
+        body_text_color="#1b2328",
+        body_text_color_dark="#e7ebed",
+        body_text_color_subdued="*neutral_600",
+        body_text_color_subdued_dark="*neutral_400",
+        background_fill_primary="#ffffff",
+        background_fill_primary_dark="*neutral_800",
+        background_fill_secondary="*neutral_50",
+        background_fill_secondary_dark="*neutral_950",
+        border_color_primary="*neutral_200",
+        border_color_primary_dark="*neutral_700",
+        block_background_fill="#ffffff",
+        block_background_fill_dark="*neutral_800",
+        block_border_width="1px",
+        block_shadow="none",
+        code_background_fill="#ffffff",
+        code_background_fill_dark="*neutral_950",
+        input_border_color="#7e8c93",
+        input_border_color_dark="*neutral_500",
+        link_text_color="*primary_600",
+        link_text_color_dark="*primary_300",
+        button_primary_background_fill="*primary_600",
+        button_primary_background_fill_hover="*primary_700",
+        button_primary_background_fill_dark="*primary_300",
+        button_primary_background_fill_hover_dark="*primary_200",
+        button_primary_text_color="#ffffff",
+        button_primary_text_color_dark="*neutral_950",
+    )
+
+
+def launch_options() -> dict[str, Any]:
+    """Look of the app; Gradio 6 takes it in ``launch``: shared by the CLI and the Space."""
+    return {
+        "theme": demo_theme(),
+        "css_paths": CSS_FILE,
+        "head": HEAD,
+        "footer_links": ["gradio", "settings"],
+    }
+
+
+def _link(url: str, text: str) -> str:
+    return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
+
+
+def header_html(adapter: str | None) -> str:
+    """What is compared, in one sentence, plus the colour key used by every view."""
+    links = [_link(REPO_URL, "Code and report")]
+    if adapter:
+        links.append(_link(f"https://huggingface.co/{adapter}", "Model card"))
+    return (
+        '<header class="ws-header" lang="en">'
+        '<div class="ws-bar"><p class="ws-name" translate="no">Whetstone</p>'
+        f'<nav class="ws-links" aria-label="Project links">{"".join(links)}</nav></div>'
+        "<h1>What fine-tuning changes in a small text-to-SQL model</h1>"
+        f'<p class="ws-lede"><span translate="no">{BASE_MODEL}</span> answers the same questions '
+        "twice, as released and with "
+        "Whetstone&rsquo;s LoRA adapter, using the same prompt and greedy decoding.</p>"
+        '<div class="ws-edge" aria-hidden="true"><span></span><span></span></div>'
+        '<ul class="ws-key" aria-label="Colour key"><li>Base model</li>'
+        "<li>Fine-tuned model</li></ul></header>"
+    )
+
+
+def footer_html() -> str:
+    assay = _link(f"{GITHUB}/Assay-Evaluation-and-regression-testing-for-LLM-apps", "Assay")
+    quarry = _link(f"{GITHUB}/Quarry-Safe-text-to-SQL-analytics-agent", "Quarry")
+    return (
+        '<footer class="ws-footer" lang="en">'
+        f"<p>Part of a portfolio: {assay} measures LLM apps, {quarry} answers questions with SQL, "
+        "and Whetstone fine-tunes the model.</p>"
+        "<p>Demo, adapter and adapted examples: CC BY-SA 4.0. Base model: Apache-2.0.</p>"
+        "</footer>"
+    )
+
+
 # --- app -----------------------------------------------------------------------------------------
 
 
@@ -317,36 +439,51 @@ def build_app(
         return compare_live(live[0], live[1], schema, question, max_new_tokens)
 
     with gr.Blocks(title="Whetstone: base vs fine-tuned text-to-SQL") as app:
-        gr.Markdown(
-            "# Whetstone: base vs fine-tuned text-to-SQL\n"
-            f"`{BASE_MODEL}` zero-shot vs the same model with Whetstone's LoRA adapter, same "
-            "prompt, greedy decoding. Code, method and full results: see the model card."
+        gr.HTML(
+            header_html((data or {}).get("adapter")),
+            apply_default_css=False,
+            elem_classes="ws-frame",
         )
-        with gr.Tab("Precomputed examples"):
-            gr.Markdown(metrics_markdown(data))
-            pick = gr.Dropdown(choices, label="Example", value=choices[0] if choices else None)
-            first = show_example(data, choices[0] if choices else None)
-            head = gr.Markdown(first[0])
-            with gr.Row():
-                base_sql = gr.Code(first[1], language="sql", label="Base model")
-                tuned_sql = gr.Code(first[2], language="sql", label="Fine-tuned model")
-            verdict = gr.Markdown(first[3])
-            pick.change(lambda c: show_example(data, c), pick, [head, base_sql, tuned_sql, verdict])
-        with gr.Tab("Live"):
-            if live is None:
-                gr.Markdown("_Live generation is not enabled in this instance._")
-            gr.Markdown(
-                "Both models answer the same prompt. On a free ZeroGPU Space each visitor has a "
-                "small daily GPU quota and the first call can be slow (cold start)."
-            )
-            schema_value = next(iter(data["schemas"].values()), "") if data else ""
-            schema_box = gr.Textbox(schema_value, lines=10, label="Schema (CREATE TABLE ...)")
-            question_box = gr.Textbox(label="Question")
-            go = gr.Button("Generate with both models", interactive=live is not None)
-            with gr.Row():
-                live_base = gr.Code(language="sql", label="Base model")
-                live_tuned = gr.Code(language="sql", label="Fine-tuned model")
-            go.click(run_live, [schema_box, question_box], [live_base, live_tuned])
+        with gr.Tabs(elem_classes="ws-views"):
+            with gr.Tab("Results and examples", id="examples"):
+                gr.Markdown("## Results on the evaluation set")
+                gr.Markdown(metrics_markdown(data))
+                gr.Markdown("## Compare one question", elem_classes="ws-section")
+                pick = gr.Dropdown(choices, label="Example", value=choices[0] if choices else None)
+                first = show_example(data, choices[0] if choices else None)
+                head = gr.Markdown(first[0])
+                with gr.Row():
+                    base_sql = gr.Code(
+                        first[1], language="sql", label="Base model", elem_classes="ws-base"
+                    )
+                    tuned_sql = gr.Code(
+                        first[2], language="sql", label="Fine-tuned model", elem_classes="ws-tuned"
+                    )
+                verdict = gr.Markdown(first[3])
+                pick.change(
+                    lambda c: show_example(data, c), pick, [head, base_sql, tuned_sql, verdict]
+                )
+            with gr.Tab("Try it live", id="live"):
+                gr.Markdown("## Ask both models")
+                if live is None:
+                    gr.Markdown("_Live generation is not enabled in this instance._")
+                gr.Markdown(
+                    "Both models answer the same prompt. On a free ZeroGPU Space each visitor has "
+                    "a small daily GPU quota and the first call can be slow (cold start)."
+                )
+                schema_value = next(iter(data["schemas"].values()), "") if data else ""
+                schema_box = gr.Textbox(schema_value, lines=10, label="Schema (CREATE TABLE …)")
+                question_box = gr.Textbox(label="Question")
+                go = gr.Button(
+                    "Generate with both models", variant="primary", interactive=live is not None
+                )
+                with gr.Row():
+                    live_base = gr.Code(language="sql", label="Base model", elem_classes="ws-base")
+                    live_tuned = gr.Code(
+                        language="sql", label="Fine-tuned model", elem_classes="ws-tuned"
+                    )
+                go.click(run_live, [schema_box, question_box], [live_base, live_tuned])
+        gr.HTML(footer_html(), apply_default_css=False, elem_classes="ws-frame")
     return app
 
 
@@ -402,7 +539,9 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.command == "serve":
-        serve(args.examples, args.adapter, args.base_model, not args.no_live).launch()
+        serve(args.examples, args.adapter, args.base_model, not args.no_live).launch(
+            **launch_options()
+        )
         return
     needed = [args.eval_file, args.base_result, args.finetuned_result]
     missing = [p.as_posix() for p in needed if not p.is_file()]
