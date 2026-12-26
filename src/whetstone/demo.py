@@ -58,10 +58,20 @@ SCHEMA_LIMIT = 20_000
 GITHUB = "https://github.com/GAgustinFranco"
 REPO_URL = f"{GITHUB}/Whetstone-Fine-tuning-small-LLMs-for-text-to-SQL"
 CSS_FILE = Path(__file__).with_name("demo.css")
+# Fonts start loading here, before the components that use them, so text does not change font (and
+# size) on screen. The heading font is not in the theme because Gradio would wait for Google Fonts
+# before it draws anything; the other files are bundled with Gradio.
 HEAD = """
 <meta name="theme-color" content="#eff2f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#182025" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+  href="static/fonts/IBMPlexSans/IBMPlexSans-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+  href="static/fonts/IBMPlexSans/IBMPlexSans-Bold.woff2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap"
+  onload="document.fonts.load('700 1em Chakra Petch')">
 """
 
 
@@ -340,9 +350,27 @@ _SQL_KEYWORD = re.compile(
     "OFFSET|ON|OR|ORDER|OUTER|OVER|PARTITION|RIGHT|SELECT|THEN|TRUE|UNION|USING|WHEN|WHERE|WITH",
     re.IGNORECASE,
 )
-# What HTML cannot do. Both views: copy a query. Explorer: open the example named in the URL, and
-# keep the tapped question on screen when an open one above it closes (narrow layout). Live view: go
-# to the examples tab without a page load, which would lose what was typed.
+# What HTML cannot do. Page: ``?view=live`` opens the second tab; Gradio sets the page language from
+# the browser, but only its own footer is translated. Both views: copy a query. Explorer: open the
+# example named in the URL, and keep the tapped question on screen when an open one above it closes
+# (narrow layout). Live view: go to the examples tab without a page load, which would lose what was
+# typed; tell screen readers when the models start and finish; mark invalid fields (Gradio only
+# colours them) and focus the first one.
+OPEN_VIEW_JS = """
+() => new URLSearchParams(location.search).get('view') === 'live'
+  ? { __type__: 'update', selected: 'live' } : { __type__: 'update' }
+"""
+PAGE_JS = """
+const root = document.documentElement;
+const keepEnglish = () => {
+  document.querySelector('footer:not(.ws-footer)')?.setAttribute('lang', root.lang);
+  root.lang = 'en';
+  observer.takeRecords();
+};
+const observer = new MutationObserver(keepEnglish);
+observer.observe(root, { attributeFilter: ['lang'] });
+keepEnglish();
+"""
 COPY_JS = """
 element.addEventListener('click', async (e) => {
   const button = e.target.closest('.ws-copy');
@@ -366,6 +394,26 @@ element.addEventListener('click', (e) => {{
   tab.click();
   tab.focus();
 }});
+const live = element.closest('.ws-live');
+if (live) {{
+  const status = document.createElement('p');
+  status.className = 'ws-hidden';
+  status.setAttribute('role', 'status');
+  element.after(status);
+  const invalid = 'validation-error';
+  new MutationObserver((changes) => {{
+    const text = element.querySelector('[data-status]')?.dataset.status ?? '';
+    if (status.textContent !== text) status.textContent = text;
+    const fields = [...live.querySelectorAll('textarea')];
+    fields.forEach((f) => f.setAttribute('aria-invalid', f.classList.contains(invalid)));
+    const isNew = (f) =>
+      f.classList.contains(invalid) &&
+      changes.some((c) => c.target === f && !c.oldValue?.includes(invalid));
+    fields.find(isNew)?.focus();
+  }}).observe(live, {{
+    subtree: true, childList: true, attributeFilter: ['class'], attributeOldValue: true,
+  }});
+}}
 """
 EXPLORER_JS = f"""{COPY_JS}
 const wanted = new URLSearchParams(location.search).get('example');
@@ -615,14 +663,17 @@ def live_html(question: str = "", answers: tuple[str, str] | None = None) -> str
         panels = [_panel_html(*m, "", "", text) for m in LIVE_MODELS]
     title = html.escape(question.strip()) or "Answers"
     waiting = question and not answers
+    status = "The models are writing SQL." if waiting else ""  # read out by LIVE_JS
+    if answers:
+        status = "Both answers are ready."
     note = (
         "Calls run one at a time, and the first one can take longer while the GPU starts."
         if waiting
         else "Live answers are not scored: the SQL is not run or compared with a gold query."
     )
     return (
-        f'<article class="ws-answers{" ws-waiting" if waiting else ""}" lang="en">'
-        f'<h3 dir="auto">{title}</h3>'
+        f'<article class="ws-answers{" ws-waiting" if waiting else ""}" data-status="{status}" '
+        f'lang="en"><h3 dir="auto">{title}</h3>'
         f"<p>{note}</p>{''.join(panels)}</article>"
     )
 
@@ -678,8 +729,7 @@ def demo_theme() -> Any:
     """Slate neutrals and the temper colours of steel.
 
     Gradio 6.34 bundles some fonts without Latin letters (Chakra Petch, IBM Plex at 600), so body
-    and code use the complete 400/700 files. The heading font needs weight 700: it is not bundled,
-    so it comes from Google Fonts (any bundled weight would be swapped for the broken file).
+    and code use the complete 400/700 files. The heading font comes from Google Fonts (see HEAD).
     """
     from gradio import themes
     from gradio.themes.utils import colors, fonts, sizes
@@ -693,15 +743,13 @@ def demo_theme() -> Any:
         "#2858a6", "#214785", "#1d3a6a", "#1a3157", "#111f38", name="temper_blue",
     )  # fmt: skip
     sans = fonts.LocalFont("IBM Plex Sans", weights=(400, 700))
-    # Listed last only so Gradio loads it; demo.css uses it for headings.
-    display = fonts.GoogleFont("Chakra Petch", weights=(700,))
     return themes.Base(
         primary_hue=blue,
         secondary_hue=blue,
         neutral_hue=slate,
         radius_size=sizes.radius_sm,
         text_size=sizes.text_lg,
-        font=(sans, "ui-sans-serif", "system-ui", "sans-serif", display),
+        font=(sans, "ui-sans-serif", "system-ui", "sans-serif"),
         font_mono=(
             fonts.LocalFont("IBM Plex Mono", weights=(400, 700)),
             "ui-monospace",
@@ -800,11 +848,6 @@ def build_app(
     """The Gradio Blocks app; ``live`` is a loaded (model, tokenizer) or None for examples only."""
     import gradio as gr
 
-    def open_view(request: gr.Request) -> Any:
-        """``?view=live`` links straight to the second tab (``?example=ID`` is in EXPLORER_JS)."""
-        live_link = request.query_params.get("view") == "live"
-        return gr.Tabs(selected="live") if live_link else gr.skip()
-
     @_gpu  # also when live is None: a ZeroGPU Space must declare at least one GPU function
     def ask(schema: str, question: str) -> tuple[str, str]:
         assert live is not None
@@ -832,34 +875,40 @@ def build_app(
             header_html((data or {}).get("adapter")),
             apply_default_css=False,
             elem_classes="ws-frame",
+            js_on_load=PAGE_JS,
         )
         with gr.Tabs(elem_classes="ws-views") as views:
             with gr.Tab("Results and examples", id="examples"):
-                gr.Markdown("## Results on the evaluation set")
-                gr.HTML(results_html(data), apply_default_css=False, elem_classes="ws-frame")
+                # Headings share a block with their content: gr.Markdown loads later and moves it.
+                gr.HTML(
+                    f"<h2>Results on the evaluation set</h2>{results_html(data)}",
+                    apply_default_css=False,
+                    elem_classes="ws-frame",
+                )
                 if data is not None:
-                    gr.Markdown("## Compare one question", elem_classes="ws-section")
                     gr.HTML(
-                        explorer_html(data),
+                        f"<h2>Compare one question</h2>{explorer_html(data)}",
                         apply_default_css=False,
-                        elem_classes="ws-frame",
+                        elem_classes=["ws-frame", "ws-section"],
                         js_on_load=EXPLORER_JS,
                     )
             with gr.Tab("Try it live", id="live"):
-                gr.Markdown("## Ask both models")
                 if live is None:
                     gr.HTML(
-                        live_off_html(has_examples),
+                        f"<h2>Ask both models</h2>{live_off_html(has_examples)}",
                         apply_default_css=False,
                         elem_classes="ws-frame",
                         js_on_load=LIVE_JS,
                     )
                 else:
-                    gr.Markdown(
+                    gr.HTML(
+                        '<h2>Ask both models</h2><p class="ws-note">'
                         "Write a question and compare the SQL that each model writes for the same "
                         f"prompt, up to {max_new_tokens} tokens each. The hosted demo uses a free "
                         "shared GPU: the first answer can take a while, and each visitor has a "
-                        "daily quota."
+                        "daily quota.</p>",
+                        apply_default_css=False,
+                        elem_classes="ws-frame",
                     )
                     with gr.Row(elem_classes="ws-live"):
                         with gr.Column():
@@ -903,7 +952,7 @@ def build_app(
                         show_progress_on=answers,
                     )
         gr.HTML(footer_html(), apply_default_css=False, elem_classes="ws-frame")
-        app.load(open_view, None, views, queue=False, show_progress="hidden")
+        app.load(None, None, views, js=OPEN_VIEW_JS)
     return app
 
 

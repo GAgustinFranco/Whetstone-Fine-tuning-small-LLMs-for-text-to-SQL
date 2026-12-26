@@ -242,3 +242,10 @@ interview question with a short answer.
 - Trade-off: no fade on arriving answers: it would replay each time the tab is reopened and delay reading.
 - Q: What should `prefers-reduced-motion` do to a loading sign? A: Remove the movement, not the
   information: here a stroke that travels becomes an edge that fades in place.
+
+## Demo UI — mobile, accessibility and layout shift (UI-6)
+- Concepts: measure layout shift on a slow, cold load, then watch the film (the API also counts shifts
+  nobody sees); a live region must exist before its text changes, or screen readers stay silent.
+- Trade-off: the page shows only the loading sign until its content is there, instead of drawing in pieces.
+- Q: How do you stop a web font from moving the page? A: Preload it, and give the fallback the same
+  metrics (`size-adjust`, `ascent-override`) computed from the font files, so a late swap changes nothing.

@@ -6,6 +6,18 @@
    write such lists out.
    Colour roles: --ws-base (straw) = base model, --ws-tuned (blue) = fine-tuned model, everywhere. */
 
+/* Takes the place of the heading font until it loads, with the same width and height: the numbers are
+   Chakra Petch 700 divided by IBM Plex Sans 700, from the font files. */
+@font-face {
+  font-family: "Chakra Petch Fallback";
+  font-weight: 700;
+  src: url("static/fonts/IBMPlexSans/IBMPlexSans-Bold.woff2") format("woff2");
+  size-adjust: 102.1%;
+  ascent-override: 97.2%;
+  descent-override: 30.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ws-base: #8a6116;
   --ws-tuned: #2858a6;
@@ -18,7 +30,7 @@
   --ws-gap: 16px;
   --ws-section: 40px;
   --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ws-display: "Chakra Petch", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --ws-display: "Chakra Petch", "Chakra Petch Fallback", ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -57,8 +69,16 @@ h3 {
   text-wrap: balance;
 }
 
-.prose h2 {
-  margin: 16px 0 0;
+/* Gradio draws the page in pieces under its loading sign: tabs, then footers, then the header, which
+   pushed tabs that could already be clicked. Only the sign shows until the view has its content. */
+.main:not(:has(.ws-views .ws-frame)) .contain,
+.main:not(:has(.ws-views .ws-frame)) footer {
+  visibility: hidden;
+}
+
+.ws-frame h2 {
+  margin: 16px 0;
+  color: var(--body-text-color);
   font-size: 24px;
   line-height: 32px;
 }
@@ -76,6 +96,10 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.ws-frame h2 + .ws-note {
+  margin-top: 0;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--ws-tuned);
@@ -84,6 +108,17 @@ button:focus-visible {
 
 :is(a, button) {
   touch-action: manipulation;
+}
+
+/* Controls that answer a tap themselves need no grey flash, and a long press must not select them. */
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ws-pick {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* --- header ---------------------------------------------------------------------------------- */
@@ -127,9 +162,14 @@ button:focus-visible {
   text-underline-offset: 3px;
 }
 
-.ws-header a:hover,
-.ws-footer a:hover {
-  text-decoration-thickness: 2px;
+/* Hover styles only where there is a pointer: on touch they stay on after the tap. */
+@media (hover: hover) {
+  .ws-header a:hover,
+  .ws-footer a:hover,
+  .ws-example a:hover,
+  .ws-to-examples:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .ws-links a {
@@ -802,7 +842,7 @@ button:focus-visible {
 }
 
 .ws-live textarea:focus-visible {
-  outline: 2px solid var(--ws-tuned);
+  outline: 2px solid var(--ws-tuned) !important; /* Gradio: outline: none !important */
   outline-offset: 0;
 }
 
@@ -817,6 +857,19 @@ button:focus-visible {
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.6;
+}
+
+/* Under 16px, iOS zooms the page into the field. */
+@media (pointer: coarse) {
+  .ws-schema textarea {
+    font-size: 16px;
+  }
+}
+
+@media (hover: none) {
+  .ws-live button.primary:hover {
+    background: var(--button-primary-background-fill);
+  }
 }
 
 /* The answers show their own waiting state; Gradio's overlay would only flash over it. */
@@ -962,4 +1015,30 @@ button:focus-visible {
 .ws-footer p {
   max-width: var(--ws-measure);
   margin: 0 0 8px;
+}
+
+/* --- forced colours (Windows high contrast) --------------------------------------------------
+   Backgrounds and border colours are replaced, so what was only a colour needs a system one. */
+
+@media (forced-colors: active) {
+  .ws-edge span,
+  .ws-waiting .ws-panel::before {
+    forced-color-adjust: none;
+  }
+
+  .ws-pick {
+    border-left-color: Canvas;
+  }
+
+  .ws-pick:has(:checked) {
+    border-left-color: Highlight;
+  }
+
+  .ws-views > .tab-wrapper button[role="tab"].selected::after {
+    background: Highlight;
+  }
+
+  .ws-track {
+    outline: 1px solid CanvasText;
+  }
 }
