@@ -280,14 +280,97 @@ def test_build_app_with_and_without_examples(files: tuple[Path, Path, Path]) -> 
     assert isinstance(demo.build_app(data | {"examples": []}), gr.Blocks)
 
 
+def test_live_problems_name_the_field_and_the_fix() -> None:
+    assert demo.live_problems("How many?", SCHEMA) == (None, None)
+    assert demo.live_problems("How many?", "create temporary\ntable t (a int)") == (None, None)
+    ask, fix = demo.live_problems(" \n", "")
+    assert ask and fix and "question" in ask and "CREATE TABLE" in fix
+    ask, fix = demo.live_problems("x" * (demo.QUESTION_LIMIT + 1), SCHEMA * 1000)
+    assert ask and fix and "1,001" in ask and f"{len(SCHEMA) * 1000:,}" in fix
+    assert "CREATE TABLE" in (demo.live_problems("How many?", "singer(name, age)")[1] or "")
+
+
+def test_live_answers_have_no_verdict_and_worst_cases() -> None:
+    frames = [
+        demo.live_html(),
+        demo.live_html("<b>Q"),
+        demo.live_html("<b>Q", ("", "SELECT 1")),
+        demo.live_html("Q", ("I'm sorry, <script>x", "-- note\n(SELECT 1) UNION SELECT 2")),
+    ]
+    for page in frames:  # always the same two panels, so the page does not jump
+        assert page.count("<section") == 2 and "ws-verdict" not in page and "ws-pair" not in page
+        assert "<b>" not in page and "<script" not in page
+    assert "Writing SQL" in frames[1] and "ws-copy" not in frames[1]
+    empty, answered = re.findall(r"<section.*?</section>", frames[2])
+    assert "returned no SQL" in empty and "ws-copy" not in empty and "SELECT" in answered
+    prose, sql = re.findall(r"<section.*?</section>", frames[3])
+    assert "does not start like a SQL query" in prose and "ws-sql-keyword" not in prose
+    assert "does not start" not in sql and "ws-sql-keyword" in sql
+    assert "not scored" in frames[2]
+
+
+def _zerogpu(name: str, message: str) -> Exception:
+    """Same class names as spaces/zero/errors.py (that package only runs on the Hub)."""
+    client = type("ZeroGPUClientError", (Exception,), {})
+    error: Exception = type(name, (client,), {})(message)
+    return error
+
+
+def test_live_errors_say_what_to_do_next() -> None:
+    quota = _zerogpu("ZeroGPUQuotaExceeded", "(60s requested vs. 2s left). Try again in 5:12:33")
+    page = demo.live_error_html(quota)
+    assert "quota" in page and "resets in 5:12:33 (h:mm:ss)" in page and 'role="alert"' in page
+    assert "ws-to-examples" in page
+    assert "ws-to-examples" not in demo.live_error_html(quota, has_examples=False)
+    assert "resets" not in demo.live_error_html(_zerogpu("ZeroGPUQuotaExceeded", "limit"))
+    assert "No GPU is free" in demo.live_error_html(_zerogpu("ZeroGPUQueueTimeout", "60s"))
+    task = RuntimeError("task failed")
+    task.exception = type("OutOfMemoryError", (RuntimeError,), {})("CUDA")  # type: ignore[attr-defined]
+    assert "does not fit in GPU memory" in demo.live_error_html(task)
+    unknown = demo.live_error_html(ValueError("secret /home/path"))
+    assert "Try again" in unknown and "secret" not in unknown
+
+
+def test_live_steps_always_leave_the_waiting_state() -> None:
+    def fail(schema: str, question: str) -> tuple[str, str]:
+        raise RuntimeError("synthetic failure")
+
+    for ask, text in ((lambda s, q: ("SELECT 1", s + q), "SELECT"), (fail, "could not answer")):
+        waiting, done = demo.live_steps(ask, "Q", "S", True)
+        assert "Writing SQL" in waiting[0] and waiting[1] == demo.RUNNING_LABEL
+        assert text in _text(done[0]) and done[1] == demo.RUN_LABEL
+
+
+def test_live_app_checks_the_form_before_calling_the_model(
+    files: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The wired app with a stubbed ``compare_live``: no model, and no number or answer is real."""
+    calls = []
+
+    def stub(model: Any, tokenizer: Any, schema: str, question: str, n: int) -> tuple[str, str]:
+        calls.append((schema, question))
+        return "SELECT 'base stub'", "SELECT 'tuned stub'"
+
+    monkeypatch.setattr(demo, "compare_live", stub)
+    data = demo.build_examples(*files, {"db": SCHEMA})
+    app = demo.build_app(data, (None, None))
+    run = next(f for f in app.fns.values() if f.api_name == "run_live")
+    assert [c["is_valid"] for c in run.validator("", SCHEMA)] == [False, True]
+    page, label = list(run.fn("How many singers?", SCHEMA))[-1]
+    assert calls == [(SCHEMA, "How many singers?")] and label == demo.RUN_LABEL
+    base, tuned = re.findall(r"<section.*?</section>", page)
+    assert "ws-is-base" in base and "base stub" in base
+    assert "ws-is-tuned" in tuned and "tuned stub" in tuned
+    off = demo.build_app(data)  # no form that cannot work, and a reason instead
+    assert not any(f.api_name == "run_live" for f in off.fns.values())
+    assert "Live generation is off" in json.dumps(off.get_config_file())
+
+
 def test_page_frame_links_and_escaping() -> None:
     assert "Model card" not in demo.header_html(None)  # no adapter repo, no dead link
     assert 'href="https://huggingface.co/user/adapter"' in demo.header_html("user/adapter")
     assert "<b>" not in demo.header_html('"><b>x')
     assert demo.BASE_MODEL in demo.header_html(None)
-    css = demo.CSS_FILE.read_text(encoding="utf-8")
-    assert "border-top: 3px solid var(--ws-base)" in css  # the SQL panels keep the colour key
-    assert "border-top-color: var(--ws-tuned)" in css
     assert "Quarry" in demo.footer_html() and "Assay" in demo.footer_html()
 
 

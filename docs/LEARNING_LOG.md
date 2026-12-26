@@ -228,3 +228,10 @@ interview question with a short answer.
 - Trade-off: a small regex SQL highlighter instead of sqlglot, which the Space does not install.
 - Q: Why did `position: sticky` do nothing? A: An ancestor with `overflow: hidden` becomes its scroll
   container; `overflow: clip` clips the same way without creating one.
+
+## Demo UI — live view (UI-4)
+- Concepts: every state (off, empty, invalid, waiting, answered, failed) designed in one frame; validate
+  before spending GPU quota; map typed errors to a next step and never show raw exceptions.
+- Trade-off: a lock with an instant waiting state hides the queue position that Gradio's queue shows.
+- Q: Why must live calls not overlap? A: The base answer comes from switching the LoRA adapter off on the
+  shared model; a parallel call could run its "fine-tuned" pass without the adapter.

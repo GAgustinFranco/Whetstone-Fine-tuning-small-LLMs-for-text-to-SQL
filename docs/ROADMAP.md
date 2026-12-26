@@ -188,7 +188,7 @@ nothing else); every number comes from the metrics files, with its CI and the sa
 - [x] **UI-1 Design system and page structure**: theme, stylesheet, header, navigation, footer
 - [x] **UI-2 Results view**: metrics with 95% CIs and outcome counts as visuals
 - [x] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts, deep links
-- [ ] **UI-4 Live view**: form, loading, error, quota and disabled states
+- [x] **UI-4 Live view**: form, loading, error, quota and disabled states
 - [ ] **UI-5 Motion**: restrained, interruptible, reduced-motion aware
 - [ ] **UI-6 Mobile, accessibility, layout shift**: final audit and README screenshots (also:
   Gradio sets `<html lang>` from the browser, not from the English content; heading font swap)
@@ -199,10 +199,11 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--ws-base` (straw) | `#8a6116` | `#d9ae5f` | base model only; SQL panels: `.ws-base` |
-| `--ws-tuned` (blue) | `#2858a6` | `#8bb1e8` | fine-tuned model, links, focus; `.ws-tuned` |
+| `--ws-base` (straw) | `#8a6116` | `#d9ae5f` | base model only; `.ws-is-base` |
+| `--ws-tuned` (blue) | `#2858a6` | `#8bb1e8` | fine-tuned model, links, focus; `.ws-is-tuned` |
 | `--ws-sql-keyword` / `--ws-sql-value` | `#6b4a9e` / `#2f6b57` | `#c2a8ec` / `#8cc9b0` | SQL |
 | `--ws-mark` | `#66757d` | `#a3b0b6` | counts that belong to no single model |
+| `--ws-error` | `#b3261e` | `#f58c82` | invalid field and its message |
 | page / surface | `#eff2f3` / `#ffffff` | `#182025` / `#212b31` | theme neutrals |
 | text / muted text | `#1b2328` / `#4f5d65` | `#e7ebed` / `#a3b0b6` | theme |
 
@@ -218,3 +219,8 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
 - Examples (`explorer_html`): native radio buttons grouped by outcome, switched by CSS with no server
   call; example beside the list, or under its question below 860px. SQL wraps, never scrolls
   (`sql_html`, reusable). Verdicts are words from `VERDICTS`. Links: `?example=ID`, `?view=live`.
+- Live (`live_*` functions): form beside the answers, stacked below 860px. Empty, waiting and answered
+  states share the explorer's panels, never with a verdict. Field errors use Gradio's `validator`
+  (before any GPU time); failures replace the answers with a notice (`LIVE_ERRORS`, keyed by the
+  class names in `spaces`) and keep the form. With no model there is a reason instead of a form. No
+  motion yet: the waiting state is text only (UI-5).
