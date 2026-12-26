@@ -34,6 +34,11 @@
 
 /* --- page ------------------------------------------------------------------------------------ */
 
+/* Gradio sets overflow: hidden, which would disable position: sticky inside (.ws-example). */
+.gradio-container.gradio-container {
+  overflow: clip;
+}
+
 .gradio-container .main.app {
   max-width: var(--ws-width);
   margin-inline: auto;
@@ -487,19 +492,267 @@ button:focus-visible {
   }
 }
 
-/* --- SQL ------------------------------------------------------------------------------------- */
+/* --- examples explorer -----------------------------------------------------------------------
+   Radio button, label and example follow each other in the HTML; the checked one shows its example.
+   Wide: list in column 1, example in column 2 across every row (the last row, 1fr, takes the extra
+   height so the list stays tight). Narrow: the example opens under its question. */
 
-.prose pre .token:is(.keyword, .boolean) {
+.ws-examples {
+  color: var(--body-text-color);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ws-examples > .ws-note {
+  margin: 0 0 24px;
+}
+
+.ws-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  column-gap: var(--ws-section);
+}
+
+.ws-group-items {
+  display: contents;
+}
+
+.ws-outcome {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--border-color-primary);
+  font-size: 14px;
+}
+
+.ws-group-items + .ws-group-items > .ws-outcome {
+  margin-top: 16px;
+}
+
+.ws-outcome > span:last-child {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--body-text-color-subdued);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ws-pick {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+
+.ws-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ws-pick:has(:checked) {
+  border-left-color: var(--body-text-color);
+  background: var(--background-fill-primary);
+}
+
+.ws-pick:has(:focus-visible) {
+  outline: 2px solid var(--ws-tuned);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ws-pick:hover {
+    background: var(--background-fill-primary);
+  }
+}
+
+.ws-question {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ws-level {
+  flex: none;
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-example {
+  position: sticky;
+  top: 16px;
+  display: none;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  min-width: 0;
+  scroll-margin-top: 120px;
+}
+
+.ws-pick:has(:checked) + .ws-example {
+  display: block;
+}
+
+.ws-example h3 {
+  margin: 0;
+  color: var(--body-text-color);
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ws-example p {
+  margin: 0;
+  color: var(--body-text-color-subdued);
+  font-size: 14px;
+}
+
+.ws-example .ws-about {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.ws-example a {
+  color: var(--link-text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ws-example code {
+  font-family: var(--font-mono);
+}
+
+.ws-panel {
+  margin-top: 16px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--border-color-primary);
+  border-top: 3px solid var(--ws-model, var(--ws-mark));
+  background: var(--background-fill-primary);
+}
+
+.ws-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ws-panel-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  min-width: 0;
+  min-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.ws-example h4 {
+  margin: 0;
+  color: var(--ws-model, var(--body-text-color));
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ws-verdict {
+  color: var(--body-text-color);
+}
+
+.ws-verdict .ws-pair {
+  margin-right: 8px;
+}
+
+.ws-copy {
+  position: relative;
+  flex: none;
+  min-width: 80px;
+  min-height: 32px;
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--radius-sm);
+  color: var(--body-text-color);
+  font-size: 14px;
+}
+
+/* 44px touch target around the 32px button. */
+.ws-copy::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+@media (hover: hover) {
+  .ws-copy:hover {
+    border-color: var(--body-text-color);
+  }
+}
+
+.ws-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ws-panel pre {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ws-line {
+  display: block;
+  min-height: 1lh;
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+
+.ws-sql-keyword {
   color: var(--ws-sql-keyword);
 }
 
-.prose pre .token:is(.number, .string) {
+.ws-sql-value {
   color: var(--ws-sql-value);
 }
 
-.prose pre .token:is(.function, .operator, .punctuation) {
-  color: inherit;
+@media (max-width: 860px) {
+  .ws-explorer {
+    display: block;
+  }
+
+  .ws-question {
+    display: block;
+  }
+
+  .ws-example {
+    position: static;
+    padding-bottom: 24px;
+  }
+
+  /* The label right above already shows the question. */
+  .ws-example h3 {
+    display: none;
+  }
 }
+
+/* --- live SQL panels ------------------------------------------------------------------------- */
 
 @media (max-width: 640px) {
   .row:has(> .ws-base) {

@@ -26,10 +26,12 @@ import html
 import json
 import os
 import random
+import re
 import shutil
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from pydantic import BaseModel
 
@@ -245,22 +247,26 @@ def _intervals_html(metrics: dict[str, Any]) -> str:
     )
 
 
+def _squares(outcome: str) -> str:
+    """One square per model, filled when that model was correct (always next to the words)."""
+    right = {"base": ("both_correct", "base_only"), "tuned": ("both_correct", "finetuned_only")}
+    marks = "".join(
+        f'<i class="ws-is-{m}{" ws-right" if outcome in o else ""}"></i>' for m, o in right.items()
+    )
+    return f'<span class="ws-pair" aria-hidden="true">{marks}</span>'
+
+
 def _outcomes_html(counts: dict[str, int]) -> str:
     """Counts as bars in one neutral colour; the two squares say which model was right."""
     total = sum(counts.values())
     rows = []
     for outcome in OUTCOMES:
         n = counts.get(outcome, 0)
-        right = {"base": ("both_correct", "base_only"), "tuned": ("both_correct", "finetuned_only")}
-        squares = "".join(
-            f'<i class="ws-is-{m}{" ws-right" if outcome in o else ""}"></i>'
-            for m, o in right.items()
-        )
         label = OUTCOME_LABELS[outcome].capitalize()
         width = 100 * n / total if total else 0
         rows.append(
-            f'<tr role="row"><th role="rowheader" scope="row"><span class="ws-pair" '
-            f'aria-hidden="true">{squares}</span>{label}</th>'
+            f'<tr role="row"><th role="rowheader" scope="row">'
+            f"{_squares(outcome)}{label}</th>"
             '<td class="ws-plot" aria-hidden="true"><div class="ws-track">'
             f'<i style="width:{width:.2f}%"></i></div></td>'
             f'<td role="cell" class="ws-value">{n}</td></tr>'
@@ -305,30 +311,166 @@ def results_html(data: dict[str, Any] | None) -> str:
     )
 
 
-def example_choices(data: dict[str, Any] | None) -> list[str]:
-    if data is None:
-        return []
-    return [
-        f"{i + 1}. [{OUTCOME_LABELS[e['outcome']]}] {e['question']}"
-        for i, e in enumerate(data["examples"])
-    ]
+# --- examples explorer ---------------------------------------------------------------------------
+
+VERDICTS = {
+    "match": ("Correct", "It returns the same result as the gold query."),
+    "mismatch": ("Wrong result", "It runs, but its result differs from the gold query's."),
+    "invalid_sql": ("Did not run", "Running it raised an error, so there is no result to compare."),
+    "missing": ("No answer", "The model returned no SQL for this question."),
+}
+_SQL_TOKEN = re.compile(
+    r"(?P<value>'(?:[^']|'')*'?|\b\d+(?:\.\d+)?\b)"
+    r"|(?P<plain>\"[^\"]*\"?|`[^`]*`?|--[^\n]*|/\*.*?(?:\*/|\Z))"
+    r"|(?P<word>[^\W\d]\w*)|(?P<newline>[ \t\r]*\n)|(?P<other>[ \t]+|.)",
+    re.DOTALL,
+)
+_SQL_CLAUSE = re.compile(
+    r"(?:FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT|UNION|EXCEPT|INTERSECT"
+    r"|(?:(?:NATURAL|LEFT|RIGHT|FULL|INNER|CROSS|OUTER)\s+)*JOIN)\b",
+    re.IGNORECASE,
+)
+_SQL_KEYWORD = re.compile(
+    "ALL|AND|AS|ASC|BETWEEN|BY|CASE|CROSS|DESC|DISTINCT|ELSE|END|EXCEPT|EXISTS|FALSE|FROM|FULL|"
+    "GROUP|HAVING|ILIKE|IN|INNER|INTERSECT|INTERVAL|IS|JOIN|LEFT|LIKE|LIMIT|NATURAL|NOT|NULL|"
+    "OFFSET|ON|OR|ORDER|OUTER|OVER|PARTITION|RIGHT|SELECT|THEN|TRUE|UNION|USING|WHEN|WHERE|WITH",
+    re.IGNORECASE,
+)
+# Three things HTML cannot do: open the example named in the URL, keep the tapped question on screen
+# when an open one above it closes (narrow layout), and copy.
+EXPLORER_JS = """
+const wanted = new URLSearchParams(location.search).get('example');
+const input = [...element.querySelectorAll('input')].find((i) => i.value === wanted);
+if (input) {
+  input.checked = true;
+  input.closest('label').nextElementSibling.scrollIntoView();
+}
+element.addEventListener('change', (e) => {
+  e.target.closest('label')?.scrollIntoView({ block: 'nearest' });
+});
+element.addEventListener('click', async (e) => {
+  const button = e.target.closest('.ws-copy');
+  if (!button) return;
+  const sql = button.closest('.ws-panel').querySelector('pre');
+  const label = button.querySelector('[role=status]');
+  try {
+    await navigator.clipboard.writeText(sql.innerText);
+    label.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(sql);
+    label.textContent = 'Selected';
+  }
+  setTimeout(() => (label.textContent = 'Copy'), 2000);
+});
+"""
 
 
-def show_example(data: dict[str, Any] | None, choice: str | None) -> tuple[str, str, str, str]:
-    """(question + gold markdown, base SQL, fine-tuned SQL, verdicts markdown) for one choice."""
-    choices = example_choices(data)
-    if data is None or choice not in choices:
-        return ("", "", "", "")
-    e = data["examples"][choices.index(choice)]
-    head = (
-        f"**Question** ({e['difficulty']}, database `{e['db_id']}`): {e['question']}\n\n"
-        f"**Gold SQL**\n\n```sql\n{e['gold_sql']}\n```"
+def sql_html(sql: str) -> str:
+    """Highlighted SQL, one block per line so that long lines wrap with a hanging indent.
+
+    A query written on a single line gets a line break before each top-level clause, which lines
+    up the three queries of an example; nothing but whitespace changes.
+    """
+    sql = sql.strip()
+    one_line, depth, clause_end = "\n" not in sql, 0, 0
+    lines = [""]
+    for token in _SQL_TOKEN.finditer(sql):
+        text, kind = token.group(), token.lastgroup
+        if kind == "newline":
+            lines.append("")
+            continue
+        depth += (text == "(") - (text == ")")
+        top_level = one_line and kind == "word" and depth <= 0 and token.start() >= clause_end
+        if top_level and (clause := _SQL_CLAUSE.match(sql, token.start())):
+            clause_end = clause.end()
+            if lines[-1]:
+                lines[-1] = lines[-1].rstrip()
+                lines.append("")
+        shown = html.escape(text)
+        if kind == "value":
+            shown = f'<span class="ws-sql-value">{shown}</span>'
+        elif _SQL_KEYWORD.fullmatch(text):
+            shown = f'<span class="ws-sql-keyword">{shown}</span>'
+        lines[-1] += shown
+    return "".join(f'<span class="ws-line">{line}</span>' for line in lines)
+
+
+def _panel_html(name: str, css: str, sql: str, verdict: str, meaning: str) -> str:
+    """One query: whose it is, its verdict in words, what that means, then the SQL."""
+    copy = body = ""
+    if sql.strip():
+        copy = (
+            '<button type="button" class="ws-copy"><span role="status">Copy</span>'
+            f'<span class="ws-hidden"> SQL: {name}</span></button>'
+        )
+        body = f'<pre translate="no"><code>{sql_html(sql)}</code></pre>'
+    return (
+        f'<section class="ws-panel {css}"><div class="ws-panel-head"><div><h4>{name}</h4>{verdict}'
+        f"</div>{copy}</div><p>{meaning}</p>{body}</section>"
     )
-    verdict = (
-        f"Base: **{e['base']['status']}**. Fine-tuned: **{e['finetuned']['status']}** "
-        "(match = same result as the gold query when executed)."
+
+
+def _model_panel(name: str, css: str, answer: dict[str, str]) -> str:
+    status = answer["status"] if answer["sql"].strip() else "missing"
+    verdict, meaning = VERDICTS.get(status, (html.escape(status), ""))
+    right = ' class="ws-right"' if status == "match" else ""
+    mark = f'<span class="ws-pair" aria-hidden="true"><i{right}></i></span>'
+    return _panel_html(
+        name, css, answer["sql"], f'<strong class="ws-verdict">{mark}{verdict}</strong>', meaning
     )
-    return head, e["base"]["sql"], e["finetuned"]["sql"], verdict
+
+
+def _example_html(e: dict[str, Any], checked: bool) -> str:
+    """A radio button with the question, followed by what it opens (shown by CSS when checked)."""
+    question, item_id = html.escape(e["question"]), html.escape(e["id"])
+    level = html.escape(e["difficulty"] or "")
+    return (
+        f'<label class="ws-pick"><input type="radio" name="ws-example" value="{item_id}"'
+        f'{" checked" if checked else ""}><span class="ws-question" dir="auto">{question}</span>'
+        + (f'<span class="ws-level">{level}</span>' if level else "")
+        + f'</label><article class="ws-example"><h3 dir="auto">{question}</h3>'
+        f'<p class="ws-about">{f"{level.capitalize()} question" if level else "Question"} '
+        f"<code>{item_id}</code> on database <code>{html.escape(e['db_id'])}</code>. "
+        f'<a href="?example={quote(e["id"], safe="")}" target="_blank">Link to this example</a></p>'
+        + _panel_html(
+            "Gold query", "", e["gold_sql"], "", "The reference answer from the evaluation set."
+        )
+        + _model_panel("Base model", "ws-is-base", e["base"])
+        + _model_panel("Fine-tuned model", "ws-is-tuned", e["finetuned"])
+        + "</article>"
+    )
+
+
+def explorer_html(data: dict[str, Any]) -> str:
+    """Every sampled example, grouped by outcome next to the size of that outcome in the full set.
+
+    Native radio buttons and CSS do the switching: no server call, and arrow keys work. On wide
+    screens the open example sits beside the list, on narrow ones right under its question.
+    """
+    examples = data["examples"]
+    if not examples:
+        return '<p class="ws-note" lang="en">This file has metrics but no sampled examples.</p>'
+    groups, rows = [], 0
+    for outcome in OUTCOMES:
+        picked = [e for e in examples if e["outcome"] == outcome]
+        if not picked:
+            continue
+        rows += 1 + len(picked)
+        groups.append(
+            f'<div role="group" aria-labelledby="ws-{outcome}" class="ws-group-items">'
+            f'<p class="ws-outcome" id="ws-{outcome}">{_squares(outcome)}'
+            f"<strong>{OUTCOME_LABELS[outcome].capitalize()}</strong> "
+            f"<span>{len(picked)} of {data['outcome_counts'][outcome]:,} shown</span></p>"
+            + "".join(_example_html(e, e is examples[0]) for e in picked)
+            + "</div>"
+        )
+    return (
+        '<div class="ws-examples" lang="en"><p class="ws-note">Answers are scored by running them: '
+        "a query written differently from the gold one is still correct if it returns the same "
+        "result. Filled square: that model was correct.</p>"
+        f'<div class="ws-explorer" style="grid-template-rows:repeat({rows},auto) 1fr">'
+        f"{''.join(groups)}</div></div>"
+    )
 
 
 # --- live generation -----------------------------------------------------------------------------
@@ -500,7 +642,10 @@ def build_app(
     """The Gradio Blocks app; ``live`` is a loaded (model, tokenizer) or None for examples only."""
     import gradio as gr
 
-    choices = example_choices(data)
+    def open_view(request: gr.Request) -> Any:
+        """``?view=live`` links straight to the second tab (``?example=ID`` is in EXPLORER_JS)."""
+        live_link = request.query_params.get("view") == "live"
+        return gr.Tabs(selected="live") if live_link else gr.skip()
 
     @_gpu
     def run_live(schema: str, question: str) -> tuple[str, str]:
@@ -516,25 +661,18 @@ def build_app(
             apply_default_css=False,
             elem_classes="ws-frame",
         )
-        with gr.Tabs(elem_classes="ws-views"):
+        with gr.Tabs(elem_classes="ws-views") as views:
             with gr.Tab("Results and examples", id="examples"):
                 gr.Markdown("## Results on the evaluation set")
                 gr.HTML(results_html(data), apply_default_css=False, elem_classes="ws-frame")
-                gr.Markdown("## Compare one question", elem_classes="ws-section")
-                pick = gr.Dropdown(choices, label="Example", value=choices[0] if choices else None)
-                first = show_example(data, choices[0] if choices else None)
-                head = gr.Markdown(first[0])
-                with gr.Row():
-                    base_sql = gr.Code(
-                        first[1], language="sql", label="Base model", elem_classes="ws-base"
+                if data is not None:
+                    gr.Markdown("## Compare one question", elem_classes="ws-section")
+                    gr.HTML(
+                        explorer_html(data),
+                        apply_default_css=False,
+                        elem_classes="ws-frame",
+                        js_on_load=EXPLORER_JS,
                     )
-                    tuned_sql = gr.Code(
-                        first[2], language="sql", label="Fine-tuned model", elem_classes="ws-tuned"
-                    )
-                verdict = gr.Markdown(first[3])
-                pick.change(
-                    lambda c: show_example(data, c), pick, [head, base_sql, tuned_sql, verdict]
-                )
             with gr.Tab("Try it live", id="live"):
                 gr.Markdown("## Ask both models")
                 if live is None:
@@ -556,6 +694,7 @@ def build_app(
                     )
                 go.click(run_live, [schema_box, question_box], [live_base, live_tuned])
         gr.HTML(footer_html(), apply_default_css=False, elem_classes="ws-frame")
+        app.load(open_view, None, views, queue=False, show_progress="hidden")
     return app
 
 

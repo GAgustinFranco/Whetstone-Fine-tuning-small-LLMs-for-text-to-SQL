@@ -1,6 +1,7 @@
 """Gradio demo (T15) on SYNTHETIC fixtures only: made-up eval items, fake executor, tiny random
 model and adapter. No number here is a result."""
 
+import html
 import json
 import re
 import sqlite3
@@ -102,15 +103,62 @@ def test_build_examples_rejects_mismatched_files(
         demo.build_examples(*files, {})
 
 
-def test_rendering_and_placeholder(files: tuple[Path, Path, Path]) -> None:
-    assert demo.example_choices(None) == [] and demo.show_example(None, "x") == ("", "", "", "")
+def _text(fragment: str) -> str:
+    return html.unescape(re.sub("<[^>]+>", "", fragment))
+
+
+def test_explorer_shows_every_example_with_its_verdicts(files: tuple[Path, Path, Path]) -> None:
     data = demo.build_examples(*files, {"db": SCHEMA})
-    choices = demo.example_choices(data)
-    head, base_sql, tuned_sql, verdict = demo.show_example(data, choices[2])
-    e = data["examples"][2]
-    assert e["question"] in head and e["gold_sql"] in head
-    assert (base_sql, tuned_sql) == (e["base"]["sql"], e["finetuned"]["sql"])
-    assert "Fine-tuned: **match**" in verdict
+    page = demo.explorer_html(data)
+    rows = re.findall(r"<label.*?</label><article.*?</article>", page)
+    assert len(rows) == len(data["examples"]) == 7
+    assert page.count(" checked>") == 1 and " checked>" in rows[0]
+    for row, e in zip(rows, data["examples"], strict=True):
+        gold, base, tuned = (_text(s) for s in re.findall(r"<section.*?</section>", row))
+        assert row.count(e["question"]) == 2 and f'value="{e["id"]}"' in row
+        assert f'href="?example={e["id"]}"' in row
+        assert e["gold_sql"] in gold
+        for panel, model in ((base, e["base"]), (tuned, e["finetuned"])):
+            assert all(text in panel for text in (model["sql"], *demo.VERDICTS[model["status"]]))
+    for outcome, n in data["outcome_counts"].items():  # the sample next to the real count
+        assert f"{demo.OUTCOME_LABELS[outcome].capitalize()} {min(n, 2)} of {n} shown" in _text(
+            page
+        )
+
+
+def test_explorer_worst_cases(files: tuple[Path, Path, Path]) -> None:
+    data = demo.build_examples(*files, {"db": SCHEMA})
+    e = data["examples"][0]
+    e |= {"id": 'a&"/ <1>', "question": "<b>" + "long question " * 60, "difficulty": None}
+    e["base"] = {"sql": " \n", "status": "invalid_sql"}  # nothing was run: say so, once
+    e["finetuned"] = {"sql": "</pre><script>x</script>", "status": "<new>"}
+    page = demo.explorer_html(data | {"examples": [e]})
+    assert "<script" not in page and "<b>" not in page and "None" not in page
+    assert 'href="?example=a%26%22%2F%20%3C1%3E"' in page
+    base, tuned = re.findall(r"<section.*?</section>", page)[1:]
+    assert "No answer" in base and "Did not run" not in base and "ws-copy" not in base
+    assert "&lt;new&gt;" in tuned and "ws-right" not in tuned
+    assert "no sampled examples" in demo.explorer_html(data | {"examples": []})
+
+
+@pytest.mark.parametrize(
+    ("sql", "lines"),
+    [
+        (
+            "SELECT a FROM (SELECT b FROM t WHERE c) x LEFT JOIN y ON z WHERE s = 'it''s FROM' "
+            "GROUP BY a ORDER BY b",
+            ["SELECT a", "FROM (SELECT b FROM t WHERE c) x", "LEFT JOIN y ON z",
+             "WHERE s = 'it''s FROM'", "GROUP BY a", "ORDER BY b"],
+        ),
+        ("SELECT a FROM b\n  WHERE c", ["SELECT a FROM b", "  WHERE c"]),  # the model's own lines
+        ("SELECT 'open FROM t", ["SELECT 'open FROM t"]),
+        ("SELECT ((( ", ["SELECT ((("]),
+    ],
+)  # fmt: skip
+def test_sql_line_breaks_only_change_whitespace(sql: str, lines: list[str]) -> None:
+    shown = re.split(r'<span class="ws-line">', demo.sql_html(sql))[1:]
+    assert [_text(line) for line in shown] == lines
+    assert " ".join(lines).split() == sql.split()
 
 
 def _cells(row: str) -> list[str]:
@@ -227,7 +275,9 @@ def test_build_app_with_and_without_examples(files: tuple[Path, Path, Path]) -> 
     import gradio as gr
 
     assert isinstance(demo.build_app(None), gr.Blocks)
-    assert isinstance(demo.build_app(demo.build_examples(*files, {"db": SCHEMA})), gr.Blocks)
+    data = demo.build_examples(*files, {"db": SCHEMA})
+    assert isinstance(demo.build_app(data), gr.Blocks)
+    assert isinstance(demo.build_app(data | {"examples": []}), gr.Blocks)
 
 
 def test_page_frame_links_and_escaping() -> None:

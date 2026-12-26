@@ -221,3 +221,10 @@ interview question with a short answer.
 - Trade-off: static HTML/CSS with no tooltips or JavaScript, since every value is already printed.
 - Q: Two 95% CIs overlap; is the gap not significant? A: Not necessarily: on the same items, test the
   paired difference; overlap of separate CIs ignores the pairing and is too conservative.
+
+## Demo UI — examples explorer (UI-3)
+- Concepts: native radio buttons + CSS `:has()` give keyboard use and instant switching with no server
+  call; execution accuracy compares results, so SQL that looks different can still be correct.
+- Trade-off: a small regex SQL highlighter instead of sqlglot, which the Space does not install.
+- Q: Why did `position: sticky` do nothing? A: An ancestor with `overflow: hidden` becomes its scroll
+  container; `overflow: clip` clips the same way without creating one.
