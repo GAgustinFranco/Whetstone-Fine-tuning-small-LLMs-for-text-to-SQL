@@ -378,7 +378,7 @@ def test_page_frame_links_and_escaping() -> None:
 def test_bundled_fonts_have_latin_letters() -> None:
     """Gradio 6.34 ships some subset files without Latin letters: they fail silently."""
     from fontTools.ttLib import TTFont  # type: ignore[import-untyped]
-    from gradio.themes.utils.fonts import LocalFont, font_file_path, local_font_available
+    from gradio.themes.utils.fonts import LocalFont, font_file_path
 
     theme = demo.launch_options()["theme"]
     local = [f for f in [*theme._font, *theme._font_mono] if isinstance(f, LocalFont)]
@@ -387,5 +387,28 @@ def test_bundled_fonts_have_latin_letters() -> None:
         for weight in font.weights:
             cmap = TTFont(font_file_path(font.name, weight)).getBestCmap()
             assert {ord("A"), ord("z"), ord("0")} <= set(cmap), (font.name, weight)
-    # A bundled weight would replace the Google Fonts one with such a subset.
-    assert not local_font_available("Chakra Petch", (700,))
+
+
+def test_fonts_load_early_and_do_not_block_the_page() -> None:
+    from gradio.themes.utils.fonts import STATIC_FONTS_DIR
+
+    options = demo.launch_options()
+    assert not options["theme"]._stylesheets  # Gradio draws nothing until these have loaded
+    urls = re.findall(r"static/fonts/([\w/-]+\.woff2)", options["head"] + demo.CSS_FILE.read_text())
+    assert len(urls) == 3 and all((STATIC_FONTS_DIR / url).is_file() for url in urls)
+
+
+def test_live_states_are_announced() -> None:
+    def status(page: str) -> str:
+        return str(re.findall(r'data-status="([^"]*)"', page)[0])
+
+    assert status(demo.live_html()) == ""
+    assert "writing" in status(demo.live_html("Q"))
+    assert "ready" in status(demo.live_html("Q", ("SELECT 1", "SELECT 2")))
+    assert 'role="alert"' in demo.live_error_html(RuntimeError())
+    app = demo.build_app(None, (None, None)).get_config_file()
+    scripts = [c["props"].get("js_on_load") or "" for c in app["components"]]
+    assert any("'role', 'status'" in s and "aria-invalid" in s for s in scripts)
+    assert any("root.lang = 'en'" in s for s in scripts)
+    # Markdown blocks load later than HTML ones and would push the page down.
+    assert not any(c["type"] == "markdown" for c in app["components"])

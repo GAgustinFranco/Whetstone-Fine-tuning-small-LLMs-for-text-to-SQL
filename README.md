@@ -141,6 +141,13 @@ The Space link will be added here once it is live. Free ZeroGPU hosting needs a 
 older than 30 days (RUNBOOK 3.7). Until then, build the demo and preview the precomputed tab locally
 (no model is loaded):
 
+![Demo, results view: accuracy and valid SQL of the base and fine-tuned models with 95% CIs, and how many of the 100 items each model got right](docs/figures/demo_results.png)
+
+![Demo, examples view: a list of sampled questions grouped by outcome, next to the gold, base and fine-tuned queries for one of them](docs/figures/demo_examples.png)
+
+Both screenshots come from the same evaluation files as the tables above; the examples are a random
+sample per outcome, not a selection of wins.
+
 ```bash
 uv run python -m whetstone.demo build --db-url postgresql://whetstone:whetstone@localhost:5433/ecommerce --out outputs/space
 uv run python -m whetstone.demo serve --examples outputs/space/examples.json --no-live

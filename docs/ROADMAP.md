@@ -190,8 +190,7 @@ nothing else); every number comes from the metrics files, with its CI and the sa
 - [x] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts, deep links
 - [x] **UI-4 Live view**: form, loading, error, quota and disabled states
 - [x] **UI-5 Motion**: restrained, interruptible, reduced-motion aware
-- [ ] **UI-6 Mobile, accessibility, layout shift**: final audit and README screenshots (also:
-  Gradio sets `<html lang>` from the browser, not from the English content; heading font swap)
+- [x] **UI-6 Mobile, accessibility, layout shift**: final audit, fixes and README screenshots
 
 Direction: a blade on a whetstone. Slate surfaces and the temper colours of steel; the one bold
 element is the wedge under the header (blunt at the base model, ground to an edge at the fine-tuned
@@ -228,3 +227,10 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
   edge of each live panel (`.ws-waiting`, 1.6s linear loop; the answer gets the full edge). Reduced
   motion: no press scale, the edge fades instead of moving. Numbers, charts, tabs, examples and
   arriving answers change at once; Gradio's tab underline growth and call-start fade are off.
+- Loading: `HEAD` preloads the fonts and loads the heading font outside the theme (Gradio draws nothing
+  until the theme's stylesheets arrive), with a metric-matched fallback in `demo.css`. Headings live in
+  the `gr.HTML` of their content, never in `gr.Markdown`, which loads later and pushes the page. Only
+  the loading sign shows until the view has its content.
+- Accessibility: `PAGE_JS` keeps `<html lang="en">`; `LIVE_JS` announces `data-status`, sets
+  `aria-invalid` and focuses the first invalid field. Hover styles sit behind `(hover: hover)`, fields
+  are 16px on touch, and forced colours have their own block at the end of `demo.css`.
