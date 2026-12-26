@@ -72,8 +72,9 @@ class DemoSettings(BaseModel):
 
 
 NO_EXAMPLES = (
-    "_No precomputed examples yet. They are built from real metrics files by "
-    "`uv run python -m whetstone.demo build` (docs/RUNBOOK.md, section 3.7)._"
+    '<p class="ws-note" lang="en">No precomputed examples yet. They are built from real metrics '
+    "files by <code>uv run python -m whetstone.demo build</code> "
+    "(docs/RUNBOOK.md, section 3.7).</p>"
 )
 
 
@@ -199,37 +200,108 @@ def _pct(value: float | None) -> str:
     return "n/a" if value is None else f"{100 * value:.1f}%"
 
 
-def _estimate(e: dict[str, Any]) -> str:
-    if e["value"] is None:
-        return "n/a"
-    return f"{_pct(e['value'])} [{_pct(e['ci_low'])}, {_pct(e['ci_high'])}]"
+def _interval_row(model: str, label: str, e: dict[str, Any]) -> str:
+    """One model's estimate: name, point and CI line on a 0-100% scale, then the exact numbers."""
+    value, low, high = e["value"], e["ci_low"], e["ci_high"]
+    has_ci = low is not None and high is not None
+    marks = ""
+    if has_ci:
+        marks += (
+            f'<i class="ws-ci" style="left:{100 * low:.2f}%;width:{100 * (high - low):.2f}%"></i>'
+        )
+    if value is not None:
+        marks += f'<i class="ws-dot" style="left:{100 * value:.2f}%"></i>'
+    ci = f"{_pct(low)} to {_pct(high)}" if has_ci else "n/a"
+    return (
+        f'<tr role="row" class="ws-is-{model}"><th role="rowheader" scope="row">{label}</th>'
+        f'<td class="ws-plot" aria-hidden="true"><div class="ws-scale">{marks}</div></td>'
+        f'<td role="cell" class="ws-value">{_pct(value)}</td>'
+        f'<td role="cell" class="ws-range">{ci}</td></tr>'
+    )
 
 
-def metrics_markdown(data: dict[str, Any] | None) -> str:
-    """Headline table + outcome counts, all copied from the examples file."""
+def _intervals_html(metrics: dict[str, Any]) -> str:
+    groups = "".join(
+        f'<tbody role="rowgroup"><tr role="row" class="ws-group"><th role="columnheader" '
+        f'scope="rowgroup" colspan="4"><strong>{name}</strong> {meaning}</th></tr>'
+        + _interval_row("base", "Base", metrics["base"][key])
+        + _interval_row("tuned", "Fine-tuned", metrics["finetuned"][key])
+        + "</tbody>"
+        for key, name, meaning in (
+            ("execution_accuracy", "Execution accuracy", "same result as the gold query"),
+            ("valid_sql_rate", "Valid SQL", "the query runs without an error"),
+        )
+    )
+    return (
+        '<figure class="ws-figure"><figcaption><h3>Accuracy with its uncertainty</h3>'
+        "<p>Dot: share of items. Line: 95% bootstrap CI.</p></figcaption>"
+        '<table role="table" class="ws-data ws-intervals" aria-label="Metrics per model with 95% '
+        'CIs"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Model</th>'
+        '<th class="ws-plot" aria-hidden="true"><div class="ws-axis"><span>0%</span>'
+        "<span>50%</span><span>100%</span></div></th>"
+        '<th role="columnheader" scope="col" class="ws-value">Value</th>'
+        '<th role="columnheader" scope="col" class="ws-range">95% CI</th></tr></thead>'
+        f"{groups}</table></figure>"
+    )
+
+
+def _outcomes_html(counts: dict[str, int]) -> str:
+    """Counts as bars in one neutral colour; the two squares say which model was right."""
+    total = sum(counts.values())
+    rows = []
+    for outcome in OUTCOMES:
+        n = counts.get(outcome, 0)
+        right = {"base": ("both_correct", "base_only"), "tuned": ("both_correct", "finetuned_only")}
+        squares = "".join(
+            f'<i class="ws-is-{m}{" ws-right" if outcome in o else ""}"></i>'
+            for m, o in right.items()
+        )
+        label = OUTCOME_LABELS[outcome].capitalize()
+        width = 100 * n / total if total else 0
+        rows.append(
+            f'<tr role="row"><th role="rowheader" scope="row"><span class="ws-pair" '
+            f'aria-hidden="true">{squares}</span>{label}</th>'
+            '<td class="ws-plot" aria-hidden="true"><div class="ws-track">'
+            f'<i style="width:{width:.2f}%"></i></div></td>'
+            f'<td role="cell" class="ws-value">{n}</td></tr>'
+        )
+    return (
+        '<figure class="ws-figure"><figcaption><h3>Outcomes, item by item</h3>'
+        f"<p>All {total} items, answered by both models. Filled square: that model was correct."
+        "</p></figcaption>"
+        '<table role="table" class="ws-data ws-outcomes" aria-label="Items per outcome">'
+        '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Outcome</th>'
+        '<th class="ws-plot" aria-hidden="true"></th>'
+        '<th role="columnheader" scope="col" class="ws-value">Items</th></tr></thead>'
+        f'<tbody role="rowgroup">{"".join(rows)}</tbody></table></figure>'
+    )
+
+
+def results_html(data: dict[str, Any] | None) -> str:
+    """Metrics with CIs and outcome counts as charts that are also tables (every value is text),
+    all copied from the examples file. No JavaScript."""
     if data is None:
         return NO_EXAMPLES
-    m = data["metrics"]
-    rows = [
-        f"| {label} | {_estimate(m[k]['execution_accuracy'])} | "
-        f"{_estimate(m[k]['valid_sql_rate'])} | {m[k]['n_scored']} | `{data['sources'][k]}` |"
-        for k, label in (("base", "Base, zero-shot"), ("finetuned", "Fine-tuned (LoRA)"))
-    ]
-    counts = ", ".join(f"{OUTCOME_LABELS[o]}: {n}" for o, n in data["outcome_counts"].items())
-    s = data["sampling"]
-    return "\n".join(
-        [
-            f"Eval set: `{data['eval_file']}`. Execution accuracy and valid-SQL rate with 95% "
-            "bootstrap CIs, from the metrics files below; overlapping CIs mean the gap may not "
-            "be significant (the paired test is in docs/REPORT.md).",
-            "",
-            "| System | Execution accuracy | Valid SQL | Items | Metrics file |",
-            "|---|---|---|---|---|",
-            *rows,
-            "",
-            f"Outcomes over all items: {counts}. The examples are a random sample (seed "
-            f"{s['seed']}) of up to {s['per_outcome']} items per outcome, not a selection of wins.",
-        ]
+    m, s = data["metrics"], data["sampling"]
+    files = "".join(
+        f"<div><dt>{label}</dt><dd><code>{html.escape(path)}</code>{note}</dd></div>"
+        for label, path, note in (
+            ("Eval set", data["eval_file"], ""),
+            ("Base, zero-shot", data["sources"]["base"], f", {m['base']['n_scored']} items"),
+            (
+                "Fine-tuned (LoRA)",
+                data["sources"]["finetuned"],
+                f", {m['finetuned']['n_scored']} items",
+            ),
+        )
+    )
+    return (
+        '<div class="ws-results" lang="en"><div class="ws-figures">'
+        f"{_intervals_html(m)}{_outcomes_html(data['outcome_counts'])}</div>"
+        '<p class="ws-note">Overlapping CIs mean the gap may not be significant; the paired test '
+        "is in docs/REPORT.md. The examples below are a random sample "
+        f"(seed {s['seed']}) of up to {s['per_outcome']} items per outcome, not a selection of "
+        f'wins.</p><dl class="ws-files">{files}</dl></div>'
     )
 
 
@@ -447,7 +519,7 @@ def build_app(
         with gr.Tabs(elem_classes="ws-views"):
             with gr.Tab("Results and examples", id="examples"):
                 gr.Markdown("## Results on the evaluation set")
-                gr.Markdown(metrics_markdown(data))
+                gr.HTML(results_html(data), apply_default_css=False, elem_classes="ws-frame")
                 gr.Markdown("## Compare one question", elem_classes="ws-section")
                 pick = gr.Dropdown(choices, label="Example", value=choices[0] if choices else None)
                 first = show_example(data, choices[0] if choices else None)

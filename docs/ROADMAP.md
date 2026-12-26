@@ -186,7 +186,7 @@ and branch (`feat/ui-N-slug`, from an updated `main`). It stays Gradio (free Zer
 nothing else); every number comes from the metrics files, with its CI and the sampling note.
 
 - [x] **UI-1 Design system and page structure**: theme, stylesheet, header, navigation, footer
-- [ ] **UI-2 Results view**: metrics with 95% CIs and outcome counts as visuals
+- [x] **UI-2 Results view**: metrics with 95% CIs and outcome counts as visuals
 - [ ] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts (also: long SQL is cut
   off, dropdown text runs under its arrow at 375px, no deep link to a tab or example)
 - [ ] **UI-4 Live view**: form, loading, error, quota and disabled states
@@ -203,6 +203,7 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
 | `--ws-base` (straw) | `#8a6116` | `#d9ae5f` | base model only; SQL panels: `.ws-base` |
 | `--ws-tuned` (blue) | `#2858a6` | `#8bb1e8` | fine-tuned model, links, focus; `.ws-tuned` |
 | `--ws-sql-keyword` / `--ws-sql-value` | `#6b4a9e` / `#2f6b57` | `#c2a8ec` / `#8cc9b0` | SQL |
+| `--ws-mark` | `#66757d` | `#a3b0b6` | counts that belong to no single model |
 | page / surface | `#eff2f3` / `#ffffff` | `#182025` / `#212b31` | theme neutrals |
 | text / muted text | `#1b2328` / `#4f5d65` | `#e7ebed` / `#a3b0b6` | theme |
 
@@ -211,4 +212,7 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
 - Space: `--ws-gap` 16px, `--ws-section` 40px, page 1120px; radii 2-6px; touch targets 44px.
 - Colours, fonts and radii go in `demo_theme()`, layout in `demo.css`; both reach Gradio 6 through
   `launch_options()`. Write CSS selectors without `.gradio-container`:
-  Gradio adds it, and inside `@media` a repeated prefix matches nothing.
+  Gradio adds it, and inside `@media` a repeated prefix matches nothing. It also splits on the comma of `:is(a, b)`:
+  write such lists out.
+- Results (`results_html`): charts drawn inside tables, so every value is also text; interval plots
+  on one 0-100% axis, outcome bars in `--ws-mark` with two squares (filled = that model was right).

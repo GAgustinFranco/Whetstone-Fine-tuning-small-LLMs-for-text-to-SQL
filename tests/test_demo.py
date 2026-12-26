@@ -2,6 +2,7 @@
 model and adapter. No number here is a result."""
 
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -102,17 +103,54 @@ def test_build_examples_rejects_mismatched_files(
 
 
 def test_rendering_and_placeholder(files: tuple[Path, Path, Path]) -> None:
-    assert demo.metrics_markdown(None) == demo.NO_EXAMPLES
     assert demo.example_choices(None) == [] and demo.show_example(None, "x") == ("", "", "", "")
     data = demo.build_examples(*files, {"db": SCHEMA})
-    text = demo.metrics_markdown(data)
-    assert "75.0% [" in text and "only base correct: 1" in text  # 9/12 fine-tuned
     choices = demo.example_choices(data)
     head, base_sql, tuned_sql, verdict = demo.show_example(data, choices[2])
     e = data["examples"][2]
     assert e["question"] in head and e["gold_sql"] in head
     assert (base_sql, tuned_sql) == (e["base"]["sql"], e["finetuned"]["sql"])
     assert "Fine-tuned: **match**" in verdict
+
+
+def _cells(row: str) -> list[str]:
+    """Visible text of each cell of one table row."""
+    return [re.sub("<[^>]+>", "", c) for c in re.findall(r"<t[hd].*?</t[hd]>", row)]
+
+
+def test_results_view_keeps_every_number_as_text(files: tuple[Path, Path, Path]) -> None:
+    data = demo.build_examples(*files, {"db": SCHEMA})
+    page = demo.results_html(data)
+    rows = [_cells(r) for r in re.findall(r"<tr.*?</tr>", page)]
+    for model, label in (("base", "Base"), ("finetuned", "Fine-tuned")):
+        for key in ("execution_accuracy", "valid_sql_rate"):
+            e = data["metrics"][model][key]
+            ci = f"{100 * e['ci_low']:.1f}% to {100 * e['ci_high']:.1f}%"
+            assert [label, "", f"{100 * e['value']:.1f}%", ci] in rows
+            assert f'class="ws-dot" style="left:{100 * e["value"]:.2f}%"' in page  # drawn to scale
+    for label, n in (
+        ("Both correct", 4),
+        ("Only fine-tuned correct", 5),
+        ("Only base correct", 1),
+        ("Both wrong", 2),
+    ):
+        assert [label, "", str(n)] in rows
+    assert f'<i style="width:{100 * 5 / N:.2f}%">' in page  # bars are a share of all items
+    for text in (data["eval_file"], *data["sources"].values(), f"{N} items", "docs/REPORT.md"):
+        assert text in page
+    assert "random sample (seed 0) of up to 2 items per outcome, not a selection of wins" in page
+
+
+def test_results_view_missing_values_and_escaping(files: tuple[Path, Path, Path]) -> None:
+    assert demo.results_html(None) == demo.NO_EXAMPLES
+    data = demo.build_examples(*files, {"db": SCHEMA})
+    none = {"value": None, "ci_low": None, "ci_high": None}
+    data["metrics"]["base"] = {"n_scored": 0, "execution_accuracy": none, "valid_sql_rate": none}
+    data["outcome_counts"] = dict.fromkeys(demo.OUTCOMES, 0)
+    data["eval_file"] = "<b>x"
+    page = demo.results_html(data)
+    assert page.count('class="ws-dot"') == page.count('class="ws-ci"') == 2  # fine-tuned only
+    assert page.count(">n/a<") == 4 and "None" not in page and "<b>x" not in page
 
 
 def test_cli_refuses_missing_files(tmp_path: Path) -> None:

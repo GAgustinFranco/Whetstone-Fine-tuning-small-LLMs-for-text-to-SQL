@@ -214,3 +214,10 @@ interview question with a short answer.
 - Trade-off: the heading font comes from Google Fonts (one external request) to avoid a binary in git.
 - Q: The page looked fine but the heading font was wrong; how was it found? A: `document.fonts` said
   "loaded", but the bundled file had no Latin glyphs; a test now checks the bundled fonts' cmap.
+
+## Demo UI — results view (UI-2)
+- Concepts: dot + interval plots show an estimate with its CI on one shared axis (bars hide the
+  uncertainty); a chart inside a table keeps every number as text for screen readers.
+- Trade-off: static HTML/CSS with no tooltips or JavaScript, since every value is already printed.
+- Q: Two 95% CIs overlap; is the gap not significant? A: Not necessarily: on the same items, test the
+  paired difference; overlap of separate CIs ignores the pairing and is too conservative.
