@@ -12,6 +12,7 @@
   --ws-sql-keyword: #6b4a9e;
   --ws-sql-value: #2f6b57;
   --ws-mark: #66757d;
+  --ws-error: #b3261e;
   --ws-width: 1120px;
   --ws-measure: 70ch;
   --ws-gap: 16px;
@@ -26,6 +27,7 @@
   --ws-sql-keyword: #c2a8ec;
   --ws-sql-value: #8cc9b0;
   --ws-mark: #a3b0b6;
+  --ws-error: #f58c82;
 }
 
 :root:has(.dark) {
@@ -606,7 +608,9 @@ button:focus-visible {
   display: block;
 }
 
-.ws-example h3 {
+.ws-example h3,
+.ws-answers h3,
+.ws-notice h3 {
   margin: 0;
   color: var(--body-text-color);
   font-size: 20px;
@@ -614,7 +618,8 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.ws-example p {
+.ws-example p,
+.ws-answers p {
   margin: 0;
   color: var(--body-text-color-subdued);
   font-size: 14px;
@@ -660,7 +665,7 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.ws-example h4 {
+.ws-panel h4 {
   margin: 0;
   color: var(--ws-model, var(--body-text-color));
   font-size: 16px;
@@ -752,32 +757,122 @@ button:focus-visible {
   }
 }
 
-/* --- live SQL panels ------------------------------------------------------------------------- */
+/* --- live view -------------------------------------------------------------------------------
+   Form beside the answers, like the explorer's list and example; the answers follow the button on
+   narrow screens. Waiting, empty and answered panels share one frame, so the page does not jump. */
 
-@media (max-width: 640px) {
-  .row:has(> .ws-base) {
-    flex-direction: column;
+.ws-live {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 24px var(--ws-section);
+  margin-top: 8px;
+}
+
+.ws-live > .column {
+  min-width: 0 !important;
+}
+
+/* Fields sit on the page: only what can be typed in has a box. */
+.ws-live .form,
+.ws-live .form > .block {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.ws-live .form {
+  gap: 16px;
+}
+
+.ws-live [data-testid="block-info"] {
+  color: var(--body-text-color);
+  font-weight: 700;
+}
+
+/* Gradio hides the border of an invalid field and draws a faint glow. */
+.ws-live textarea.validation-error {
+  border-color: var(--ws-error) !important;
+  box-shadow: inset 0 0 0 1px var(--ws-error) !important;
+}
+
+.ws-live div.validation-error {
+  color: var(--ws-error);
+}
+
+.ws-live textarea:focus-visible {
+  outline: 2px solid var(--ws-tuned);
+  outline-offset: 0;
+}
+
+/* The default ring is the button's own blue. */
+.ws-live button.primary:focus-visible {
+  outline: 2px solid var(--body-text-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ws-schema textarea {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* The answers show their own waiting state; Gradio's overlay would only flash over it. */
+.ws-live [data-testid="status-tracker"] {
+  display: none;
+}
+
+.ws-answers {
+  color: var(--body-text-color);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* The whole question is still in the form. */
+.ws-answers h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ws-answers > p {
+  margin-top: 4px;
+}
+
+.ws-answers .ws-panel {
+  min-height: 144px;
+}
+
+.ws-notice {
+  max-width: var(--ws-measure);
+  padding: 16px;
+  border: 1px solid var(--border-color-primary);
+  border-top: 3px solid var(--ws-mark);
+  background: var(--background-fill-primary);
+  color: var(--body-text-color);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ws-notice p {
+  margin: 8px 0 0;
+}
+
+.ws-to-examples {
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--link-text-color);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .ws-live {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-/* gr.Code hardcodes its token colours in generated class names: too pale on white (about 1.6:1) and
-   with orange or blue keywords that read as a model's colour. Shift them as a group instead, which
-   turns the keywords violet like --ws-sql-keyword. */
-:root:not(.dark) body:not(.dark) .cm-line {
-  filter: brightness(0.5) saturate(1.6) hue-rotate(50deg);
-}
-
-.dark .cm-line {
-  filter: saturate(0.6) hue-rotate(235deg);
-}
-
-.ws-base,
-.ws-tuned {
-  border-top: 3px solid var(--ws-base);
-}
-
-.ws-tuned {
-  border-top-color: var(--ws-tuned);
 }
 
 /* --- footer ---------------------------------------------------------------------------------- */

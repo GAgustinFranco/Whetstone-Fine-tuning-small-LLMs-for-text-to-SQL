@@ -24,11 +24,13 @@ Space bundles four small modules, one stylesheet and no database driver.
 import argparse
 import html
 import json
+import logging
 import os
 import random
 import re
 import shutil
-from collections.abc import Callable, Sequence
+import threading
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -51,6 +53,8 @@ SPACE_TEMPLATE = Path(__file__).resolve().parents[2] / "space"
 SPACE_FILES = ("app.py", "requirements.txt", "README.md")
 RUNTIME_MODULES = ("__init__.py", "prompt.py", "generate.py", "demo.py", "demo.css")
 LIVE_MAX_NEW_TOKENS = 192
+QUESTION_LIMIT = 1_000  # characters; keeps one call short on the shared GPU
+SCHEMA_LIMIT = 20_000
 GITHUB = "https://github.com/GAgustinFranco"
 REPO_URL = f"{GITHUB}/Whetstone-Fine-tuning-small-LLMs-for-text-to-SQL"
 CSS_FILE = Path(__file__).with_name("demo.css")
@@ -336,18 +340,10 @@ _SQL_KEYWORD = re.compile(
     "OFFSET|ON|OR|ORDER|OUTER|OVER|PARTITION|RIGHT|SELECT|THEN|TRUE|UNION|USING|WHEN|WHERE|WITH",
     re.IGNORECASE,
 )
-# Three things HTML cannot do: open the example named in the URL, keep the tapped question on screen
-# when an open one above it closes (narrow layout), and copy.
-EXPLORER_JS = """
-const wanted = new URLSearchParams(location.search).get('example');
-const input = [...element.querySelectorAll('input')].find((i) => i.value === wanted);
-if (input) {
-  input.checked = true;
-  input.closest('label').nextElementSibling.scrollIntoView();
-}
-element.addEventListener('change', (e) => {
-  e.target.closest('label')?.scrollIntoView({ block: 'nearest' });
-});
+# What HTML cannot do. Both views: copy a query. Explorer: open the example named in the URL, and
+# keep the tapped question on screen when an open one above it closes (narrow layout). Live view: go
+# to the examples tab without a page load, which would lose what was typed.
+COPY_JS = """
 element.addEventListener('click', async (e) => {
   const button = e.target.closest('.ws-copy');
   if (!button) return;
@@ -362,6 +358,25 @@ element.addEventListener('click', async (e) => {
   }
   setTimeout(() => (label.textContent = 'Copy'), 2000);
 });
+"""
+LIVE_JS = f"""{COPY_JS}
+element.addEventListener('click', (e) => {{
+  if (!e.target.closest('.ws-to-examples')) return;
+  const tab = document.querySelector('.ws-views [role=tab]');
+  tab.click();
+  tab.focus();
+}});
+"""
+EXPLORER_JS = f"""{COPY_JS}
+const wanted = new URLSearchParams(location.search).get('example');
+const input = [...element.querySelectorAll('input')].find((i) => i.value === wanted);
+if (input) {{
+  input.checked = true;
+  input.closest('label').nextElementSibling.scrollIntoView();
+}}
+element.addEventListener('change', (e) => {{
+  e.target.closest('label')?.scrollIntoView({{ block: 'nearest' }});
+}});
 """
 
 
@@ -395,15 +410,19 @@ def sql_html(sql: str) -> str:
     return "".join(f'<span class="ws-line">{line}</span>' for line in lines)
 
 
-def _panel_html(name: str, css: str, sql: str, verdict: str, meaning: str) -> str:
-    """One query: whose it is, its verdict in words, what that means, then the SQL."""
+def _panel_html(
+    name: str, css: str, sql: str, verdict: str, meaning: str, is_sql: bool = True
+) -> str:
+    """One query: whose it is, its verdict in words, what that means, then the SQL (or the plain
+    reply, when a live answer is not SQL)."""
     copy = body = ""
     if sql.strip():
         copy = (
             '<button type="button" class="ws-copy"><span role="status">Copy</span>'
-            f'<span class="ws-hidden"> SQL: {name}</span></button>'
+            f'<span class="ws-hidden"> {"SQL" if is_sql else "reply"}: {name}</span></button>'
         )
-        body = f'<pre translate="no"><code>{sql_html(sql)}</code></pre>'
+        shown = sql_html(sql) if is_sql else html.escape(sql.strip())
+        body = f'<pre translate="no"><code>{shown}</code></pre>'
     return (
         f'<section class="ws-panel {css}"><div class="ws-panel-head"><div><h4>{name}</h4>{verdict}'
         f"</div>{copy}</div><p>{meaning}</p>{body}</section>"
@@ -518,6 +537,139 @@ def compare_live(
     return extract_sql(base), extract_sql(tuned)
 
 
+# --- live view -----------------------------------------------------------------------------------
+
+LIVE_MODELS = (("Base model", "ws-is-base"), ("Fine-tuned model", "ws-is-tuned"))
+RUN_LABEL, RUNNING_LABEL = "Generate SQL with both models", "Generating\N{HORIZONTAL ELLIPSIS}"
+_CREATE_TABLE = re.compile(r"\bcreate\b[^;(]*\btable\b", re.IGNORECASE)
+_SQL_START = re.compile(
+    r"(?:\s|\(|--[^\n]*\n|/\*.*?\*/)*(?:SELECT|WITH|VALUES|TABLE|INSERT|UPDATE|DELETE|CREATE|EXPLAIN)\b",
+    re.IGNORECASE | re.DOTALL,
+)
+_RETRY_IN = re.compile(r"Try again in (\d[\w:, ]*)")
+TO_EXAMPLES = (
+    '<button type="button" class="ws-to-examples">Browse the examples scored on the evaluation set'
+    "</button>"
+)
+# Failures a visitor can act on, by exception class name: the ``spaces`` package (0.53.0,
+# spaces/zero/errors.py) exists only on the Hub. The first match in the class hierarchy wins.
+LIVE_ERRORS = {
+    "ZeroGPUQuotaExceeded": (
+        "Your GPU quota does not cover this call",
+        "Each visitor gets a free GPU allowance per day. Signing in to Hugging Face raises it.",
+    ),
+    "ZeroGPUIllegalDuration": (
+        "Your GPU quota does not cover this call",
+        "Each visitor gets a free GPU allowance per day. Signing in to Hugging Face raises it.",
+    ),
+    "ZeroGPUTaskAborted": (
+        "The call ran out of GPU time",
+        "Try a shorter schema: keep only the tables that the question needs.",
+    ),
+    "OutOfMemoryError": (
+        "This schema does not fit in GPU memory",
+        "Shorten it: keep only the tables that the question needs.",
+    ),
+    "ZeroGPUClientError": (  # queue timeout, no GPU, too many calls at once
+        "No GPU is free right now",
+        "The GPUs are shared with other demos. Try again in a minute.",
+    ),
+}
+
+
+def live_problems(question: str, schema: str) -> tuple[str | None, str | None]:
+    """What to fix in each field, or None: checked before any GPU time is spent."""
+    question, schema = question.strip(), schema.strip()
+    ask = fix = None
+    if not question:
+        ask = "Write a question about this database."
+    elif len(question) > QUESTION_LIMIT:
+        ask = f"Shorten it to {QUESTION_LIMIT:,} characters: it has {len(question):,}."
+    if not schema:
+        fix = "Paste the CREATE TABLE statements of your database."
+    elif len(schema) > SCHEMA_LIMIT:
+        fix = (
+            f"Keep only the tables that the question needs: this has {len(schema):,} characters "
+            f"and the limit is {SCHEMA_LIMIT:,}."
+        )
+    elif not _CREATE_TABLE.search(schema):
+        fix = "Use CREATE TABLE statements: it is the format the model was fine-tuned on."
+    return ask, fix
+
+
+def _live_panel(name: str, css: str, sql: str) -> str:
+    """An unscored answer: no verdict, only a warning when there is no SQL in it."""
+    if not sql.strip():
+        return _panel_html(name, css, "", "", "The model returned no SQL for this question.")
+    if _SQL_START.match(sql):
+        return _panel_html(name, css, sql, "", "")
+    return _panel_html(name, css, sql, "", "This reply does not start like a SQL query.", False)
+
+
+def live_html(question: str = "", answers: tuple[str, str] | None = None) -> str:
+    """The answer panels, always in the same frame: empty, waiting (question only) or answered."""
+    if answers:
+        panels = [_live_panel(*m, sql) for m, sql in zip(LIVE_MODELS, answers, strict=True)]
+    else:
+        text = "Writing SQL\N{HORIZONTAL ELLIPSIS}" if question else "Its SQL will appear here."
+        panels = [_panel_html(*m, "", "", text) for m in LIVE_MODELS]
+    title = html.escape(question.strip()) or "Answers"
+    waiting = question and not answers
+    note = (
+        "Calls run one at a time, and the first one can take longer while the GPU starts."
+        if waiting
+        else "Live answers are not scored: the SQL is not run or compared with a gold query."
+    )
+    return (
+        f'<article class="ws-answers" lang="en"><h3 dir="auto">{title}</h3>'
+        f"<p>{note}</p>{''.join(panels)}</article>"
+    )
+
+
+def live_error_html(error: BaseException, has_examples: bool = True) -> str:
+    """What went wrong and what to do next, in place of the answers."""
+    error = getattr(error, "exception", None) or error  # ZeroGPU wraps what the task raised
+    names = [c.__name__ for c in type(error).__mro__]
+    title, action = next(
+        (LIVE_ERRORS[n] for n in names if n in LIVE_ERRORS),
+        ("The models could not answer", "Something failed on the server. Try again."),
+    )
+    if retry := _RETRY_IN.search(str(error)):
+        action += f" It resets in {html.escape(retry.group(1).strip())} (h:mm:ss)."
+    return _notice_html(title, f"{action} Your question and schema are still in the form.",
+                        has_examples, "alert")  # fmt: skip
+
+
+def _notice_html(title: str, text: str, has_examples: bool, role: str = "note") -> str:
+    return (
+        f'<div class="ws-notice" role="{role}" lang="en"><h3>{title}</h3><p>{text}</p>'
+        f"{TO_EXAMPLES if has_examples else ''}</div>"
+    )
+
+
+def live_off_html(has_examples: bool) -> str:
+    return _notice_html(
+        "Live generation is off in this copy",
+        "It was started without loading the models, so there is nothing here to answer a new "
+        "question. Section 3.7 of docs/RUNBOOK.md explains how to publish a copy with them.",
+        has_examples,
+    )
+
+
+def live_steps(
+    ask: Callable[[str, str], tuple[str, str]], question: str, schema: str, has_examples: bool
+) -> Iterator[tuple[str, str]]:
+    """(answers HTML, button label) while waiting and at the end. Never raises: a Gradio error is
+    a toast that disappears, away from the form, and would leave the waiting state on screen."""
+    yield live_html(question), RUNNING_LABEL
+    try:
+        result = live_html(question, ask(schema, question))
+    except Exception as error:
+        logging.getLogger(__name__).exception("live generation failed")
+        result = live_error_html(error, has_examples)
+    yield result, RUN_LABEL
+
+
 # --- look and page frame (tokens documented in docs/ROADMAP.md, "Demo UI") ------------------------
 
 
@@ -573,6 +725,11 @@ def demo_theme() -> Any:
         block_shadow="none",
         code_background_fill="#ffffff",
         code_background_fill_dark="*neutral_950",
+        input_background_fill="#ffffff",
+        input_background_fill_dark="*neutral_950",
+        input_border_width="1px",
+        input_placeholder_color="*neutral_500",
+        input_placeholder_color_dark="*neutral_400",
         input_border_color="#7e8c93",
         input_border_color_dark="*neutral_500",
         link_text_color="*primary_600",
@@ -647,14 +804,28 @@ def build_app(
         live_link = request.query_params.get("view") == "live"
         return gr.Tabs(selected="live") if live_link else gr.skip()
 
-    @_gpu
-    def run_live(schema: str, question: str) -> tuple[str, str]:
-        if live is None:
-            raise gr.Error("Live generation is off here: browse the precomputed examples.")
-        if not schema.strip() or not question.strip():
-            raise gr.Error("Enter a schema and a question.")
+    @_gpu  # also when live is None: a ZeroGPU Space must declare at least one GPU function
+    def ask(schema: str, question: str) -> tuple[str, str]:
+        assert live is not None
         return compare_live(live[0], live[1], schema, question, max_new_tokens)
 
+    # The adapter is switched off on the shared model for the base answer, so two calls must never
+    # overlap. A lock instead of Gradio's queue: a visitor who has to wait sees the waiting state.
+    one_at_a_time = threading.Lock()
+
+    def ask_in_turn(schema: str, question: str) -> tuple[str, str]:
+        with one_at_a_time:
+            answers: tuple[str, str] = ask(schema, question)
+            return answers
+
+    def run_live(question: str, schema: str) -> Iterator[tuple[str, str]]:
+        yield from live_steps(ask_in_turn, question, schema, has_examples)
+
+    def validate(question: str, schema: str) -> list[Any]:
+        problems = live_problems(question, schema)
+        return [gr.validate(problem is None, problem or "") for problem in problems]
+
+    has_examples = bool(data and data["examples"])
     with gr.Blocks(title="Whetstone: base vs fine-tuned text-to-SQL") as app:
         gr.HTML(
             header_html((data or {}).get("adapter")),
@@ -676,23 +847,60 @@ def build_app(
             with gr.Tab("Try it live", id="live"):
                 gr.Markdown("## Ask both models")
                 if live is None:
-                    gr.Markdown("_Live generation is not enabled in this instance._")
-                gr.Markdown(
-                    "Both models answer the same prompt. On a free ZeroGPU Space each visitor has "
-                    "a small daily GPU quota and the first call can be slow (cold start)."
-                )
-                schema_value = next(iter(data["schemas"].values()), "") if data else ""
-                schema_box = gr.Textbox(schema_value, lines=10, label="Schema (CREATE TABLE …)")
-                question_box = gr.Textbox(label="Question")
-                go = gr.Button(
-                    "Generate with both models", variant="primary", interactive=live is not None
-                )
-                with gr.Row():
-                    live_base = gr.Code(language="sql", label="Base model", elem_classes="ws-base")
-                    live_tuned = gr.Code(
-                        language="sql", label="Fine-tuned model", elem_classes="ws-tuned"
+                    gr.HTML(
+                        live_off_html(has_examples),
+                        apply_default_css=False,
+                        elem_classes="ws-frame",
+                        js_on_load=LIVE_JS,
                     )
-                go.click(run_live, [schema_box, question_box], [live_base, live_tuned])
+                else:
+                    gr.Markdown(
+                        "Write a question and compare the SQL that each model writes for the same "
+                        f"prompt, up to {max_new_tokens} tokens each. The hosted demo uses a free "
+                        "shared GPU: the first answer can take a while, and each visitor has a "
+                        "daily quota."
+                    )
+                    with gr.Row(elem_classes="ws-live"):
+                        with gr.Column():
+                            question_box = gr.Textbox(
+                                label="Question",
+                                placeholder=f"For example: {data['examples'][0]['question']}"
+                                if data and has_examples
+                                else None,
+                                max_lines=6,
+                                html_attributes=gr.InputHTMLAttributes(enterkeyhint="go"),
+                            )
+                            schema_box = gr.Textbox(
+                                next(iter(data["schemas"].values()), "") if data else "",
+                                label="Database schema",
+                                info="CREATE TABLE statements. Replace the example with your own."
+                                if has_examples
+                                else "CREATE TABLE statements of your database.",
+                                lines=12,
+                                max_lines=12,
+                                elem_classes="ws-schema",
+                                html_attributes=gr.InputHTMLAttributes(
+                                    autocapitalize="off", autocorrect="off", spellcheck=False
+                                ),
+                            )
+                            go = gr.Button(RUN_LABEL, variant="primary")
+                        with gr.Column():
+                            answers = gr.HTML(
+                                live_html(),
+                                apply_default_css=False,
+                                elem_classes="ws-frame",
+                                js_on_load=LIVE_JS,
+                            )
+                    gr.on(  # one event for both triggers: repeated clicks are ignored while it runs
+                        [go.click, question_box.submit],
+                        run_live,
+                        [question_box, schema_box],
+                        [answers, go],
+                        validator=validate,
+                        concurrency_limit=20,  # waiting included; see one_at_a_time
+                        show_progress="minimal",  # hidden by the CSS, announced to screen readers
+                        show_progress_on=answers,
+                    )
         gr.HTML(footer_html(), apply_default_css=False, elem_classes="ws-frame")
         app.load(open_view, None, views, queue=False, show_progress="hidden")
     return app
