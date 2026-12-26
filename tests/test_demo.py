@@ -137,6 +137,7 @@ def test_cli_stages_a_self_contained_space(tmp_path: Path, files: tuple[Path, Pa
     assert "singer" in data["schemas"]["db"]
     assert "  - user/adapter\n" in (out / "README.md").read_text(encoding="utf-8")
     assert {p.name for p in (out / "whetstone").iterdir()} == set(demo.RUNTIME_MODULES)
+    assert (out / "whetstone" / "demo.css").read_bytes() == demo.CSS_FILE.read_bytes()
     # The staged copy imports without the eval/database stack (what the Space installs).
     code = (
         "import sys; import whetstone.demo as d; "
@@ -154,6 +155,7 @@ def test_space_template_meets_hub_and_zerogpu_rules() -> None:
     app = (demo.SPACE_TEMPLATE / "app.py").read_text(encoding="utf-8")
     # `spaces` patches CUDA at import time, so it must come before the code that loads the model.
     assert app.index("import spaces") < app.index("from whetstone")
+    assert "**launch_options()" in app  # Gradio 6 takes theme and CSS in launch, not in Blocks
 
 
 def test_load_examples_missing_and_wrong_version(tmp_path: Path) -> None:
@@ -188,3 +190,30 @@ def test_build_app_with_and_without_examples(files: tuple[Path, Path, Path]) -> 
 
     assert isinstance(demo.build_app(None), gr.Blocks)
     assert isinstance(demo.build_app(demo.build_examples(*files, {"db": SCHEMA})), gr.Blocks)
+
+
+def test_page_frame_links_and_escaping() -> None:
+    assert "Model card" not in demo.header_html(None)  # no adapter repo, no dead link
+    assert 'href="https://huggingface.co/user/adapter"' in demo.header_html("user/adapter")
+    assert "<b>" not in demo.header_html('"><b>x')
+    assert demo.BASE_MODEL in demo.header_html(None)
+    css = demo.CSS_FILE.read_text(encoding="utf-8")
+    assert "border-top: 3px solid var(--ws-base)" in css  # the SQL panels keep the colour key
+    assert "border-top-color: var(--ws-tuned)" in css
+    assert "Quarry" in demo.footer_html() and "Assay" in demo.footer_html()
+
+
+def test_bundled_fonts_have_latin_letters() -> None:
+    """Gradio 6.34 ships some subset files without Latin letters: they fail silently."""
+    from fontTools.ttLib import TTFont  # type: ignore[import-untyped]
+    from gradio.themes.utils.fonts import LocalFont, font_file_path, local_font_available
+
+    theme = demo.launch_options()["theme"]
+    local = [f for f in [*theme._font, *theme._font_mono] if isinstance(f, LocalFont)]
+    assert {f.name for f in local} == {"IBM Plex Sans", "IBM Plex Mono"}
+    for font in local:
+        for weight in font.weights:
+            cmap = TTFont(font_file_path(font.name, weight)).getBestCmap()
+            assert {ord("A"), ord("z"), ord("0")} <= set(cmap), (font.name, weight)
+    # A bundled weight would replace the Google Fonts one with such a subset.
+    assert not local_font_available("Chakra Petch", (700,))

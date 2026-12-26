@@ -207,3 +207,10 @@ interview question with a short answer.
 - Trade-off: one seed per Colab session gives a usable partial sweep early, but needs 3 sessions.
 - Q: A sweep CI resamples items; what does it miss? A: Training-seed variance (only 3 seeds) and
   multiple comparisons: with 8 values tested, one "significant" gap can be luck.
+
+## Demo UI — design system and page structure (UI-1)
+- Concepts: design tokens with one meaning per colour (straw = base, blue = fine-tuned); theme for
+  components vs CSS for layout; font subsets: a file can load and still lack the letters you need.
+- Trade-off: the heading font comes from Google Fonts (one external request) to avoid a binary in git.
+- Q: The page looked fine but the heading font was wrong; how was it found? A: `document.fonts` said
+  "loaded", but the bundled file had no Latin glyphs; a test now checks the bundled fonts' cmap.
