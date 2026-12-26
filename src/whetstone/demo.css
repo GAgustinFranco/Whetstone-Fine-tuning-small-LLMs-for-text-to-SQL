@@ -17,6 +17,7 @@
   --ws-measure: 70ch;
   --ws-gap: 16px;
   --ws-section: 40px;
+  --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ws-display: "Chakra Petch", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
 }
@@ -873,6 +874,79 @@ button:focus-visible {
   .ws-live {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* --- motion ----------------------------------------------------------------------------------
+   Only two things move: a button under the pointer, and the edge of the live panels while the
+   models write. Numbers, charts, tabs and examples change at once. */
+
+.ws-live button.primary {
+  transition:
+    transform 160ms var(--ws-ease-out),
+    background-color 160ms ease;
+}
+
+.ws-copy {
+  transition: transform 160ms var(--ws-ease-out);
+}
+
+/* No press while a call runs: Gradio ignores that click. Not for keyboard presses either. */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-live:not(:has(.ws-waiting)) button.primary:active:not(:focus-visible),
+  .ws-copy:active:not(:focus-visible) {
+    transform: scale(0.97);
+  }
+}
+
+/* Waiting: a stroke in the model's colour runs along a bare edge; the answer has the full edge. */
+.ws-waiting .ws-panel {
+  position: relative;
+  border-top-color: var(--border-color-primary);
+  clip-path: inset(0);
+}
+
+.ws-waiting .ws-panel::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 25%;
+  height: 3px;
+  background: var(--ws-model);
+  animation: ws-stroke 1.6s linear infinite;
+}
+
+@keyframes ws-stroke {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes ws-breathe {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-waiting .ws-panel::before {
+    width: 100%;
+    animation: ws-breathe 1.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Gradio's own motion: the tab underline grows on every switch, keyboard included, and an HTML
+   block fades to 20% and back when a call starts, which reads as a flicker. */
+.ws-views > .tab-wrapper button[role="tab"].selected::after {
+  animation: none;
+}
+
+.ws-frame .html-container {
+  opacity: 1;
+  transition: none;
 }
 
 /* --- footer ---------------------------------------------------------------------------------- */

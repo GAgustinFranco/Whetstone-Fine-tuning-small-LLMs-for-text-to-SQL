@@ -301,6 +301,7 @@ def test_live_answers_have_no_verdict_and_worst_cases() -> None:
         assert page.count("<section") == 2 and "ws-verdict" not in page and "ws-pair" not in page
         assert "<b>" not in page and "<script" not in page
     assert "Writing SQL" in frames[1] and "ws-copy" not in frames[1]
+    assert ["ws-waiting" in page for page in frames] == [False, True, False, False]  # moving edge
     empty, answered = re.findall(r"<section.*?</section>", frames[2])
     assert "returned no SQL" in empty and "ws-copy" not in empty and "SELECT" in answered
     prose, sql = re.findall(r"<section.*?</section>", frames[3])
