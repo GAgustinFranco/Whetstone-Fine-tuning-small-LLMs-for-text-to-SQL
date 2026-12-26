@@ -621,7 +621,8 @@ def live_html(question: str = "", answers: tuple[str, str] | None = None) -> str
         else "Live answers are not scored: the SQL is not run or compared with a gold query."
     )
     return (
-        f'<article class="ws-answers" lang="en"><h3 dir="auto">{title}</h3>'
+        f'<article class="ws-answers{" ws-waiting" if waiting else ""}" lang="en">'
+        f'<h3 dir="auto">{title}</h3>'
         f"<p>{note}</p>{''.join(panels)}</article>"
     )
 

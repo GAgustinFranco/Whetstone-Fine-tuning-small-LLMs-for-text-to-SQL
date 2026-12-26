@@ -189,7 +189,7 @@ nothing else); every number comes from the metrics files, with its CI and the sa
 - [x] **UI-2 Results view**: metrics with 95% CIs and outcome counts as visuals
 - [x] **UI-3 Examples explorer**: pick an example, compare SQL and verdicts, deep links
 - [x] **UI-4 Live view**: form, loading, error, quota and disabled states
-- [ ] **UI-5 Motion**: restrained, interruptible, reduced-motion aware
+- [x] **UI-5 Motion**: restrained, interruptible, reduced-motion aware
 - [ ] **UI-6 Mobile, accessibility, layout shift**: final audit and README screenshots (also:
   Gradio sets `<html lang>` from the browser, not from the English content; heading font swap)
 
@@ -222,5 +222,9 @@ one), which is also the colour key. Everything else is flat: hairlines, no shado
 - Live (`live_*` functions): form beside the answers, stacked below 860px. Empty, waiting and answered
   states share the explorer's panels, never with a verdict. Field errors use Gradio's `validator`
   (before any GPU time); failures replace the answers with a notice (`LIVE_ERRORS`, keyed by the
-  class names in `spaces`) and keep the form. With no model there is a reason instead of a form. No
-  motion yet: the waiting state is text only (UI-5).
+  class names in `spaces`) and keep the form. With no model there is a reason instead of a form.
+- Motion (CSS only, `transform`/`opacity`): press feedback on the generate and copy buttons
+  (`scale(0.97)`, 160ms `--ws-ease-out`, pointer only) and, while waiting, a stroke along the bare
+  edge of each live panel (`.ws-waiting`, 1.6s linear loop; the answer gets the full edge). Reduced
+  motion: no press scale, the edge fades instead of moving. Numbers, charts, tabs, examples and
+  arriving answers change at once; Gradio's tab underline growth and call-start fade are off.

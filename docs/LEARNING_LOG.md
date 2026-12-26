@@ -235,3 +235,10 @@ interview question with a short answer.
 - Trade-off: a lock with an instant waiting state hides the queue position that Gradio's queue shows.
 - Q: Why must live calls not overlap? A: The base answer comes from switching the LoRA adapter off on the
   shared model; a parallel call could run its "fine-tuned" pass without the adapter.
+
+## Demo UI — motion (UI-5)
+- Concepts: animate only with a purpose (feedback, state); transitions reverse from the current value,
+  keyframes restart, so keyframes are for loops; `transform`/`opacity` skip layout and paint.
+- Trade-off: no fade on arriving answers: it would replay each time the tab is reopened and delay reading.
+- Q: What should `prefers-reduced-motion` do to a loading sign? A: Remove the movement, not the
+  information: here a stroke that travels becomes an edge that fades in place.
