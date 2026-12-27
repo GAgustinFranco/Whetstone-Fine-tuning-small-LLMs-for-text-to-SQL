@@ -149,6 +149,42 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 
 ![Training and eval loss curves](training_curves.png)
 
+**Hyperparameter sweeps** (one factor at a time; EX % mean ± sample std over training seeds; each run's item-level CI is in its metrics file. A gap smaller than the seed std is not evidence of a difference).
+
+Sweep `t10`
+
+| Axis | Value | Train records | spider_val EX % | quarry_gold EX % | Final eval loss |
+|---|---|---|---|---|---|
+| rank | 8 | 4000 | 52.9 ± 1.8 (3 seeds) | - | 0.2003 |
+| rank | 16 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| rank | 32 | 4000 | 59.3 ± 0.5 (3 seeds) | - | 0.1885 |
+| learning_rate | 0.0001 | 4000 | 51.7 ± 1.3 (3 seeds) | - | 0.2007 |
+| learning_rate | 0.0002 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| learning_rate | 0.0004 | 4000 | 59.3 ± 0.7 (3 seeds) | - | 0.1881 |
+| data_mix | mixed | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| data_mix | benchmark | 4000 | 56.3 ± 1.2 (3 seeds) | 16.3 ± 1.5 (3 seeds) | 0.1910 |
+| data_mix | domain | 405 | 43.8 ± 1.3 (3 seeds) | 35.3 ± 2.3 (3 seeds) | 1.4523 |
+| train_size | 1000 | 1000 | 49.7 ± 1.5 (3 seeds) | - | 0.2716 |
+| train_size | 2000 | 2000 | 54.2 ± 1.5 (3 seeds) | - | 0.2104 |
+| train_size | 4000 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+
+Paired difference against the default point (same items and seeds; the CI resamples items only, not training seeds, and is not corrected for the number of comparisons)
+
+| Axis | Value - default | Eval set | Seeds | Items | Δ EX pp [CI] | Significant |
+|---|---|---|---|---|---|---|
+| rank | 8 - 16 | spider_val | 3 | 400 | -2.8 [-4.5, -1.0] | yes |
+| rank | 32 - 16 | spider_val | 3 | 400 | +3.7 [+1.6, +5.8] | yes |
+| learning_rate | 0.0001 - 0.0002 | spider_val | 3 | 400 | -3.9 [-6.0, -1.9] | yes |
+| learning_rate | 0.0004 - 0.0002 | spider_val | 3 | 400 | +3.7 [+1.8, +5.6] | yes |
+| data_mix | benchmark - mixed | spider_val | 3 | 400 | +0.7 [-1.5, +2.8] | no (CI includes 0) |
+| data_mix | benchmark - mixed | quarry_gold | 3 | 100 | -16.0 [-24.3, -9.0] | yes |
+| data_mix | domain - mixed | spider_val | 3 | 400 | -11.9 [-16.2, -7.5] | yes |
+| data_mix | domain - mixed | quarry_gold | 3 | 100 | +3.0 [-2.0, +8.0] | no (CI includes 0) |
+| train_size | 1000 - 4000 | spider_val | 3 | 400 | -6.0 [-9.2, -2.5] | yes |
+| train_size | 2000 - 4000 | spider_val | 3 | 400 | -1.4 [-3.8, +0.8] | no (CI includes 0) |
+
+![Sweep t10](sweep_t10.png)
+
 ### Error analysis and checks (T11)
 
 **Failure taxonomy** (rule-based labels from predicted vs gold SQL and the execution error, docs/EVALUATION.md; primary label per failed item, summed over seeds).
@@ -176,6 +212,33 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 |---|---|---|---|---|---|---|
 | lora-qwen05b | 5 | 0.1887 (step 497) | 0.1887 (step 497) | +0.0% | 0.0826 | still_improving |
 | qlora-qwen05b | 5 | 0.1973 (step 497) | 0.1973 (step 497) | +0.0% | 0.0906 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s1 | 3 | 0.1998 (step 250) | 0.1998 (step 250) | +0.0% | 0.0598 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s2 | 3 | 0.2016 (step 250) | 0.2016 (step 250) | +0.0% | 0.0183 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s3 | 3 | 0.2008 (step 250) | 0.2008 (step 250) | +0.0% | 0.0396 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s1 | 3 | 0.1936 (step 250) | 0.1936 (step 250) | +0.0% | 0.0622 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s2 | 3 | 0.1896 (step 250) | 0.1896 (step 250) | +0.0% | 0.0494 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s3 | 3 | 0.1897 (step 200) | 0.1897 (step 250) | +0.0% | 0.0499 | plateau |
+| t10/r16-lr0.0002-domain-n4000-s1 | 3 | 1.3470 (step 100) | 1.4736 (step 250) | +9.4% | 1.4734 | overfitting |
+| t10/r16-lr0.0002-domain-n4000-s2 | 3 | 1.4403 (step 100) | 1.5218 (step 250) | +5.7% | 1.5217 | overfitting |
+| t10/r16-lr0.0002-domain-n4000-s3 | 3 | 1.2694 (step 100) | 1.3614 (step 250) | +7.2% | 1.3613 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s1 | 3 | 0.2211 (step 100) | 0.2731 (step 250) | +23.5% | 0.2353 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s2 | 3 | 0.2250 (step 100) | 0.2718 (step 250) | +20.8% | 0.2315 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s3 | 3 | 0.2258 (step 100) | 0.2700 (step 250) | +19.6% | 0.2266 | overfitting |
+| t10/r16-lr0.0002-mixed-n2000-s1 | 3 | 0.2065 (step 200) | 0.2089 (step 250) | +1.2% | 0.1045 | plateau |
+| t10/r16-lr0.0002-mixed-n2000-s2 | 3 | 0.2103 (step 100) | 0.2134 (step 250) | +1.5% | 0.1203 | plateau |
+| t10/r16-lr0.0002-mixed-n2000-s3 | 3 | 0.2089 (step 250) | 0.2089 (step 250) | +0.0% | 0.1317 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s1 | 3 | 0.1937 (step 250) | 0.1937 (step 250) | +0.0% | 0.0704 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s2 | 3 | 0.1943 (step 250) | 0.1943 (step 250) | +0.0% | 0.0286 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s3 | 3 | 0.1944 (step 250) | 0.1944 (step 250) | +0.0% | 0.0534 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s1 | 3 | 0.1873 (step 250) | 0.1873 (step 250) | +0.0% | 0.0766 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s2 | 3 | 0.1880 (step 250) | 0.1880 (step 250) | +0.0% | 0.0397 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s3 | 3 | 0.1891 (step 250) | 0.1891 (step 250) | +0.0% | 0.0646 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s1 | 3 | 0.1865 (step 250) | 0.1865 (step 250) | +0.0% | 0.0749 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s2 | 3 | 0.1899 (step 250) | 0.1899 (step 250) | +0.0% | 0.0390 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s3 | 3 | 0.1891 (step 250) | 0.1891 (step 250) | +0.0% | 0.0632 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s1 | 3 | 0.1990 (step 250) | 0.1990 (step 250) | +0.0% | 0.0640 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s2 | 3 | 0.2007 (step 250) | 0.2007 (step 250) | +0.0% | 0.0239 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s3 | 3 | 0.2011 (step 250) | 0.2011 (step 250) | +0.0% | 0.0467 | still_improving |
 
 **Leakage audit** (eval items with a training match; skeleton = same SQL template with other literals, informational).
 

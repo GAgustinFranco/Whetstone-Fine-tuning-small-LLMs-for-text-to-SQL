@@ -1,0 +1,498 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "c27abd3c666f3520e776b3d7b9559b1f6eebdf25",
+    "git_dirty": false,
+    "config_hash": "4e5552cf8678167d0385750f8288a65c46a7dac8607dfa708cb0d3aeba09b304",
+    "seed": 1,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-27T15:00:03+00:00"
+  },
+  "sweep": {
+    "name": "t10",
+    "base_config": "configs/lora.yaml",
+    "predict_config": "configs/base.yaml",
+    "output_root": "outputs/sweeps",
+    "results_root": "results/sweeps",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "max_steps": 250,
+    "subset_seed": 0,
+    "predict_batch_size": 8,
+    "data_mixes": {
+      "benchmark": [
+        "data/processed/spider/train.jsonl"
+      ],
+      "domain": [
+        "data/processed/quarry/quarry_domain.jsonl"
+      ],
+      "mixed": [
+        "data/processed/spider/train.jsonl",
+        "data/processed/quarry/quarry_domain.jsonl"
+      ]
+    },
+    "defaults": {
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000
+    },
+    "axes": {
+      "rank": [
+        8,
+        16,
+        32
+      ],
+      "learning_rate": [
+        0.0001,
+        0.0002,
+        0.0004
+      ],
+      "data_mix": [
+        "benchmark",
+        "domain",
+        "mixed"
+      ],
+      "train_size": [
+        1000,
+        2000,
+        4000
+      ]
+    },
+    "evals": [
+      {
+        "name": "spider_val",
+        "engine": "sqlite",
+        "eval_file": "data/processed/spider/val.jsonl",
+        "database_dir": "data/raw/spider/spider_data/database",
+        "db_url": null,
+        "limit": 400,
+        "axes": []
+      },
+      {
+        "name": "quarry_gold",
+        "engine": "postgres",
+        "eval_file": "data/external/quarry/text_to_sql_gold.json",
+        "database_dir": null,
+        "db_url": "postgresql://whetstone:whetstone@localhost:5432/ecommerce",
+        "limit": null,
+        "axes": [
+          "data_mix"
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run": "r8-lr0.0002-mixed-n4000-s1",
+      "seed": 1,
+      "rank": 8,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n4000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank",
+        "learning_rate",
+        "data_mix",
+        "train_size"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r32-lr0.0002-mixed-n4000-s1",
+      "seed": 1,
+      "rank": 32,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0001-mixed-n4000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0004-mixed-n4000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0004,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-benchmark-n4000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "benchmark",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-domain-n4000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "domain",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n1000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 1000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n2000-s1",
+      "seed": 1,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 2000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r8-lr0.0002-mixed-n4000-s2",
+      "seed": 2,
+      "rank": 8,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n4000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank",
+        "learning_rate",
+        "data_mix",
+        "train_size"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r32-lr0.0002-mixed-n4000-s2",
+      "seed": 2,
+      "rank": 32,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0001-mixed-n4000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0004-mixed-n4000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0004,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-benchmark-n4000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "benchmark",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-domain-n4000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "domain",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n1000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 1000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n2000-s2",
+      "seed": 2,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 2000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r8-lr0.0002-mixed-n4000-s3",
+      "seed": 3,
+      "rank": 8,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n4000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank",
+        "learning_rate",
+        "data_mix",
+        "train_size"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r32-lr0.0002-mixed-n4000-s3",
+      "seed": 3,
+      "rank": 32,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "rank"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0001-mixed-n4000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0001,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0004-mixed-n4000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0004,
+      "data_mix": "mixed",
+      "train_size": 4000,
+      "axes": [
+        "learning_rate"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-benchmark-n4000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "benchmark",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-domain-n4000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "domain",
+      "train_size": 4000,
+      "axes": [
+        "data_mix"
+      ],
+      "evals": [
+        "spider_val",
+        "quarry_gold"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n1000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 1000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    },
+    {
+      "run": "r16-lr0.0002-mixed-n2000-s3",
+      "seed": 3,
+      "rank": 16,
+      "learning_rate": 0.0002,
+      "data_mix": "mixed",
+      "train_size": 2000,
+      "axes": [
+        "train_size"
+      ],
+      "evals": [
+        "spider_val"
+      ]
+    }
+  ]
+}

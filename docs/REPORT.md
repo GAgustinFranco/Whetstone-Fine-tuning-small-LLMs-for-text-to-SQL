@@ -5,21 +5,23 @@ analytics schema as well as (or better than) prompting the same model or wrappin
 retrieval + repair agent? This report describes how Whetstone answers that question, the results
 the committed metrics files support, how the model fails, and what the setup cannot show.
 
-> **Status (2026-12-23).** Committed result files: base-model baselines (RUNBOOK 3.1,
+> **Status (2026-12-27).** Committed result files: base-model baselines (RUNBOOK 3.1,
 > `results/baselines/`, code at `9ba76ff`), the LoRA and QLoRA runs (RUNBOOK 3.2,
 > `results/train/{lora,qlora}-qwen05b/`, code at `bdcdaaf`: the only change from `9ba76ff` is
 > micro-batch 4 x accumulation 4 instead of 8 x 2, same effective batch 16, after micro-batch 8 ran
 > out of memory on a Colab T4), the error analysis and checks (RUNBOOK 3.4, `results/analysis/`,
-> code at `abdd831`: taxonomy, overfitting, forgetting, Spider and Quarry leakage audits), GGUF
+> code at `abdd831`: taxonomy, forgetting, Spider and Quarry leakage audits), the 27 sweep runs
+> (RUNBOOK 3.3, `results/sweeps/t10/`, all at `c27abd3` with a clean checkout, Tesla T4), the
+> overfitting diagnosis re-run on CPU at `2da98b3` to add them (the two 3.2 entries are unchanged), GGUF
 > parity of `lora-qwen05b` (RUNBOOK 3.5, `results/export/lora-qwen05b/`, code at `42faf5f`; the
 > adapter and GGUF files are on the Hub as `GAgustinFranco/whetstone-sql-qwen05b`), the base and
 > fine-tuned model inside Quarry's agent with their Assay comparisons (RUNBOOK 3.6,
 > `results/quarry/`, `results/assay/`, code at `8f05dee`, Quarry at `f0f06df`, Assay at `1d1c45c`)
 > and two reference runs copied from Quarry (`results/quarry/REFERENCE.md`). The 3.2 files are flagged
 > `git_dirty` because the 3.1 result files were untracked in the same checkout; likewise every 3.4
-> file after `taxonomy.json` (the first one written) and every 3.5 file after
+> file after `taxonomy.json` (the first one written), the re-run overfitting file and every 3.5 file after
 > `parity_q8_0_raw.json`, and every Whetstone file of 3.6 (breakdowns and Assay exports) after
-> `assay_results_whetstone-zero_shot-base.json`. **Not run yet:** sweeps (3.3) and DPO (3.8);
+> `assay_results_whetstone-zero_shot-base.json`. **Not run yet:** DPO (3.8);
 > the demo Space (3.7) is built but not deployed
 > ([Traceability](#7-traceability-every-number-and-its-file)). The results section is
 > regenerated from `results/` by `uv run python -m whetstone.report`.
@@ -52,6 +54,8 @@ the committed metrics files support, how the model fails, and what the setup can
 - **Sweeps** (T10, `configs/sweep.yaml`): one factor at a time around those defaults (rank,
   learning rate, data mix, data size), 3 training seeds per point, fixed compute (250 steps).
   Selection uses Spider's held-out training databases, never Spider dev or Quarry's eval set.
+  The published adapter was trained before the sweeps, with the defaults: no sweep result has been
+  applied to it.
 - **Preference tuning** (T16, optional, `configs/dpo.yaml`): the SFT adapter samples 4 candidates
   per training prompt; pairs are labelled by execution only (matches the gold result or not);
   DPO (beta 0.1) continues the SFT adapter. Compared with its own SFT run, paired on the same
@@ -258,6 +262,42 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 
 ![Training and eval loss curves](figures/training_curves.png)
 
+**Hyperparameter sweeps** (one factor at a time; EX % mean ± sample std over training seeds; each run's item-level CI is in its metrics file. A gap smaller than the seed std is not evidence of a difference).
+
+Sweep `t10`
+
+| Axis | Value | Train records | spider_val EX % | quarry_gold EX % | Final eval loss |
+|---|---|---|---|---|---|
+| rank | 8 | 4000 | 52.9 ± 1.8 (3 seeds) | - | 0.2003 |
+| rank | 16 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| rank | 32 | 4000 | 59.3 ± 0.5 (3 seeds) | - | 0.1885 |
+| learning_rate | 0.0001 | 4000 | 51.7 ± 1.3 (3 seeds) | - | 0.2007 |
+| learning_rate | 0.0002 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| learning_rate | 0.0004 | 4000 | 59.3 ± 0.7 (3 seeds) | - | 0.1881 |
+| data_mix | mixed | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+| data_mix | benchmark | 4000 | 56.3 ± 1.2 (3 seeds) | 16.3 ± 1.5 (3 seeds) | 0.1910 |
+| data_mix | domain | 405 | 43.8 ± 1.3 (3 seeds) | 35.3 ± 2.3 (3 seeds) | 1.4523 |
+| train_size | 1000 | 1000 | 49.7 ± 1.5 (3 seeds) | - | 0.2716 |
+| train_size | 2000 | 2000 | 54.2 ± 1.5 (3 seeds) | - | 0.2104 |
+| train_size | 4000 | 4000 | 55.7 ± 1.9 (3 seeds) | 32.3 ± 2.3 (3 seeds) | 0.1941 |
+
+Paired difference against the default point (same items and seeds; the CI resamples items only, not training seeds, and is not corrected for the number of comparisons)
+
+| Axis | Value - default | Eval set | Seeds | Items | Δ EX pp [CI] | Significant |
+|---|---|---|---|---|---|---|
+| rank | 8 - 16 | spider_val | 3 | 400 | -2.8 [-4.5, -1.0] | yes |
+| rank | 32 - 16 | spider_val | 3 | 400 | +3.7 [+1.6, +5.8] | yes |
+| learning_rate | 0.0001 - 0.0002 | spider_val | 3 | 400 | -3.9 [-6.0, -1.9] | yes |
+| learning_rate | 0.0004 - 0.0002 | spider_val | 3 | 400 | +3.7 [+1.8, +5.6] | yes |
+| data_mix | benchmark - mixed | spider_val | 3 | 400 | +0.7 [-1.5, +2.8] | no (CI includes 0) |
+| data_mix | benchmark - mixed | quarry_gold | 3 | 100 | -16.0 [-24.3, -9.0] | yes |
+| data_mix | domain - mixed | spider_val | 3 | 400 | -11.9 [-16.2, -7.5] | yes |
+| data_mix | domain - mixed | quarry_gold | 3 | 100 | +3.0 [-2.0, +8.0] | no (CI includes 0) |
+| train_size | 1000 - 4000 | spider_val | 3 | 400 | -6.0 [-9.2, -2.5] | yes |
+| train_size | 2000 - 4000 | spider_val | 3 | 400 | -1.4 [-3.8, +0.8] | no (CI includes 0) |
+
+![Sweep t10](figures/sweep_t10.png)
+
 ### Error analysis and checks (T11)
 
 **Failure taxonomy** (rule-based labels from predicted vs gold SQL and the execution error, docs/EVALUATION.md; primary label per failed item, summed over seeds).
@@ -285,6 +325,33 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 |---|---|---|---|---|---|---|
 | lora-qwen05b | 5 | 0.1887 (step 497) | 0.1887 (step 497) | +0.0% | 0.0826 | still_improving |
 | qlora-qwen05b | 5 | 0.1973 (step 497) | 0.1973 (step 497) | +0.0% | 0.0906 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s1 | 3 | 0.1998 (step 250) | 0.1998 (step 250) | +0.0% | 0.0598 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s2 | 3 | 0.2016 (step 250) | 0.2016 (step 250) | +0.0% | 0.0183 | still_improving |
+| t10/r16-lr0.0001-mixed-n4000-s3 | 3 | 0.2008 (step 250) | 0.2008 (step 250) | +0.0% | 0.0396 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s1 | 3 | 0.1936 (step 250) | 0.1936 (step 250) | +0.0% | 0.0622 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s2 | 3 | 0.1896 (step 250) | 0.1896 (step 250) | +0.0% | 0.0494 | still_improving |
+| t10/r16-lr0.0002-benchmark-n4000-s3 | 3 | 0.1897 (step 200) | 0.1897 (step 250) | +0.0% | 0.0499 | plateau |
+| t10/r16-lr0.0002-domain-n4000-s1 | 3 | 1.3470 (step 100) | 1.4736 (step 250) | +9.4% | 1.4734 | overfitting |
+| t10/r16-lr0.0002-domain-n4000-s2 | 3 | 1.4403 (step 100) | 1.5218 (step 250) | +5.7% | 1.5217 | overfitting |
+| t10/r16-lr0.0002-domain-n4000-s3 | 3 | 1.2694 (step 100) | 1.3614 (step 250) | +7.2% | 1.3613 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s1 | 3 | 0.2211 (step 100) | 0.2731 (step 250) | +23.5% | 0.2353 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s2 | 3 | 0.2250 (step 100) | 0.2718 (step 250) | +20.8% | 0.2315 | overfitting |
+| t10/r16-lr0.0002-mixed-n1000-s3 | 3 | 0.2258 (step 100) | 0.2700 (step 250) | +19.6% | 0.2266 | overfitting |
+| t10/r16-lr0.0002-mixed-n2000-s1 | 3 | 0.2065 (step 200) | 0.2089 (step 250) | +1.2% | 0.1045 | plateau |
+| t10/r16-lr0.0002-mixed-n2000-s2 | 3 | 0.2103 (step 100) | 0.2134 (step 250) | +1.5% | 0.1203 | plateau |
+| t10/r16-lr0.0002-mixed-n2000-s3 | 3 | 0.2089 (step 250) | 0.2089 (step 250) | +0.0% | 0.1317 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s1 | 3 | 0.1937 (step 250) | 0.1937 (step 250) | +0.0% | 0.0704 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s2 | 3 | 0.1943 (step 250) | 0.1943 (step 250) | +0.0% | 0.0286 | still_improving |
+| t10/r16-lr0.0002-mixed-n4000-s3 | 3 | 0.1944 (step 250) | 0.1944 (step 250) | +0.0% | 0.0534 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s1 | 3 | 0.1873 (step 250) | 0.1873 (step 250) | +0.0% | 0.0766 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s2 | 3 | 0.1880 (step 250) | 0.1880 (step 250) | +0.0% | 0.0397 | still_improving |
+| t10/r16-lr0.0004-mixed-n4000-s3 | 3 | 0.1891 (step 250) | 0.1891 (step 250) | +0.0% | 0.0646 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s1 | 3 | 0.1865 (step 250) | 0.1865 (step 250) | +0.0% | 0.0749 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s2 | 3 | 0.1899 (step 250) | 0.1899 (step 250) | +0.0% | 0.0390 | still_improving |
+| t10/r32-lr0.0002-mixed-n4000-s3 | 3 | 0.1891 (step 250) | 0.1891 (step 250) | +0.0% | 0.0632 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s1 | 3 | 0.1990 (step 250) | 0.1990 (step 250) | +0.0% | 0.0640 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s2 | 3 | 0.2007 (step 250) | 0.2007 (step 250) | +0.0% | 0.0239 | still_improving |
+| t10/r8-lr0.0002-mixed-n4000-s3 | 3 | 0.2011 (step 250) | 0.2011 (step 250) | +0.0% | 0.0467 | still_improving |
 
 **Leakage audit** (eval items with a training match; skeleton = same SQL template with other literals, informational).
 
@@ -301,6 +368,33 @@ Quarry's eval items (gold + adapted). EX and valid SQL: mean over seeds or repet
 | outputs/lora-qwen05b/adapter | 67.5 [52.5, 82.5] | -2.5 [-12.5, 7.5] | no |
 | outputs/qlora-qwen05b/adapter | 60.0 [42.5, 75.0] | -10.0 [-22.5, 0.0] | no |
 <!-- report:full:end -->
+
+### What the sweeps show (T10)
+
+27 runs: 9 settings x training seeds 1-3, 250 steps each. Every number is from the generated
+sweep tables above; differences are paired against the default point (rank 16, learning rate 2e-4,
+mixed data, 4000 records) on the 400 `spider_val` items.
+
+- **Two settings beat the default on the selection set**: rank 32 (+3.7 pp [+1.6, +5.8]) and
+  learning rate 4e-4 (+3.7 pp [+1.8, +5.6]). Each is better than the default in all three seeds
+  (rank 32: +2.2, +3.0, +5.8 pp; 4e-4: +2.2, +4.0, +4.8 pp). Both are the largest value tried, so
+  the sweep does not show where the gain stops, and they were not tried together, so nothing here
+  says whether the two gains add up.
+- **Less capacity or a lower rate is worse**: rank 8 (-2.8 pp [-4.5, -1.0]) and 1e-4 (-3.9 pp
+  [-6.0, -1.9]).
+- **Data size**: 1000 records lose 6.0 pp [-9.2, -2.5] at the same number of steps. 2000 against
+  4000 is **not significant** (-1.4 pp [-3.8, +0.8]).
+- **Data mix, on `spider_val`**: Spider only against mixed is **not significant** (+0.7 pp [-1.5,
+  +2.8]); domain only is worse (-11.9 pp [-16.2, -7.5]).
+- **Data mix, on Quarry gold** (ablation only, 100 items, never used to select): without the domain
+  data EX drops by 16.0 pp [-24.3, -9.0]. Domain only against mixed is **not significant** (+3.0
+  pp [-2.0, +8.0]). The domain pool has 405 records, so that point also changes the data size and
+  repeats each record about 10 times.
+
+How far this goes: the CIs resample items, not training seeds (three per point), and are not
+corrected for the 10 comparisons in the table. The runs are shorter than the main one (250 against
+497 steps), so a gain here is a reason to test a setting in the full run, not a measured
+improvement of the published model.
 
 ### GGUF export and parity (T12)
 
@@ -421,7 +515,10 @@ How failures are analysed (`whetstone.analysis`, rules in docs/EVALUATION.md, "E
   loss keeps falling). RUNBOOK 3.4. Both runs are `still_improving` ("Overfitting diagnosis"
   table): the lowest eval loss is the last of 5 eval points (step 497; LoRA 0.1887, QLoRA
   0.1973), with a final eval - train gap of 0.0826 and 0.0906. No sign of overfitting within the
-  training budget; whether longer training would help is not measured.
+  training budget; whether longer training would help is not measured. In the sweeps (3 eval points
+  per run) the rule flags all 6 runs with the fewest records: 1000 mixed records and domain only
+  (405), in all three seeds. The other 21 are `still_improving` (18) or `plateau` (3). The eval loss
+  is Spider's, so for domain only it shows the loss of fit to Spider, not to Quarry's questions.
 - **Catastrophic forgetting**: 40 general questions (`data/general_check.json`), adapter vs base,
   paired bootstrap. With 40 items only large drops are detectable: a CI that includes 0 means "no
   evidence of forgetting", not "no forgetting". RUNBOOK 3.4. Results ("Catastrophic-forgetting
@@ -461,6 +558,9 @@ hallucination stays the main failure. Inside Quarry, the base model's repairs re
 
 ## 5. Limitations
 
+- **Sweeps**: one factor at a time, so interactions (e.g. rank with learning rate) are not
+  measured; 250 steps, three seeds, 10 uncorrected comparisons, and the best rank and learning rate
+  are at the edge of the values tried. The published model does not use them.
 - **Small data**: 405 domain records from 40 templates, plus Spider train. Template coverage
   bounds what the model sees on Quarry's schema; `q034` is one known in-template eval item.
 - **Small eval sets**: 113 Quarry items give wide bootstrap CIs; small differences will not be
@@ -519,7 +619,7 @@ rates, seeds, steps) are quoted from the config files named in section 1.
 | Quarry eval set size (113 items) | `data/external/quarry/text_to_sql_{gold,adapted}.json` | copied from Quarry | yes |
 | Baselines EX / valid SQL, paired differences | `results/baselines/*.json` | RUNBOOK 3.1 | yes |
 | LoRA / QLoRA EX, training runs, loss curves | `results/train/<run>/` | RUNBOOK 3.2 | yes |
-| Sweeps | `results/sweeps/<sweep>/` | RUNBOOK 3.3 | no |
+| Sweeps (27 runs) | `results/sweeps/t10/` | RUNBOOK 3.3 (`notebooks/colab_sweeps.ipynb`) | yes |
 | Taxonomy, overfitting, forgetting, Spider leakage | `results/analysis/*.json` | RUNBOOK 3.4 | yes |
 | GGUF parity (`lora-qwen05b`, Q8_0 and Q4_K_M, 100 Spider dev items) | `results/export/lora-qwen05b/parity_*.json` | RUNBOOK 3.5 | yes |
 | Reference runs inside Quarry: Groq `openai/gpt-oss-120b`, Gemini `gemini-3.5-flash-lite` (113 items each) | `results/quarry/{groq-gpt-oss-120b,gemini-3.5-flash-lite}/baseline/`, `results/assay/assay_results_{groq-gpt-oss-120b,gemini-3.5-flash-lite}.json` | Quarry's own harness (its T22), copied unchanged (`results/quarry/REFERENCE.md`) | yes |

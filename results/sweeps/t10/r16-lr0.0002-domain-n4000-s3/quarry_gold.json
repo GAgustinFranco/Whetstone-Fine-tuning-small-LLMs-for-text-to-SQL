@@ -1,0 +1,1139 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "c27abd3c666f3520e776b3d7b9559b1f6eebdf25",
+    "git_dirty": false,
+    "config_hash": "f7869ca4c56a9fda70b65c5444a471e9f940e7e593693b39fdc9b691ef2c8a6a",
+    "seed": 0,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-27T14:45:11+00:00"
+  },
+  "schema_version": 1,
+  "settings": {
+    "eval_file": "data/external/quarry/text_to_sql_gold.json",
+    "engine": "postgres",
+    "bootstrap_samples": 1000,
+    "confidence": 0.95,
+    "bootstrap_seed": 0,
+    "timeout_s": 30.0
+  },
+  "n_items": 100,
+  "runs": [
+    {
+      "seed": 3,
+      "source": "outputs/sweeps/t10/r16-lr0.0002-domain-n4000-s3/predictions/quarry_gold.jsonl",
+      "n_scored": 100,
+      "n_gold_errors": 0,
+      "execution_accuracy": {
+        "value": 0.34,
+        "ci_low": 0.25,
+        "ci_high": 0.44
+      },
+      "valid_sql_rate": {
+        "value": 0.76,
+        "ci_low": 0.67,
+        "ci_high": 0.84
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 36,
+          "execution_accuracy": {
+            "value": 0.75,
+            "ci_low": 0.6111111111111112,
+            "ci_high": 0.8888888888888888
+          }
+        },
+        "hard": {
+          "n": 26,
+          "execution_accuracy": {
+            "value": 0.038461538461538464,
+            "ci_low": 0.0,
+            "ci_high": 0.15384615384615385
+          }
+        },
+        "medium": {
+          "n": 38,
+          "execution_accuracy": {
+            "value": 0.15789473684210525,
+            "ci_low": 0.05263157894736842,
+            "ci_high": 0.2894736842105263
+          }
+        }
+      },
+      "by_category": {
+        "aggregation": {
+          "n": 11,
+          "execution_accuracy": {
+            "value": 0.5454545454545454,
+            "ci_low": 0.2727272727272727,
+            "ci_high": 0.8181818181818182
+          }
+        },
+        "business_metric": {
+          "n": 5,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "filtering": {
+          "n": 16,
+          "execution_accuracy": {
+            "value": 0.875,
+            "ci_low": 0.6875,
+            "ci_high": 1.0
+          }
+        },
+        "grouping": {
+          "n": 6,
+          "execution_accuracy": {
+            "value": 0.6666666666666666,
+            "ci_low": 0.3333333333333333,
+            "ci_high": 1.0
+          }
+        },
+        "join": {
+          "n": 12,
+          "execution_accuracy": {
+            "value": 0.16666666666666666,
+            "ci_low": 0.0,
+            "ci_high": 0.4166666666666667
+          }
+        },
+        "null_handling": {
+          "n": 4,
+          "execution_accuracy": {
+            "value": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.0
+          }
+        },
+        "ranking": {
+          "n": 8,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "ratio": {
+          "n": 8,
+          "execution_accuracy": {
+            "value": 0.125,
+            "ci_low": 0.0,
+            "ci_high": 0.375
+          }
+        },
+        "set_operation": {
+          "n": 2,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "subquery": {
+          "n": 8,
+          "execution_accuracy": {
+            "value": 0.125,
+            "ci_low": 0.0,
+            "ci_high": 0.375
+          }
+        },
+        "time_series": {
+          "n": 11,
+          "execution_accuracy": {
+            "value": 0.36363636363636365,
+            "ci_low": 0.09090909090909091,
+            "ci_high": 0.6363636363636364
+          }
+        },
+        "window": {
+          "n": 9,
+          "execution_accuracy": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "items": [
+        {
+          "id": "q001",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers"
+        },
+        {
+          "id": "q002",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS products FROM products"
+        },
+        {
+          "id": "q003",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS products FROM products WHERE is_active = TRUE"
+        },
+        {
+          "id": "q004",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS products FROM products WHERE is_active = FALSE"
+        },
+        {
+          "id": "q005",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT SUM(order_id) AS orders FROM orders"
+        },
+        {
+          "id": "q006",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM orders WHERE status = 'cancelled'"
+        },
+        {
+          "id": "q007",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE segment = 'business'"
+        },
+        {
+          "id": "q008",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE marketing_opt_in = TRUE"
+        },
+        {
+          "id": "q009",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT country FROM customers ORDER BY country"
+        },
+        {
+          "id": "q010",
+          "difficulty": "easy",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 1",
+          "predicted_sql": "SELECT p.name, p.unit_price FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'products' ORDER BY p.unit_price DESC, p.product_id LIMIT 1"
+        },
+        {
+          "id": "q011",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT AVG(unit_price) AS avg_list_price FROM products"
+        },
+        {
+          "id": "q012",
+          "difficulty": "easy",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 5",
+          "predicted_sql": "SELECT p.name, p.unit_price FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'products' ORDER BY p.unit_price LIMIT 5"
+        },
+        {
+          "id": "q013",
+          "difficulty": "easy",
+          "category": "grouping",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT channel, COUNT(*) AS orders FROM orders GROUP BY channel"
+        },
+        {
+          "id": "q014",
+          "difficulty": "easy",
+          "category": "grouping",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status"
+        },
+        {
+          "id": "q015",
+          "difficulty": "easy",
+          "category": "grouping",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country, COUNT(*) AS customers FROM customers GROUP BY country ORDER BY COUNT(*) DESC"
+        },
+        {
+          "id": "q016",
+          "difficulty": "easy",
+          "category": "business_metric",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT SUM(total_amount) AS revenue FROM orders"
+        },
+        {
+          "id": "q017",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS failures FROM payments WHERE status = 'failed'"
+        },
+        {
+          "id": "q018",
+          "difficulty": "easy",
+          "category": "grouping",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT method, COUNT(*) AS payments FROM payments GROUP BY method"
+        },
+        {
+          "id": "q019",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT carrier FROM shipments ORDER BY carrier"
+        },
+        {
+          "id": "q020",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS shipments FROM shipments WHERE status = 'in transit'"
+        },
+        {
+          "id": "q021",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS shipments FROM shipments WHERE status = 'returned'"
+        },
+        {
+          "id": "q022",
+          "difficulty": "easy",
+          "category": "null_handling",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS departments FROM categories WHERE parent_id IS NULL"
+        },
+        {
+          "id": "q023",
+          "difficulty": "easy",
+          "category": "null_handling",
+          "status": "mismatch",
+          "reason": "more rows than gold (6)",
+          "predicted_sql": "SELECT name FROM categories ORDER BY name"
+        },
+        {
+          "id": "q024",
+          "difficulty": "easy",
+          "category": "time_series",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01'"
+        },
+        {
+          "id": "q025",
+          "difficulty": "easy",
+          "category": "time_series",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01'"
+        },
+        {
+          "id": "q026",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT SUM(discount_amount) AS total_discount FROM orders"
+        },
+        {
+          "id": "q027",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT MAX(total_amount) AS max_total FROM orders"
+        },
+        {
+          "id": "q028",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM orders WHERE channel = 'free'"
+        },
+        {
+          "id": "q029",
+          "difficulty": "easy",
+          "category": "time_series",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"order_date\" does not exist",
+          "predicted_sql": "SELECT COUNT(*) AS products FROM products WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'"
+        },
+        {
+          "id": "q030",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM orders"
+        },
+        {
+          "id": "q031",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM order_items WHERE quantity >= 2"
+        },
+        {
+          "id": "q032",
+          "difficulty": "easy",
+          "category": "aggregation",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT SUM(oi.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id"
+        },
+        {
+          "id": "q033",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE country = 'Germany'"
+        },
+        {
+          "id": "q034",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM orders WHERE channel = 'marketplace' AND order_date >= '2025-12-01' AND order_date < '2026-01-01'"
+        },
+        {
+          "id": "q035",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT SUM(amount) AS refunded_payments FROM payments WHERE status = 'refunded'"
+        },
+        {
+          "id": "q036",
+          "difficulty": "easy",
+          "category": "filtering",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM orders WHERE total_amount > 1000"
+        },
+        {
+          "id": "q037",
+          "difficulty": "medium",
+          "category": "business_metric",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT channel, SUM(total_amount) AS revenue, MIN(customer_id) AS first_customer FROM orders GROUP BY channel ORDER BY revenue DESC, first_customer LIMIT 1"
+        },
+        {
+          "id": "q038",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date_trunc('month', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q039",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT date_trunc('month', order_date) AS month, COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q040",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "GroupingError: column \"c.customer_id\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "predicted_sql": "SELECT c.country, SUM(o.total_amount) AS revenue, c.customer_id FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY c.country ORDER BY revenue DESC, c.customer_id LIMIT 1"
+        },
+        {
+          "id": "q041",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment = 'consumer' OR c.segment = 'affiliates'"
+        },
+        {
+          "id": "q042",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "mismatch",
+          "reason": "more rows than gold (6)",
+          "predicted_sql": "SELECT category_id, name, COUNT(*) AS products FROM products GROUP BY category_id, name"
+        },
+        {
+          "id": "q043",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT cat.name AS category, COUNT(*) AS products FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id GROUP BY cat.name ORDER BY products DESC, category"
+        },
+        {
+          "id": "q044",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 4",
+          "predicted_sql": "SELECT c.first_name, c.last_name, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY revenue DESC, c.customer_id LIMIT 10"
+        },
+        {
+          "id": "q045",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 10",
+          "predicted_sql": "SELECT p.product_id, p.name, SUM(oi.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.parent_id = 0 AND o.status NOT IN ('cancelled', 'refunded') GROUP BY p.product_id, p.name ORDER BY units DESC, p.product_id LIMIT 10"
+        },
+        {
+          "id": "q046",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column o.quantity does not exist",
+          "predicted_sql": "SELECT p.product_id, p.name, SUM(o.quantity * o.unit_price) AS sales FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'products' AND o.status NOT IN ('cancelled', 'refunded') GROUP BY p.product_id, p.name ORDER BY sales DESC, p.product_id LIMIT 5"
+        },
+        {
+          "id": "q047",
+          "difficulty": "medium",
+          "category": "business_metric",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT channel, AVG(total_amount) AS avg_order_value FROM orders GROUP BY channel"
+        },
+        {
+          "id": "q048",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT method, COUNT(*) AS attempts, ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'failed') / COUNT(*), 2) AS failure_rate FROM payments GROUP BY method ORDER BY failure_rate DESC, method LIMIT 10"
+        },
+        {
+          "id": "q049",
+          "difficulty": "medium",
+          "category": "aggregation",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"ordered_at\" does not exist",
+          "predicted_sql": "SELECT carrier, AVG(delivered_at - ordered_at) AS delivery_time_days FROM shipments WHERE status = 'delivered' GROUP BY carrier"
+        },
+        {
+          "id": "q050",
+          "difficulty": "medium",
+          "category": "subquery",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders)"
+        },
+        {
+          "id": "q051",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT channel, COUNT(*) AS orders, ROUND(100.0 * COUNT(*) / NULLIF(COUNT(*), 0), 2) AS cancelled_pct FROM orders WHERE status = 'cancelled' GROUP BY channel"
+        },
+        {
+          "id": "q052",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "more rows than gold (7)",
+          "predicted_sql": "SELECT date_trunc('day', order_date) AS day, COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q053",
+          "difficulty": "medium",
+          "category": "grouping",
+          "status": "mismatch",
+          "reason": "column count 4 != gold 2",
+          "predicted_sql": "SELECT c.customer_id, c.first_name, c.last_name, COUNT(*) AS orders FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.order_date >= '2023-01-01' AND o.order_date < '2024-01-01' GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY orders DESC, c.customer_id LIMIT 10"
+        },
+        {
+          "id": "q054",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2024-04-01' AND order_date < '2025-04-01'"
+        },
+        {
+          "id": "q055",
+          "difficulty": "medium",
+          "category": "subquery",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column o.lines does not exist",
+          "predicted_sql": "SELECT ROUND(AVG(o.lines), 2) AS avg_lines FROM orders AS o"
+        },
+        {
+          "id": "q056",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "invalid_sql",
+          "reason": "UndefinedTable: missing FROM-clause entry for table \"d\"",
+          "predicted_sql": "SELECT ROUND(AVG(d.discount_amount), 2) AS avg_discount_pct FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'discount' AND o.status NOT IN ('cancelled', 'refunded')"
+        },
+        {
+          "id": "q057",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT carrier, COUNT(*) AS orders FROM shipments WHERE shipped_at >= '2025-01-01' AND shipped_at < '2026-01-01' GROUP BY carrier"
+        },
+        {
+          "id": "q058",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date_trunc('month', signup_date) AS month, COUNT(*) AS customers FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q059",
+          "difficulty": "medium",
+          "category": "grouping",
+          "status": "mismatch",
+          "reason": "same rows, different order",
+          "predicted_sql": "SELECT country, segment, COUNT(*) AS customers FROM customers GROUP BY country, segment"
+        },
+        {
+          "id": "q060",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "invalid_sql",
+          "reason": "InvalidColumnReference: for SELECT DISTINCT, ORDER BY expressions must appear in select list",
+          "predicted_sql": "SELECT DISTINCT city FROM customers GROUP BY city ORDER BY COUNT(*) DESC, city LIMIT 10"
+        },
+        {
+          "id": "q061",
+          "difficulty": "medium",
+          "category": "subquery",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM payments WHERE status = 'cancelled' OR status = 'refunded'"
+        },
+        {
+          "id": "q062",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"ship_date\" does not exist",
+          "predicted_sql": "SELECT ROUND(AVG(CAST(order_date AS date) - ship_date), 2) AS avg_shipping_time_days FROM orders WHERE status = 'shipped'"
+        },
+        {
+          "id": "q063",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT method, SUM(amount) AS payments, ROUND(100.0 * SUM(amount) / SUM(SUM(amount)) OVER (), 2) AS success_pct FROM payments WHERE status = 'succeeded' GROUP BY method"
+        },
+        {
+          "id": "q064",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "mismatch",
+          "reason": "more rows than gold (6)",
+          "predicted_sql": "SELECT cat.name AS department, AVG(p.unit_price) AS avg_price FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id JOIN categories AS dept ON dept.category_id = cat.parent_id WHERE p.is_active = TRUE GROUP BY cat.name"
+        },
+        {
+          "id": "q065",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT date_trunc('year', order_date) AS year, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q066",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment IN ('consumer', 'business')"
+        },
+        {
+          "id": "q067",
+          "difficulty": "medium",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT date_trunc('month', order_date) AS month, COUNT(*) AS customers FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q068",
+          "difficulty": "medium",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT segment, COUNT(*) AS customers, ROUND(100.0 * COUNT(*) / NULLIF(COUNT(*), 0), 2) AS effectiveness FROM customers WHERE marketing_opt_in = TRUE GROUP BY segment"
+        },
+        {
+          "id": "q069",
+          "difficulty": "medium",
+          "category": "aggregation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT channel, AVG(discount_amount) AS avg_discount FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY channel"
+        },
+        {
+          "id": "q070",
+          "difficulty": "medium",
+          "category": "business_metric",
+          "status": "invalid_sql",
+          "reason": "DatatypeMismatch: COALESCE types text and integer cannot be matched",
+          "predicted_sql": "SELECT o.customer_id, AVG(o.total_amount - COALESCE(o.status, 0)) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY o.customer_id ORDER BY revenue DESC, c.first_name, c.last_name"
+        },
+        {
+          "id": "q071",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"segment\" does not exist",
+          "predicted_sql": "SELECT segment, COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-12-01' AND order_date < '2026-01-01' GROUP BY segment"
+        },
+        {
+          "id": "q072",
+          "difficulty": "medium",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"channel\" does not exist",
+          "predicted_sql": "SELECT method, SUM(amount) AS total_paid FROM payments WHERE channel = 'web' AND status = 'succeeded' GROUP BY method"
+        },
+        {
+          "id": "q073",
+          "difficulty": "medium",
+          "category": "null_handling",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT COUNT(*) AS shipments FROM shipments WHERE delivered_at IS NULL"
+        },
+        {
+          "id": "q074",
+          "difficulty": "medium",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "column count 4 != gold 2",
+          "predicted_sql": "SELECT c.customer_id, c.first_name, c.last_name, SUM(o.total_amount) AS spent FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY spent DESC, c.customer_id LIMIT 5"
+        },
+        {
+          "id": "q075",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column a.product_id does not exist",
+          "predicted_sql": "SELECT ROUND(AVG(CAST(total_amount AS NUM) / NULLIF(B.total_amount, 0)), 2) AS revenue_growth_pct FROM orders AS A JOIN products AS B ON B.product_id = A.product_id WHERE A.status NOT IN ('cancelled', 'refunded') AND A.order_date >= '2025-01-01' AND A.order_date < '2026-01-01'"
+        },
+        {
+          "id": "q076",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT month, revenue FROM (SELECT date_trunc('month', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1) AS m ORDER BY month"
+        },
+        {
+          "id": "q077",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "mismatch",
+          "reason": "more rows than gold (6)",
+          "predicted_sql": "WITH units AS (SELECT cat.name AS department, p.product_id, p.name AS product, SUM(oi.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY cat.name, p.product_id, p.name), ranked AS (SELECT department, product, units, ROW_NUMBER() OVER (PARTITION BY department ORDER BY units DESC, product_id) AS rn FROM units) SELECT department, product, units FROM ranked WHERE rn = 1"
+        },
+        {
+          "id": "q078",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "mismatch",
+          "reason": "row count 3 != gold 27",
+          "predicted_sql": "SELECT c.first_name, c.last_name, SUM(o.total_amount) AS revenue, c.country FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY c.customer_id, c.first_name, c.last_name, c.country ORDER BY revenue DESC, c.customer_id LIMIT 3"
+        },
+        {
+          "id": "q079",
+          "difficulty": "hard",
+          "category": "ratio",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "WITH counts AS (SELECT o.customer_id, COUNT(*) AS n FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY o.customer_id) SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE n > 1) / NULLIF(COUNT(*), 0), 2) AS repeat_pct FROM counts"
+        },
+        {
+          "id": "q080",
+          "difficulty": "hard",
+          "category": "subquery",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'"
+        },
+        {
+          "id": "q081",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "UndefinedTable: missing FROM-clause entry for table \"f\"",
+          "predicted_sql": "WITH counts AS (SELECT order_id, MIN(order_date) AS first_order, MAX(order_date) AS last_order FROM orders GROUP BY order_id) SELECT ROUND(AVG(CAST(l.f.last_order AS date) - c.f.first_order), 2) AS avg_days FROM counts AS c JOIN counts AS l ON l.order_id = c.order_id WHERE c.order_id > 1"
+        },
+        {
+          "id": "q082",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"revenue\" does not exist",
+          "predicted_sql": "SELECT channel, SUM(total_amount) AS revenue, ROUND(100.0 * SUM(total_amount) / SUM(revenue), 2) AS share_pct FROM orders GROUP BY channel"
+        },
+        {
+          "id": "q083",
+          "difficulty": "hard",
+          "category": "subquery",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"unit_sales\" does not exist",
+          "predicted_sql": "WITH avg_dept_sales AS (SELECT ROUND(AVG(unit_sales), 2) AS value FROM orders WHERE status NOT IN ('cancelled', 'refunded')) SELECT dept.name FROM categories AS cat JOIN products AS prod ON prod.category_id = cat.category_id JOIN categories AS dept ON dept.category_id = cat.parent_id WHERE prod.is_line_sales = true AND prod.order_id NOT IN (SELECT order_id FROM order_items WHERE quantity = 0) ORDER BY dept.name"
+        },
+        {
+          "id": "q084",
+          "difficulty": "hard",
+          "category": "set_operation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' EXCEPT SELECT COUNT(*) AS customers FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'"
+        },
+        {
+          "id": "q085",
+          "difficulty": "hard",
+          "category": "set_operation",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT(*) AS customers FROM payments WHERE method = 'card' OR method = 'paypal' AND status = 'succeeded'"
+        },
+        {
+          "id": "q086",
+          "difficulty": "hard",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column \"total_amount\" does not exist",
+          "predicted_sql": "SELECT date_trunc('year', signup_date) AS signup_year, COUNT(*) AS customers, SUM(total_amount) AS revenue FROM customers WHERE signup_date >= '1900-01-01' AND signup_date < '2000-01-01' GROUP BY 1"
+        },
+        {
+          "id": "q087",
+          "difficulty": "hard",
+          "category": "ranking",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT CAST(order_date AS date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY revenue DESC, month LIMIT 3"
+        },
+        {
+          "id": "q088",
+          "difficulty": "hard",
+          "category": "business_metric",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column ol.unit_cost does not exist",
+          "predicted_sql": "SELECT dept.name AS department, SUM(ol.quantity * ol.unit_price - ol.quantity * ol.unit_cost) AS gross_margin FROM order_items AS ol JOIN orders AS o ON o.order_id = ol.order_id JOIN products AS p ON p.product_id = ol.product_id JOIN categories AS cat ON cat.category_id = p.category_id JOIN categories AS dept ON dept.category_id = cat.parent_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY dept.name"
+        },
+        {
+          "id": "q089",
+          "difficulty": "hard",
+          "category": "aggregation",
+          "status": "invalid_sql",
+          "reason": "UndefinedTable: relation \"orders_items\" does not exist",
+          "predicted_sql": "SELECT ROUND(AVG(o.total_amount), 2) AS median FROM orders AS o JOIN orders_items AS oi ON oi.order_id = o.order_id WHERE oi.quantity > 0 AND o.status NOT IN ('cancelled', 'refunded') ORDER BY o.order_date LIMIT 1"
+        },
+        {
+          "id": "q090",
+          "difficulty": "hard",
+          "category": "subquery",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "WITH counts AS (SELECT o.customer_id, MIN(o.order_date) AS first_order, MAX(o.order_date) AS last_order FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY o.customer_id) SELECT COUNT(*) AS customers FROM counts WHERE first_order <= '2025-01-01' AND last_order >= '2025-01-01'"
+        },
+        {
+          "id": "q091",
+          "difficulty": "hard",
+          "category": "join",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column o.prev_total_amount does not exist",
+          "predicted_sql": "SELECT ROUND(100.0 * SUM(o.total_amount - COALESCE(o.prev_total_amount, 0)) / SUM(o.total_amount), 2) AS revenue_growth_pct FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'United States' AND o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'"
+        },
+        {
+          "id": "q092",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "GroupingError: column \"o.total_amount\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "predicted_sql": "SELECT ROUND(100.0 * SUM(o.total_amount) FILTER (WHERE c.customer_id = o.customer_id) / SUM(o.total_amount), 2) AS revenue_pct FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id ORDER BY o.total_amount DESC, c.customer_id LIMIT 10"
+        },
+        {
+          "id": "q093",
+          "difficulty": "hard",
+          "category": "ratio",
+          "status": "invalid_sql",
+          "reason": "UndefinedColumn: column c.carrier does not exist",
+          "predicted_sql": "SELECT c.carrier, ROUND(100.0 * COUNT(*) FILTER (WHERE s.delivered_at > '2023-01-01' AND s.delivered_at < '2023-02-01') / NULLIF(COUNT(*), 0), 2) AS shipments_delivered_pct FROM shipments AS s JOIN orders AS o ON o.order_id = s.order_id JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'United States' AND s.delivered_at IS NOT NULL AND s.delivered_at >= '2023-01-01' AND s.delivered_at < '2023-02-01' GROUP BY c.carrier ORDER BY shipments_delivered_pct DESC, c.carrier LIMIT 1"
+        },
+        {
+          "id": "q094",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "GroupingError: column \"totals.category\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "predicted_sql": "WITH totals AS (SELECT cat.name AS category, SUM(oi.quantity) AS sales FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY cat.name) SELECT category, MAX(sales) AS sales FROM totals ORDER BY category"
+        },
+        {
+          "id": "q095",
+          "difficulty": "hard",
+          "category": "window",
+          "status": "invalid_sql",
+          "reason": "GroupingError: column \"c.first_name\" must appear in the GROUP BY clause or be used in an aggregate function",
+          "predicted_sql": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.order_date >= c.signup_date AND o.status NOT IN ('cancelled', 'refunded') ORDER BY c.first_name"
+        },
+        {
+          "id": "q096",
+          "difficulty": "hard",
+          "category": "null_handling",
+          "status": "mismatch",
+          "reason": "more rows than gold (22)",
+          "predicted_sql": "SELECT p.product_id, p.name, SUM(oi.quantity) AS units_sold, COALESCE(p.name, 'N/A') AS category FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY p.product_id, p.name, cat.category_id ORDER BY units_sold DESC, p.product_id"
+        },
+        {
+          "id": "q097",
+          "difficulty": "hard",
+          "category": "subquery",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "WITH avg_price AS (SELECT AVG(unit_price) AS value FROM products) SELECT COUNT(*) AS products FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'electronics' OR cat.parent_id = cat.category_id"
+        },
+        {
+          "id": "q098",
+          "difficulty": "hard",
+          "category": "subquery",
+          "status": "invalid_sql",
+          "reason": "SyntaxError: syntax error at or near \"BY\"",
+          "predicted_sql": "SELECT COUNT(*) AS orders FROM payments WHERE status = 'failed' AND paid_at < ORDERED BY cancelled_at LIMIT 1"
+        },
+        {
+          "id": "q099",
+          "difficulty": "hard",
+          "category": "time_series",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 8",
+          "predicted_sql": "SELECT date_trunc('quarter', order_date) AS quarter, SUM(total_amount) AS revenue, SUM(total_amount) - LAG(SUM(total_amount)) OVER (ORDER BY date_trunc('quarter', order_date)) AS change FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2023-01-01' AND order_date < '2024-01-01' GROUP BY 1 ORDER BY 1"
+        },
+        {
+          "id": "q100",
+          "difficulty": "hard",
+          "category": "ratio",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 2",
+          "predicted_sql": "SELECT channel, COUNT(*) AS orders, ROUND(100.0 * COUNT(*) FILTER (WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01') / COUNT(*), 2) AS repeat_pct FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY channel"
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "seeds": [
+      3
+    ],
+    "execution_accuracy": {
+      "n": 100,
+      "mean": 0.34,
+      "std": null,
+      "min": 0.34,
+      "max": 0.34,
+      "ci_low": 0.25,
+      "ci_high": 0.44
+    },
+    "valid_sql_rate": {
+      "n": 100,
+      "mean": 0.76,
+      "std": null,
+      "min": 0.76,
+      "max": 0.76,
+      "ci_low": 0.67,
+      "ci_high": 0.84
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 36,
+        "mean": 0.75,
+        "std": null,
+        "min": 0.75,
+        "max": 0.75,
+        "ci_low": 0.6111111111111112,
+        "ci_high": 0.8888888888888888
+      },
+      "hard": {
+        "n": 26,
+        "mean": 0.038461538461538464,
+        "std": null,
+        "min": 0.038461538461538464,
+        "max": 0.038461538461538464,
+        "ci_low": 0.0,
+        "ci_high": 0.15384615384615385
+      },
+      "medium": {
+        "n": 38,
+        "mean": 0.15789473684210525,
+        "std": null,
+        "min": 0.15789473684210525,
+        "max": 0.15789473684210525,
+        "ci_low": 0.05263157894736842,
+        "ci_high": 0.2894736842105263
+      }
+    },
+    "by_category": {
+      "aggregation": {
+        "n": 11,
+        "mean": 0.5454545454545454,
+        "std": null,
+        "min": 0.5454545454545454,
+        "max": 0.5454545454545454,
+        "ci_low": 0.2727272727272727,
+        "ci_high": 0.8181818181818182
+      },
+      "business_metric": {
+        "n": 5,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "filtering": {
+        "n": 16,
+        "mean": 0.875,
+        "std": null,
+        "min": 0.875,
+        "max": 0.875,
+        "ci_low": 0.6875,
+        "ci_high": 1.0
+      },
+      "grouping": {
+        "n": 6,
+        "mean": 0.6666666666666666,
+        "std": null,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666,
+        "ci_low": 0.3333333333333333,
+        "ci_high": 1.0
+      },
+      "join": {
+        "n": 12,
+        "mean": 0.16666666666666666,
+        "std": null,
+        "min": 0.16666666666666666,
+        "max": 0.16666666666666666,
+        "ci_low": 0.0,
+        "ci_high": 0.4166666666666667
+      },
+      "null_handling": {
+        "n": 4,
+        "mean": 0.5,
+        "std": null,
+        "min": 0.5,
+        "max": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "ranking": {
+        "n": 8,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "ratio": {
+        "n": 8,
+        "mean": 0.125,
+        "std": null,
+        "min": 0.125,
+        "max": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.375
+      },
+      "set_operation": {
+        "n": 2,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "subquery": {
+        "n": 8,
+        "mean": 0.125,
+        "std": null,
+        "min": 0.125,
+        "max": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.375
+      },
+      "time_series": {
+        "n": 11,
+        "mean": 0.36363636363636365,
+        "std": null,
+        "min": 0.36363636363636365,
+        "max": 0.36363636363636365,
+        "ci_low": 0.09090909090909091,
+        "ci_high": 0.6363636363636364
+      },
+      "window": {
+        "n": 9,
+        "mean": 0.0,
+        "std": null,
+        "min": 0.0,
+        "max": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  }
+}

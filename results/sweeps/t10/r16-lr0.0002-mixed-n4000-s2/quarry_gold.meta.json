@@ -1,0 +1,442 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "c27abd3c666f3520e776b3d7b9559b1f6eebdf25",
+    "git_dirty": false,
+    "config_hash": "6bcaf25944c46827dc2c1c719a2c4b46927faaff1b1a597b75a9bb04d13a77b3",
+    "seed": 2,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-25T17:13:00+00:00"
+  },
+  "settings": {
+    "model": "outputs/sweeps/t10/r16-lr0.0002-mixed-n4000-s2/adapter",
+    "eval_file": "data/external/quarry/text_to_sql_gold.json",
+    "engine": "postgres",
+    "shots": 0,
+    "shot_file": null,
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 2,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 100,
+  "n_empty_sql": 0,
+  "generation_seconds": 63.4,
+  "shots": [],
+  "replies": [
+    {
+      "id": "q001",
+      "raw": "SELECT COUNT(*) AS customers FROM customers"
+    },
+    {
+      "id": "q002",
+      "raw": "SELECT COUNT(*) AS products FROM products"
+    },
+    {
+      "id": "q003",
+      "raw": "SELECT COUNT(*) AS products FROM products WHERE is_active = TRUE"
+    },
+    {
+      "id": "q004",
+      "raw": "SELECT COUNT(*) AS products FROM products WHERE is_active = FALSE"
+    },
+    {
+      "id": "q005",
+      "raw": "SELECT COUNT(*) AS orders FROM orders"
+    },
+    {
+      "id": "q006",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE status = 'cancelled'"
+    },
+    {
+      "id": "q007",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE segment = 'business'"
+    },
+    {
+      "id": "q008",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE marketing_opt_in = TRUE"
+    },
+    {
+      "id": "q009",
+      "raw": "SELECT DISTINCT country FROM customers ORDER BY country"
+    },
+    {
+      "id": "q010",
+      "raw": "SELECT p.name, p.unit_price FROM products AS p JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'products' ORDER BY p.unit_price DESC LIMIT 1"
+    },
+    {
+      "id": "q011",
+      "raw": "SELECT avg(unit_price) FROM products"
+    },
+    {
+      "id": "q012",
+      "raw": "SELECT p.name, p.unit_price FROM products AS p JOIN order_items AS oi ON p.product_id = oi.product_id ORDER BY oi.quantity * p.unit_price ASC LIMIT 5"
+    },
+    {
+      "id": "q013",
+      "raw": "SELECT channel, COUNT(*) AS orders FROM orders GROUP BY channel"
+    },
+    {
+      "id": "q014",
+      "raw": "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status"
+    },
+    {
+      "id": "q015",
+      "raw": "SELECT country , COUNT(*) AS customers FROM customers GROUP BY country ORDER BY COUNT(*) DESC"
+    },
+    {
+      "id": "q016",
+      "raw": "SELECT SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded')"
+    },
+    {
+      "id": "q017",
+      "raw": "SELECT COUNT(*) AS failed FROM payments WHERE status = 'failed'"
+    },
+    {
+      "id": "q018",
+      "raw": "SELECT payment_method, COUNT(*) AS payments FROM payments GROUP BY payment_method"
+    },
+    {
+      "id": "q019",
+      "raw": "SELECT carrier FROM shipments ORDER BY carrier"
+    },
+    {
+      "id": "q020",
+      "raw": "SELECT COUNT(*) AS shipments FROM shipments WHERE status = 'in transit'"
+    },
+    {
+      "id": "q021",
+      "raw": "SELECT COUNT(*) AS shipments FROM shipments WHERE delivered_at IS NULL"
+    },
+    {
+      "id": "q022",
+      "raw": "SELECT COUNT(*) AS departments FROM categories WHERE parent_id = 0"
+    },
+    {
+      "id": "q023",
+      "raw": "SELECT name FROM categories ORDER BY name"
+    },
+    {
+      "id": "q024",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01'"
+    },
+    {
+      "id": "q025",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01'"
+    },
+    {
+      "id": "q026",
+      "raw": "SELECT SUM(discount_amount) AS total FROM orders GROUP BY 1"
+    },
+    {
+      "id": "q027",
+      "raw": "SELECT MAX(total_amount) AS total_amount FROM orders"
+    },
+    {
+      "id": "q028",
+      "raw": "SELECT COUNT(*) AS orders FROM shipments WHERE carrier = 'free_shipping'"
+    },
+    {
+      "id": "q029",
+      "raw": "SELECT COUNT(*) AS products FROM products WHERE YEAR = 2025"
+    },
+    {
+      "id": "q030",
+      "raw": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE status NOT IN ('cancelled', 'refunded')"
+    },
+    {
+      "id": "q031",
+      "raw": "SELECT COUNT(*) AS orders FROM order_items WHERE quantity >= 2"
+    },
+    {
+      "id": "q032",
+      "raw": "SELECT SUM(oi.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id"
+    },
+    {
+      "id": "q033",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE country = 'Germany'"
+    },
+    {
+      "id": "q034",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE channel = 'marketplace' AND order_date >= '2025-12-01' AND order_date < '2026-01-01'"
+    },
+    {
+      "id": "q035",
+      "raw": "SELECT SUM(amount) AS refunded FROM payments WHERE status = 'refunded'"
+    },
+    {
+      "id": "q036",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE total_amount > 1000"
+    },
+    {
+      "id": "q037",
+      "raw": "SELECT channel, SUM(total_amount) AS revenue, COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY channel ORDER BY revenue DESC, orders DESC LIMIT 1"
+    },
+    {
+      "id": "q038",
+      "raw": "SELECT date_trunc('month', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q039",
+      "raw": "SELECT date_trunc('month', order_date) AS month, COUNT(*) AS orders FROM orders GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q040",
+      "raw": "SELECT c.country, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment NOT IN ('customer_service', 'store_staff') GROUP BY c.country ORDER BY revenue DESC, c.first_name LIMIT 1"
+    },
+    {
+      "id": "q041",
+      "raw": "SELECT ROUND(SUM(o.total_amount), 2) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment = 'consumer' OR c.segment = 'business'"
+    },
+    {
+      "id": "q042",
+      "raw": "SELECT category_id, COUNT(*) AS products FROM categories JOIN products ON categories.category_id = products.category_id GROUP BY category_id"
+    },
+    {
+      "id": "q043",
+      "raw": "SELECT c.category_id, c.name, COUNT(*) AS products FROM categories AS c JOIN products AS p ON c.category_id = p.category_id GROUP BY c.category_id, c.name ORDER BY products DESC, c.name"
+    },
+    {
+      "id": "q044",
+      "raw": "SELECT c.first_name, c.last_name, SUM(o.total_amount) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.customer_id ORDER BY revenue DESC, c.customer_id LIMIT 10"
+    },
+    {
+      "id": "q045",
+      "raw": "SELECT p.name, SUM(o.quantity) AS units_sold FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY p.name ORDER BY units_sold DESC, p.product_id LIMIT 10"
+    },
+    {
+      "id": "q046",
+      "raw": "WITH totals AS (SELECT o.order_id, p.product_id, SUM(o.quantity * p.unit_price) AS total FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY o.order_id, p.product_id) SELECT product_id, SUM(total) AS total FROM totals GROUP BY product_id ORDER BY total DESC, product_id LIMIT 5"
+    },
+    {
+      "id": "q047",
+      "raw": "SELECT channel, AVG(total_amount) AS avg_total_amount FROM orders GROUP BY channel"
+    },
+    {
+      "id": "q048",
+      "raw": "SELECT method, COUNT(*) AS attempts, 100.0 * COUNT(*) / NULLIF(COUNT(*), 0) AS failure_rate FROM payments GROUP BY method ORDER BY failure_rate DESC, method LIMIT 1"
+    },
+    {
+      "id": "q049",
+      "raw": "SELECT carrier, AVG(delivered_at - shipped_at) AS avg_delivery_time FROM shipments WHERE status = 'delivered' GROUP BY carrier"
+    },
+    {
+      "id": "q050",
+      "raw": "SELECT COUNT(*) AS customers FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders)"
+    },
+    {
+      "id": "q051",
+      "raw": "SELECT channel, ROUND(100.0 * COUNT(*) FILTER (WHERE o.status = 'cancelled') / NULLIF(COUNT(*), 0), 2) AS cancelled_pct FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id WHERE p.method = 'credit_card' OR p.method = 'paypal' GROUP BY channel"
+    },
+    {
+      "id": "q052",
+      "raw": "SELECT date_trunc('day', order_date) AS day, COUNT(*) AS orders FROM orders GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q053",
+      "raw": "SELECT c.first_name, c.last_name, COUNT(*) AS orders FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.customer_id ORDER BY orders DESC, c.first_name, c.last_name LIMIT 80"
+    },
+    {
+      "id": "q054",
+      "raw": "SELECT ROUND(SUM(o.total_amount), 2) AS revenue FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'USA' AND o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2024-04-01' AND o.order_date < '2025-04-01'"
+    },
+    {
+      "id": "q055",
+      "raw": "SELECT ROUND(AVG(quantity), 2) AS avg_lines FROM order_items"
+    },
+    {
+      "id": "q056",
+      "raw": "SELECT ROUND(AVG(o.discount_amount * 100.0 / o.subtotal_amount), 2) AS discount_percentage FROM orders AS o WHERE o.status = 'discount'"
+    },
+    {
+      "id": "q057",
+      "raw": "SELECT carrier, COUNT(*) AS orders FROM shipments WHERE shipped_at >= '2025-01-01' AND shipped_at < '2026-01-01' GROUP BY carrier"
+    },
+    {
+      "id": "q058",
+      "raw": "SELECT date_trunc('month', signup_date) AS month, COUNT(*) AS new_customers FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q059",
+      "raw": "SELECT country , segment , COUNT(*) AS customers FROM customers GROUP BY country , segment"
+    },
+    {
+      "id": "q060",
+      "raw": "SELECT DISTINCT city FROM customers GROUP BY city ORDER BY COUNT(*) DESC LIMIT 10"
+    },
+    {
+      "id": "q061",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "q062",
+      "raw": "SELECT ROUND(AVG(CAST(order_date AS date) - shipped_at), 2) AS avg_time FROM orders GROUP BY 1"
+    },
+    {
+      "id": "q063",
+      "raw": "SELECT payment_method, ROUND(100.0 * COUNT(*) FILTER (WHERE p.status = 'paid') / NULLIF(COUNT(*), 0), 2) AS success_rate FROM payments AS p JOIN orders AS o ON o.order_id = p.order_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY payment_method ORDER BY success_rate DESC"
+    },
+    {
+      "id": "q064",
+      "raw": "SELECT category_id, AVG(unit_price) AS avg_list_price FROM products GROUP BY category_id"
+    },
+    {
+      "id": "q065",
+      "raw": "SELECT date_trunc('year', order_date) AS year, SUM(total_amount) AS revenue FROM orders GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q066",
+      "raw": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment = 'consumer' OR c.segment = 'business'"
+    },
+    {
+      "id": "q067",
+      "raw": "SELECT date_trunc('month', order_date) AS month, COUNT(*) AS orders FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q068",
+      "raw": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE c.marketing_opt_in = TRUE) / NULLIF(COUNT(*), 0), 2) AS marketing_opt_in_pct, c.segment FROM customers AS c GROUP BY c.segment"
+    },
+    {
+      "id": "q069",
+      "raw": "SELECT channel, AVG(discount_amount) AS avg_discount FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY channel"
+    },
+    {
+      "id": "q070",
+      "raw": "SELECT ROUND(AVG(o.total_amount - o.shipping_fee), 2) AS avg_ltv FROM orders AS o JOIN order_items AS oi ON o.order_id = oi.order_id WHERE o.status NOT IN ('cancelled', 'refunded') AND o.customer_id IN (SELECT customer_id FROM order_items GROUP BY customer_id HAVING COUNT(*) >= 1)"
+    },
+    {
+      "id": "q071",
+      "raw": "SELECT segment, COUNT(*) AS orders FROM orders WHERE order_date >= '2025-12-01' AND order_date < '2026-01-01' GROUP BY segment"
+    },
+    {
+      "id": "q072",
+      "raw": "SELECT paid_at, method, SUM(total_amount) AS amount FROM payments WHERE channel = 'web' GROUP BY paid_at, method"
+    },
+    {
+      "id": "q073",
+      "raw": "SELECT COUNT(*) AS shipments FROM shipments WHERE delivered_at IS NULL"
+    },
+    {
+      "id": "q074",
+      "raw": "SELECT c.first_name, c.last_name, SUM(o.total_amount) AS total_spent FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spent DESC, c.customer_id LIMIT 5"
+    },
+    {
+      "id": "q075",
+      "raw": "SELECT ROUND(100.0 * SUM(o.total_amount) OVER (ORDER BY o.order_date) / SUM(o.total_amount) OVER (ORDER BY o.order_date, o.customer_id), 2) AS revenue_growth_percent FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01'"
+    },
+    {
+      "id": "q076",
+      "raw": "SELECT date_trunc('month', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q077",
+      "raw": "WITH units AS (SELECT p.product_id, SUM(o.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status NOT IN ('cancelled', 'refunded') AND p.unit_price > 0 GROUP BY p.product_id) SELECT cat.name AS category, cat.parent_id, cat.category_id, p.name AS product, p.unit_price, p.unit_cost FROM categories AS cat JOIN categories AS parent ON cat.parent_id = parent.category_id JOIN products AS p ON p.category_id = cat.category_id JOIN units AS u ON p.product_id = u.product_id ORDER BY cat.parent_id, cat.category_id, p.unit_price DESC, p.unit_cost DESC"
+    },
+    {
+      "id": "q078",
+      "raw": "WITH totals AS (SELECT o.customer_id, SUM(o.total_amount) AS revenue, c.country FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY o.customer_id, c.country) SELECT customer_id, revenue, country FROM totals ORDER BY revenue DESC, country LIMIT 3"
+    },
+    {
+      "id": "q079",
+      "raw": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE o.customer_id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 1)) / COUNT(*), 2) AS orders FROM orders GROUP BY customer_id HAVING COUNT(*) > 1"
+    },
+    {
+      "id": "q080",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'"
+    },
+    {
+      "id": "q081",
+      "raw": "SELECT ROUND(AVG(CAST(order_date AS date) - o.order_date), 2) AS avg_days FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.customer_id"
+    },
+    {
+      "id": "q082",
+      "raw": "SELECT channel, ROUND(100.0 * SUM(total_amount) FILTER (WHERE status NOT IN ('cancelled', 'refunded')) / SUM(total_amount), 2) AS revenue_share FROM orders GROUP BY channel ORDER BY revenue_share DESC"
+    },
+    {
+      "id": "q083",
+      "raw": "SELECT cat.name AS category, SUM(o.quantity) AS line_sales FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN orders AS o2 ON o2.order_id = o.order_id JOIN categories AS cat ON cat.category_id = o.category_id WHERE o.status NOT IN ('cancelled', 'refunded') AND cat.parent_id = 1 GROUP BY cat.name HAVING AVG(oi.quantity) > 5000"
+    },
+    {
+      "id": "q084",
+      "raw": "SELECT COUNT(*) AS customers FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND order_date >= '2024-01-01' AND order_date < '2025-01-01'"
+    },
+    {
+      "id": "q085",
+      "raw": "SELECT COUNT(*) AS customers FROM payments WHERE method = 'card' INTERSECT SELECT COUNT(*) AS customers FROM payments WHERE method = 'paypal'"
+    },
+    {
+      "id": "q086",
+      "raw": "SELECT signup_year, COUNT(*) AS customers, SUM(total_amount) AS revenue FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY signup_year"
+    },
+    {
+      "id": "q087",
+      "raw": "SELECT date_trunc('month', order_date) AS month, SUM(total_amount) AS revenue FROM orders GROUP BY 1 ORDER BY revenue DESC, date_trunc('month', order_date) ASC LIMIT 3"
+    },
+    {
+      "id": "q088",
+      "raw": "SELECT ROUND(100.0 * SUM(o.total_amount - o.quantity * c.unit_cost) / SUM(o.total_amount), 2) AS gross_margin FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY c.department_id"
+    },
+    {
+      "id": "q089",
+      "raw": "SELECT ROUND(AVG(o.total_amount), 2) AS median FROM orders AS o JOIN order_items AS oi ON o.order_id = oi.order_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1 / 2"
+    },
+    {
+      "id": "q090",
+      "raw": "SELECT COUNT(*) AS customers FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY 1 ORDER BY 1"
+    },
+    {
+      "id": "q091",
+      "raw": "SELECT ROUND(100.0 * SUM(o.total_amount - o.shipping_fee) / SUM(o.total_amount), 2) AS revenue_growth_pct, c.country FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01' GROUP BY c.country ORDER BY revenue_growth_pct DESC"
+    },
+    {
+      "id": "q092",
+      "raw": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE o.status NOT IN ('cancelled', 'refunded')) / NULLIF(COUNT(*), 0), 2) AS revenue_percentage FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment = 'customers' AND o.status NOT IN ('cancelled', 'refunded') GROUP BY o.customer_id ORDER BY revenue_percentage DESC LIMIT 10"
+    },
+    {
+      "id": "q093",
+      "raw": "SELECT carrier, ROUND(100.0 * COUNT(*) FILTER (WHERE s.delivered_at > '2023-01-01' AND s.delivered_at < '2023-04-01') / NULLIF(COUNT(*), 0), 2) AS shipments FROM shipments AS s JOIN orders AS o ON o.order_id = s.order_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY carrier HAVING SUM(CASE WHEN s.delivered_at > '2023-01-01' AND s.delivered_at < '2023-04-01' THEN 1 ELSE 0 END) > 4"
+    },
+    {
+      "id": "q094",
+      "raw": "WITH units AS (SELECT cat.name AS category, SUM(oi.quantity) AS units FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY cat.name) SELECT cat.name AS category, units FROM units AS cat JOIN categories AS cat ON cat.category_id = cat.category_id ORDER BY units DESC, cat.name"
+    },
+    {
+      "id": "q095",
+      "raw": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_order_value, c.first_name, c.last_name FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE o.status NOT IN ('cancelled', 'refunded') GROUP BY c.first_name, c.last_name ORDER BY avg_order_value"
+    },
+    {
+      "id": "q096",
+      "raw": "SELECT p.name, SUM(oi.quantity) AS units_sold FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id JOIN categories AS cat ON cat.category_id = p.category_id WHERE cat.name = 'launched' AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY p.name ORDER BY units_sold DESC, p.name LIMIT 10"
+    },
+    {
+      "id": "q097",
+      "raw": "SELECT COUNT(*) AS products FROM products WHERE unit_price > (SELECT AVG(unit_price) FROM products)"
+    },
+    {
+      "id": "q098",
+      "raw": "SELECT COUNT(*) AS orders FROM orders WHERE status NOT IN ('cancelled', 'refunded') AND paid_at IS NULL"
+    },
+    {
+      "id": "q099",
+      "raw": "SELECT date_trunc('quarter', order_date) AS quarter, SUM(total_amount) AS revenue_change FROM orders WHERE status NOT IN ('cancelled', 'refunded') GROUP BY 1 ORDER BY 1 ASC"
+    },
+    {
+      "id": "q100",
+      "raw": "SELECT channel, ROUND(100.0 * COUNT(*) FILTER (WHERE o.status NOT IN ('cancelled', 'refunded')) / NULLIF(COUNT(*), 0), 2) AS orders FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY channel"
+    }
+  ]
+}
