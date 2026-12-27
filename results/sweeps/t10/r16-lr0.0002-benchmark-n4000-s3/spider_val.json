@@ -1,0 +1,3318 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "c27abd3c666f3520e776b3d7b9559b1f6eebdf25",
+    "git_dirty": false,
+    "config_hash": "aed41149f6f0cfdc2eb423f81925f16efc62acba24ab1b4adb9276ee1795460a",
+    "seed": 0,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-27T14:28:40+00:00"
+  },
+  "schema_version": 1,
+  "settings": {
+    "eval_file": "outputs/sweeps/t10/eval/spider_val.json",
+    "engine": "sqlite",
+    "bootstrap_samples": 1000,
+    "confidence": 0.95,
+    "bootstrap_seed": 0,
+    "timeout_s": 30.0
+  },
+  "n_items": 400,
+  "runs": [
+    {
+      "seed": 3,
+      "source": "outputs/sweeps/t10/r16-lr0.0002-benchmark-n4000-s3/predictions/spider_val.jsonl",
+      "n_scored": 400,
+      "n_gold_errors": 0,
+      "execution_accuracy": {
+        "value": 0.5725,
+        "ci_low": 0.5225,
+        "ci_high": 0.62
+      },
+      "valid_sql_rate": {
+        "value": 0.8075,
+        "ci_low": 0.7675,
+        "ci_high": 0.845
+      },
+      "by_difficulty": {
+        "unknown": {
+          "n": 400,
+          "execution_accuracy": {
+            "value": 0.5725,
+            "ci_low": 0.5225,
+            "ci_high": 0.62
+          }
+        }
+      },
+      "by_category": {
+        "unknown": {
+          "n": 400,
+          "execution_accuracy": {
+            "value": 0.5725,
+            "ci_low": 0.5225,
+            "ci_high": 0.62
+          }
+        }
+      },
+      "items": [
+        {
+          "id": "0",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT first_name FROM Teachers WHERE email_address LIKE \"%man%\""
+        },
+        {
+          "id": "1",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM company WHERE headquarters LIKE \"%US%\""
+        },
+        {
+          "id": "2",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: bikes_available",
+          "predicted_sql": "SELECT avg(bikes_available) FROM station WHERE city != \"Palo Alto\""
+        },
+        {
+          "id": "3",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.location",
+          "predicted_sql": "SELECT T1.location , T2.representative_name FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T1.assets_billion > 3000000 ORDER BY T1.assets_billion DESC LIMIT 3"
+        },
+        {
+          "id": "4",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.Statement_Details",
+          "predicted_sql": "SELECT T1.Statement_ID , T1.Statement_Details FROM Accounts AS T1 JOIN Statements AS T2 ON T1.Statement_ID = T2.Statement_ID GROUP BY T1.Statement_ID ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "5",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM country WHERE languages != \"German\""
+        },
+        {
+          "id": "6",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.first_name",
+          "predicted_sql": "SELECT T1.first_name , T1.last_name FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.address_id WHERE T1.state_province_county = \"Wisconsin\""
+        },
+        {
+          "id": "7",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM races WHERE YEAR = 2017"
+        },
+        {
+          "id": "8",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film GROUP BY Studio HAVING avg(Gross_in_dollar) > 4500000"
+        },
+        {
+          "id": "9",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 140",
+          "predicted_sql": "SELECT T1.name FROM constructors AS T1 JOIN constructorstandings AS T2 ON T1.constructorid = T2.constructorid WHERE T1.nationality = \"Japan\" AND T2.points > 5"
+        },
+        {
+          "id": "10",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM airlines"
+        },
+        {
+          "id": "11",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 6 != gold 10",
+          "predicted_sql": "SELECT T1.company , T1.rank FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id ORDER BY T1.sales_billion DESC"
+        },
+        {
+          "id": "12",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Statements"
+        },
+        {
+          "id": "13",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id ORDER BY T2.start_date DESC LIMIT 1"
+        },
+        {
+          "id": "14",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT mailing_date FROM Documents_Mailed WHERE document_id = 7"
+        },
+        {
+          "id": "15",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Accounts"
+        },
+        {
+          "id": "16",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT zip_code FROM weather WHERE mean_humidity < 70 GROUP BY zip_code HAVING count(*) >= 100"
+        },
+        {
+          "id": "17",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM airlines WHERE active = 'Y' GROUP BY country ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "18",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: Market_Value",
+          "predicted_sql": "SELECT LOCATION FROM gas_station WHERE Market_Value > 100"
+        },
+        {
+          "id": "19",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_code FROM Documents GROUP BY document_type_code HAVING count(*) < 3"
+        },
+        {
+          "id": "20",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: interrupted",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE dst_ap IN ( SELECT dst_ap FROM airports WHERE country = \"Canada\" )"
+        },
+        {
+          "id": "21",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT T1.account_id , T1.customer_id , T1.date_account_opened , T1.other_account_details FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.customer_first_name = \"Meaghan\""
+        },
+        {
+          "id": "22",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.driverid , T1.nationality FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE T2.milliseconds > 100000"
+        },
+        {
+          "id": "23",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT COUNT ( DISTINCT t1.start_station_name ) FROM trip AS t1 JOIN station AS t2 ON t1.start_station_id = t2.id WHERE t2.name = \"Mountain View\" AND t1.end_station_name = \"Palo Alto\""
+        },
+        {
+          "id": "24",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (5)",
+          "predicted_sql": "SELECT name FROM station ORDER BY lat DESC"
+        },
+        {
+          "id": "25",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (156)",
+          "predicted_sql": "SELECT T1.constructorid , count(*) FROM constructors AS T1 JOIN results AS T2 ON T1.constructorid = T2.constructorid GROUP BY T1.constructorid"
+        },
+        {
+          "id": "26",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film WHERE Director = \"Nicholas Meyer\" INTERSECT SELECT Studio FROM film WHERE Director = \"Walter Hill\""
+        },
+        {
+          "id": "27",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Budget_Type_Code , T1.Budget_Type_Description , T2.document_id FROM Ref_budget_codes AS T1 JOIN Documents_with_expenses AS T2 ON T1.Budget_Type_Code = T2.Budget_Type_Code"
+        },
+        {
+          "id": "28",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: start_station_id",
+          "predicted_sql": "SELECT avg(lat) , avg(long) FROM station WHERE start_station_id IN ( SELECT start_station_id FROM trip )"
+        },
+        {
+          "id": "29",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM circuits WHERE country = \"UK\" OR country = \"Malaysia\""
+        },
+        {
+          "id": "30",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM people WHERE people_id NOT IN (SELECT people_id FROM employment)"
+        },
+        {
+          "id": "31",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.driverid , T1.forename , T1.surname FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE T2.position = \"first\" GROUP BY T2.driverid HAVING count(*) >= 2"
+        },
+        {
+          "id": "32",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT T1.name FROM airlines AS T1 JOIN routes AS T2 ON T1.alid = T2.alid GROUP BY T1.alid ORDER BY count(*) DESC LIMIT 10"
+        },
+        {
+          "id": "33",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , T1.order_id FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id"
+        },
+        {
+          "id": "34",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT budget_type_code , budget_type_description FROM Ref_budget_codes"
+        },
+        {
+          "id": "35",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE src_ap = \"United States\" AND dst_ap = \"Canada\""
+        },
+        {
+          "id": "36",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Low_Estimate , High_Estimate FROM film_market_estimation"
+        },
+        {
+          "id": "37",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.document_name , T1.document_date FROM Documents AS T1 JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'Graph Database project'"
+        },
+        {
+          "id": "38",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_status_code FROM Ref_document_status"
+        },
+        {
+          "id": "39",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: docks_available",
+          "predicted_sql": "SELECT name FROM station WHERE docks_available > 10 EXCEPT SELECT name FROM station WHERE city = \"San Jose\""
+        },
+        {
+          "id": "40",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.project_details FROM projects AS T1 JOIN documents AS T2 ON T1.project_id = T2.project_id WHERE T2.document_name = \"King Book\""
+        },
+        {
+          "id": "41",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 5",
+          "predicted_sql": "SELECT avg(mean_temperature_f) , zip_code FROM weather WHERE date LIKE \"2018-08%\" GROUP BY zip_code"
+        },
+        {
+          "id": "42",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.id , T1.name FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T2.bikes_available > 12"
+        },
+        {
+          "id": "43",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT text_of_notes FROM Assessment_Notes WHERE teacher_id IN ( SELECT teacher_id FROM Teachers WHERE last_name = \"Schuster\" )"
+        },
+        {
+          "id": "44",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date FROM weather WHERE max_temperature_f > 85"
+        },
+        {
+          "id": "45",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 2 != gold 3",
+          "predicted_sql": "SELECT T1.name , T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T2.src_apid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "46",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Name , T2.Name FROM roller_coaster AS T1 JOIN country AS T2 ON T1.Country_ID = T2.Country_ID"
+        },
+        {
+          "id": "47",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: country",
+          "predicted_sql": "SELECT name FROM races WHERE YEAR > 2017 AND country = \"Spain\""
+        },
+        {
+          "id": "48",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (2)",
+          "predicted_sql": "SELECT headquarters FROM company WHERE main_industry != \"Banking\""
+        },
+        {
+          "id": "49",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 45",
+          "predicted_sql": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = \"standing\" AND T2.wins > 0"
+        },
+        {
+          "id": "50",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name , lat , city FROM station ORDER BY lat LIMIT 1"
+        },
+        {
+          "id": "51",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , invoice_number FROM Financial_transactions GROUP BY invoice_number"
+        },
+        {
+          "id": "52",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id FROM Documents EXCEPT SELECT document_id FROM Documents_with_expenses"
+        },
+        {
+          "id": "53",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 6 != gold 10",
+          "predicted_sql": "SELECT T1.company , T1.headquarters FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id ORDER BY T1.market_value DESC"
+        },
+        {
+          "id": "54",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT LOCATION , COUNT(*) FROM gas_station GROUP BY LOCATION ORDER BY COUNT(*)"
+        },
+        {
+          "id": "55",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM Accounts"
+        },
+        {
+          "id": "56",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Projects"
+        },
+        {
+          "id": "57",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM market WHERE number_cities < 300"
+        },
+        {
+          "id": "58",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT min(date) , max(date) FROM weather"
+        },
+        {
+          "id": "59",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 2 != gold 3",
+          "predicted_sql": "SELECT T1.lat , min(T2.duration) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.end_station_id GROUP BY T1.id"
+        },
+        {
+          "id": "60",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: YEAR",
+          "predicted_sql": "SELECT count(*) FROM drivers WHERE driverid NOT IN ( SELECT driverid FROM results WHERE YEAR = 2009 )"
+        },
+        {
+          "id": "61",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Statement_ID , T1.Statement_Details , T2.Account_Details FROM Statements AS T1 JOIN Accounts AS T2 ON T1.Statement_ID = T2.Statement_ID"
+        },
+        {
+          "id": "62",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Status , count(*) FROM roller_coaster GROUP BY Status"
+        },
+        {
+          "id": "63",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: amount_paid",
+          "predicted_sql": "SELECT sum(amount_paid) , avg(amount_paid) FROM claim_headers"
+        },
+        {
+          "id": "64",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name , date FROM races ORDER BY date DESC LIMIT 1"
+        },
+        {
+          "id": "65",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Ref_budget_codes"
+        },
+        {
+          "id": "66",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.document_id , COUNT(*) FROM Documents AS T1 JOIN Circulation_History AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id"
+        },
+        {
+          "id": "67",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T2.policy_type_code = 'Deputy'"
+        },
+        {
+          "id": "68",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.project_id , T1.project_details FROM projects AS T1 JOIN Documents AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id HAVING count(*) > 2"
+        },
+        {
+          "id": "69",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.location",
+          "predicted_sql": "SELECT T2.name , T1.location FROM races AS T1 JOIN circuits AS T2 ON T1.circuitid = T2.circuitid WHERE T1.year > 2017 AND T2.country = \"Spain\""
+        },
+        {
+          "id": "70",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.document_date",
+          "predicted_sql": "SELECT T1.document_type_name , T1.document_type_description , T1.document_date FROM Ref_document_types AS T1 JOIN Documents AS T2 ON T1.document_type_code = T2.document_type_code"
+        },
+        {
+          "id": "71",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.order_id , count(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id"
+        },
+        {
+          "id": "72",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM airlines WHERE name LIKE 'Orbit%'"
+        },
+        {
+          "id": "73",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id , count(*) FROM Draft_Copies GROUP BY document_id HAVING count(*) > 1"
+        },
+        {
+          "id": "74",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT TYPE FROM film_market_estimation WHERE YEAR = 1995"
+        },
+        {
+          "id": "75",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM airlines WHERE callsign = \"American Airlines\""
+        },
+        {
+          "id": "76",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.name FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.dst_apid WHERE T1.country = \"China\" GROUP BY T2.dst_apid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "77",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.year",
+          "predicted_sql": "SELECT count(*) FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.year = 2009 AND T2.name = \"Australian Grand Prix\""
+        },
+        {
+          "id": "78",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.document_date FROM Documents AS T1 JOIN Documents_with_expenses AS T2 ON T1.document_id = T2.document_id WHERE T2.budget_type_code = 'GV' INTERSECT SELECT T1.document_date FROM Documents AS T1 JOIN Documents_with_expenses AS T2 ON T1.document_id = T2.document_id WHERE T2.budget_type_code = 'SF'"
+        },
+        {
+          "id": "79",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 3",
+          "predicted_sql": "SELECT T1.headquarters FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T1.main_industry = 'banking' INTERSECT SELECT T1.headquarters FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T1.main_industry = 'oil and gas'"
+        },
+        {
+          "id": "80",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.employee_name",
+          "predicted_sql": "SELECT T1.employee_name , COUNT(*) , SUM(T2.copy_number) FROM Circulation_History AS T1 JOIN Draft_Copies AS T2 ON T1.document_id = T2.document_id GROUP BY T1.employee_id ORDER BY COUNT(*) DESC LIMIT 1"
+        },
+        {
+          "id": "81",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.account_id , T1.account_name FROM Accounts AS T1 JOIN Financial_transactions AS T2 ON T1.account_id = T2.account_id GROUP BY T1.account_id HAVING count(*) >= 4"
+        },
+        {
+          "id": "82",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT product_color FROM products"
+        },
+        {
+          "id": "83",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT product_size FROM products"
+        },
+        {
+          "id": "84",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.id",
+          "predicted_sql": "SELECT T2.id FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T1.city = \"San Francisco\" AND T2.bikes_available > 10"
+        },
+        {
+          "id": "85",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , country FROM airlines GROUP BY country ORDER BY count(*) DESC"
+        },
+        {
+          "id": "86",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (9)",
+          "predicted_sql": "SELECT Studio FROM film WHERE Director != \"Walter Hill\""
+        },
+        {
+          "id": "87",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.id , T1.name FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T2.start_station_id HAVING count(*) >= 200"
+        },
+        {
+          "id": "88",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date FROM weather WHERE mean_sea_level_pressure_inches BETWEEN 30.3 AND 31"
+        },
+        {
+          "id": "89",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , policy_type_code FROM policies GROUP BY policy_type_code"
+        },
+        {
+          "id": "90",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_first_name , T1.customer_last_name FROM customers AS T1 JOIN accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T2.account_name = \"900\""
+        },
+        {
+          "id": "91",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: avg_mean_sea_level_pressure_avg",
+          "predicted_sql": "SELECT zip_code FROM weather GROUP BY zip_code ORDER BY avg_mean_sea_level_pressure_avg DESC LIMIT 1"
+        },
+        {
+          "id": "92",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE airline = \"American Airlines\""
+        },
+        {
+          "id": "93",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM airports WHERE country = \"Cuba\" OR country = \"Argentina\""
+        },
+        {
+          "id": "94",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.first_name",
+          "predicted_sql": "SELECT T1.teacher_id , T1.first_name FROM Assessment_Notes AS T1 JOIN Students AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 3"
+        },
+        {
+          "id": "95",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT project_id FROM projects GROUP BY project_id ORDER BY count(*) ASC LIMIT 1"
+        },
+        {
+          "id": "96",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 4",
+          "predicted_sql": "SELECT document_id FROM Documents WHERE document_status_code = \"done\" AND document_type_code = \"paper\""
+        },
+        {
+          "id": "97",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.document_name , T1.document_date FROM Documents AS T1 JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'Graph Database project'"
+        },
+        {
+          "id": "98",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT station_id , LOCATION , manager_name FROM gas_station ORDER BY open_year"
+        },
+        {
+          "id": "99",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM company WHERE Main_Industry = \"Gas\""
+        },
+        {
+          "id": "100",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT asset_model FROM Assets EXCEPT SELECT T1.asset_model FROM Assets AS T1 JOIN Fault_Log AS T2 ON T1.asset_id = T2.asset_id"
+        },
+        {
+          "id": "101",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_code FROM Documents WHERE document_id = 2"
+        },
+        {
+          "id": "102",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM market ORDER BY country"
+        },
+        {
+          "id": "103",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Park FROM roller_coaster ORDER BY Speed DESC LIMIT 1"
+        },
+        {
+          "id": "104",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 140",
+          "predicted_sql": "SELECT T1.name FROM constructors AS T1 JOIN constructorstandings AS T2 ON T1.constructorid = T2.constructorid WHERE T1.nationality = \"Japan\" AND T2.points > 5"
+        },
+        {
+          "id": "105",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT DISTINCT T2.name FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id WHERE T1.duration < 100"
+        },
+        {
+          "id": "106",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 AND T2.wins = 1"
+        },
+        {
+          "id": "107",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.customer_id",
+          "predicted_sql": "SELECT T1.customer_details FROM customers AS T1 JOIN claim_headers AS T2 ON T1.customer_id = T2.customer_id ORDER BY T2.amount_claimed LIMIT 1"
+        },
+        {
+          "id": "108",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (4)",
+          "predicted_sql": "SELECT Status FROM roller_coaster WHERE LENGTH > 3300 OR LENGTH > 100"
+        },
+        {
+          "id": "109",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: country",
+          "predicted_sql": "SELECT name FROM races WHERE YEAR > 2000 AND country = \"Spain\""
+        },
+        {
+          "id": "110",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.invoice_number , count(*) FROM Financial_transactions AS T1 JOIN INVOICES AS T2 ON T1.invoice_number = T2.invoice_number GROUP BY T1.invoice_number"
+        },
+        {
+          "id": "111",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (2)",
+          "predicted_sql": "SELECT headquarters FROM company WHERE main_industry != \"banking\""
+        },
+        {
+          "id": "112",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT bike_id) FROM trip"
+        },
+        {
+          "id": "113",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: role_description",
+          "predicted_sql": "SELECT role_description , count(*) FROM Employees GROUP BY role_description"
+        },
+        {
+          "id": "114",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT customer_details FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM policies)"
+        },
+        {
+          "id": "115",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT T1.company , T1.main_industry FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T1.headquarters != \"United States\""
+        },
+        {
+          "id": "116",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT driverid , surname FROM drivers GROUP BY driverid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "117",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT count(*) , account_id FROM Financial_transactions GROUP BY account_id"
+        },
+        {
+          "id": "118",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM airlines WHERE name LIKE 'Orbit%'"
+        },
+        {
+          "id": "119",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 4 != gold 8",
+          "predicted_sql": "SELECT DISTINCT T1.headquarters , count(*) FROM company AS T1 JOIN employment AS T2 ON T1.company_id = T2.company_id GROUP BY T1.headquarters"
+        },
+        {
+          "id": "120",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country , count(*) FROM airlines GROUP BY country ORDER BY count(*) DESC"
+        },
+        {
+          "id": "121",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (439)",
+          "predicted_sql": "SELECT T1.name , count(*) FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.name HAVING count(*) > 1"
+        },
+        {
+          "id": "122",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 4",
+          "predicted_sql": "SELECT T1.account_id , T1.account_name , T1.other_account_details FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.customer_first_name = 'Meaghan'"
+        },
+        {
+          "id": "123",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.main_industry",
+          "predicted_sql": "SELECT T1.company , T2.main_industry FROM company AS T1 JOIN gas_station AS T2 ON T1.headquarters != \"USA\""
+        },
+        {
+          "id": "124",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.start_station_id",
+          "predicted_sql": "SELECT T1.id FROM trip AS T1 JOIN weather AS T2 ON T1.start_station_id = T2.start_station_id WHERE T2.mean_temperature_f > 60 GROUP BY T1.id HAVING avg(T2.mean_temperature_f) >= 60"
+        },
+        {
+          "id": "125",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.Statement_ID",
+          "predicted_sql": "SELECT T1.Statement_Details , T2.Document_Name FROM Statements AS T1 JOIN Documents AS T2 ON T1.Statement_ID = T2.Statement_ID WHERE T1.Statement_Details = 'Private Project'"
+        },
+        {
+          "id": "126",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.name , count(*) FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.name"
+        },
+        {
+          "id": "127",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 1",
+          "predicted_sql": "SELECT bike_id FROM trip WHERE start_date = \"1994-02-09\" GROUP BY bike_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "128",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM airports WHERE elevation BETWEEN -50 AND 50"
+        },
+        {
+          "id": "129",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 9",
+          "predicted_sql": "SELECT account_details FROM accounts WHERE account_details = 'char' OR account_details = '5' ORDER BY account_details DESC LIMIT 1"
+        },
+        {
+          "id": "130",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT claim_stage_id) FROM claims_processing_stages"
+        },
+        {
+          "id": "131",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: budget_type_code",
+          "predicted_sql": "SELECT budget_type_code FROM Documents GROUP BY budget_type_code ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "132",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM airlines WHERE country = \"Russia\""
+        },
+        {
+          "id": "133",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT driverid , surname FROM drivers GROUP BY driverid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "134",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT budget_type_code , budget_type_description FROM Ref_budget_codes"
+        },
+        {
+          "id": "135",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT cloud_cover FROM weather WHERE zip_code = 94107 GROUP BY cloud_cover ORDER BY count(*) DESC LIMIT 3"
+        },
+        {
+          "id": "136",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: bikes_available",
+          "predicted_sql": "SELECT DISTINCT name FROM station WHERE bikes_available = 7"
+        },
+        {
+          "id": "137",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.invoice_date , T2.order_id , T2.order_details FROM INVOICES AS T1 JOIN ORDERS AS T2 ON T1.order_id = T2.order_id"
+        },
+        {
+          "id": "138",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT account_id , account_name FROM Accounts WHERE account_id IN ( SELECT account_id FROM Financial_transactions GROUP BY account_id HAVING count(*) >= 4 )"
+        },
+        {
+          "id": "139",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT customer_details FROM customers WHERE customer_details LIKE \"%Diana%\""
+        },
+        {
+          "id": "140",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Title FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID ORDER BY T2.High_Estimate DESC LIMIT 1"
+        },
+        {
+          "id": "141",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT product_id) , order_id FROM Order_items GROUP BY order_id"
+        },
+        {
+          "id": "142",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: avg_bikes_available",
+          "predicted_sql": "SELECT name FROM station WHERE avg_bikes_available > 10 AND city != \"San Jose\""
+        },
+        {
+          "id": "143",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: bikes_available",
+          "predicted_sql": "SELECT DISTINCT name FROM station WHERE bikes_available = 7"
+        },
+        {
+          "id": "144",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT headquarters FROM company ORDER BY sales_in_billion DESC LIMIT 1"
+        },
+        {
+          "id": "145",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_description FROM Ref_document_types WHERE document_type_name = 'Film'"
+        },
+        {
+          "id": "146",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Documents WHERE document_id NOT IN (SELECT document_id FROM Documents_with_expenses)"
+        },
+        {
+          "id": "147",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT start_station_id , start_station_name FROM trip GROUP BY start_station_id HAVING count(*) >= 200"
+        },
+        {
+          "id": "148",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT company , headquarters FROM company ORDER BY market_value DESC"
+        },
+        {
+          "id": "149",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (4)",
+          "predicted_sql": "SELECT zip_code FROM weather WHERE mean_visibility_miles < 10 GROUP BY zip_code"
+        },
+        {
+          "id": "150",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM airports ORDER BY elevation DESC LIMIT 1"
+        },
+        {
+          "id": "151",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.surname , T1.forename FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.position = \"PIT\" GROUP BY T2.driverid HAVING count(*) > 5 AND count(*) = 11"
+        },
+        {
+          "id": "152",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM film"
+        },
+        {
+          "id": "153",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.account_name",
+          "predicted_sql": "SELECT T1.account_name , T1.account_id , count(*) FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id = T2.account_id GROUP BY T1.account_id"
+        },
+        {
+          "id": "154",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.document_type_code",
+          "predicted_sql": "SELECT count(*) , T1.project_id FROM Documents AS T1 JOIN Documents_with_expenses AS T2 ON T1.document_id = T2.document_id WHERE T2.document_type_code = 'BK' GROUP BY T1.project_id"
+        },
+        {
+          "id": "155",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Statements"
+        },
+        {
+          "id": "156",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film GROUP BY Studio HAVING COUNT(*) >= 2"
+        },
+        {
+          "id": "157",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: bikes_available",
+          "predicted_sql": "SELECT avg(bikes_available) FROM station WHERE city != \"Palo Alto\""
+        },
+        {
+          "id": "158",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id , document_name FROM Documents"
+        },
+        {
+          "id": "159",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , document_type_code FROM Documents GROUP BY document_type_code"
+        },
+        {
+          "id": "160",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_last_name , T1.customer_id , T1.phone_number FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "161",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id , document_name FROM Documents"
+        },
+        {
+          "id": "162",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT avg(fastestLapSpeed) FROM results WHERE raceid IN ( SELECT raceid FROM races WHERE name = \"Monaco Grand Prix\" AND YEAR = 2008 )"
+        },
+        {
+          "id": "163",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 3 != gold 6",
+          "predicted_sql": "SELECT T1.Country FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID GROUP BY T1.Country ORDER BY count(*) DESC"
+        },
+        {
+          "id": "164",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 2 != gold 3",
+          "predicted_sql": "SELECT avg(fastestLapSpeed) , T1.year FROM races AS T1 JOIN results AS T2 ON T1.raceid = T2.raceid WHERE T1.year > 2004 GROUP BY T1.year ORDER BY T1.year"
+        },
+        {
+          "id": "165",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT station_id , LOCATION , manager_name FROM gas_station ORDER BY open_year"
+        },
+        {
+          "id": "166",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (115)",
+          "predicted_sql": "SELECT T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.city HAVING count(*) > 2 ORDER BY count(*) DESC"
+        },
+        {
+          "id": "167",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id FROM documents_with_expenses WHERE budget_type_code = 'SF'"
+        },
+        {
+          "id": "168",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Country , T2.Year FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID"
+        },
+        {
+          "id": "169",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT draft_details FROM Document_Drafts WHERE document_id = 7"
+        },
+        {
+          "id": "170",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (3)",
+          "predicted_sql": "SELECT zip_code FROM weather WHERE max_dew_point_f < 70"
+        },
+        {
+          "id": "171",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 422 != gold 438",
+          "predicted_sql": "SELECT T1.forename , T1.surname , T1.driverid FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.number > 5 GROUP BY T2.driverid HAVING COUNT(*) > 5"
+        },
+        {
+          "id": "172",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.stop",
+          "predicted_sql": "SELECT DISTINCT T1.driverid , T2.stop FROM pitstops AS T1 JOIN laptimes AS T2 ON T1.raceid = T2.raceid WHERE T1.duration < ( SELECT max(duration) FROM pitstops WHERE raceid = 841 )"
+        },
+        {
+          "id": "173",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT customer_details FROM customers ORDER BY customer_details ASC"
+        },
+        {
+          "id": "174",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM roller_coaster"
+        },
+        {
+          "id": "175",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.incident_type_description",
+          "predicted_sql": "SELECT T2.incident_type_description FROM Ref_Incident_Type AS T1 JOIN Behavior_Incident AS T2 ON T1.incident_type_code = T2.incident_type_code WHERE T1.address_type_code = \"VIOLENCE\""
+        },
+        {
+          "id": "176",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM weather WHERE mean_humidity > 50 AND mean_visibility_miles > 8"
+        },
+        {
+          "id": "177",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.student_id , T1.first_name FROM Students AS T1 JOIN Student_Addresses AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY avg(monthly_rental) DESC LIMIT 1"
+        },
+        {
+          "id": "178",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT DISTINCT T1.driverid FROM drivers AS T1 JOIN pitstops AS T2 ON T1.driverid = T2.driverid WHERE T2.duration > ( SELECT max(duration) FROM pitstops WHERE raceid = 841 ) AND T2.raceid = 841"
+        },
+        {
+          "id": "179",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.name , T1.long , avg(T2.duration) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T2.start_station_id"
+        },
+        {
+          "id": "180",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT headquarters , industry FROM company"
+        },
+        {
+          "id": "181",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name , city , country FROM airports ORDER BY elevation DESC LIMIT 1"
+        },
+        {
+          "id": "182",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT count(*) , T1.account_id FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id = T2.account_id GROUP BY T1.account_id"
+        },
+        {
+          "id": "183",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT shipping_agent_code FROM Ref_Shipping_Agents WHERE shipping_agent_name = \"UPS\""
+        },
+        {
+          "id": "184",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T2.policy_type_code = \"Deputy\""
+        },
+        {
+          "id": "185",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT id FROM station WHERE lat > 37.4 EXCEPT SELECT t1.id FROM station AS t1 JOIN status AS t2 ON t1.id = t2.station_id WHERE t2.bikes_available < 7"
+        },
+        {
+          "id": "186",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT fname , lname , address FROM employee ORDER BY bdate ASC"
+        },
+        {
+          "id": "187",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Country , T2.Year FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID"
+        },
+        {
+          "id": "188",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.document_type_code , T1.document_name , T1.document_description FROM Documents AS T1 JOIN Ref_document_types AS T2 ON T1.document_type_code = T2.document_type_code WHERE T1.document_name = 'Noel CV' OR T1.document_name = 'King Book'"
+        },
+        {
+          "id": "189",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Projects"
+        },
+        {
+          "id": "190",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 4871",
+          "predicted_sql": "SELECT id FROM trip WHERE duration = ( SELECT avg(duration) FROM trip WHERE zip_code = 94103 )"
+        },
+        {
+          "id": "191",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT start_station_name , end_station_name FROM trip ORDER BY id DESC LIMIT 3"
+        },
+        {
+          "id": "192",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 6",
+          "predicted_sql": "SELECT document_id FROM Documents_with_expenses WHERE budget_type_code = 'Government'"
+        },
+        {
+          "id": "193",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT forename FROM drivers ORDER BY forename"
+        },
+        {
+          "id": "194",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT city FROM airports WHERE country = \"United States\" GROUP BY city HAVING count(*) > 3"
+        },
+        {
+          "id": "195",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM market ORDER BY country ASC"
+        },
+        {
+          "id": "196",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Documents_with_expenses"
+        },
+        {
+          "id": "197",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM film"
+        },
+        {
+          "id": "198",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT LOCATION FROM gas_station ORDER BY open_year"
+        },
+        {
+          "id": "199",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: TYPE",
+          "predicted_sql": "SELECT avg(Number_cities) FROM market WHERE Number_cities > 10000 AND TYPE = 'Low'"
+        },
+        {
+          "id": "200",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT customer_id FROM customers EXCEPT SELECT T1.customer_id FROM customers AS T1 JOIN accounts AS T2 ON T1.customer_id = T2.customer_id"
+        },
+        {
+          "id": "201",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT budget_type_description FROM ref_budget_codes WHERE budget_type_code = \"ORG\""
+        },
+        {
+          "id": "202",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type"
+        },
+        {
+          "id": "203",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 11 != gold 15",
+          "predicted_sql": "SELECT T1.invoice_date , T2.order_id , T3.order_details FROM INVOICES AS T1 JOIN ORDER_ITEMS AS T2 ON T1.order_id = T2.order_id JOIN ORDERS AS T3 ON T2.order_id = T3.order_id"
+        },
+        {
+          "id": "204",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT gender FROM Staff GROUP BY gender ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "205",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT nationality , count(*) FROM constructors GROUP BY nationality"
+        },
+        {
+          "id": "206",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film GROUP BY Studio HAVING avg(Gross_in_dollar) > 4500000"
+        },
+        {
+          "id": "207",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT id , duration FROM trip ORDER BY duration DESC LIMIT 3"
+        },
+        {
+          "id": "208",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.address_details",
+          "predicted_sql": "SELECT T1.address_details FROM Documents_Mailed AS T1 JOIN Addresses AS T2 ON T1.mailed_to_address_id = T2.address_id WHERE T1.document_id = 4"
+        },
+        {
+          "id": "209",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM races WHERE YEAR BETWEEN 2009 AND 2011"
+        },
+        {
+          "id": "210",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film WHERE Director = \"Nicholas Meyer\" INTERSECT SELECT Studio FROM film WHERE Director = \"Walter Hill\""
+        },
+        {
+          "id": "211",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT main_industry , sum(Market_Value) FROM company GROUP BY main_industry"
+        },
+        {
+          "id": "212",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.project_id FROM Documents AS T1 JOIN Projects AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id HAVING count(*) >= 2"
+        },
+        {
+          "id": "213",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes AS t1 JOIN airports AS t2 ON t1.dst_apid = t2.apid WHERE t2.country = \"Italy\" AND t1.airline = \"American Airlines\""
+        },
+        {
+          "id": "214",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT gender , count(*) FROM Customers GROUP BY gender"
+        },
+        {
+          "id": "215",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT driverid , count(*) FROM results GROUP BY driverid HAVING count(*) <= 30"
+        },
+        {
+          "id": "216",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_name , document_id FROM Documents WHERE document_type_code = \"BK\""
+        },
+        {
+          "id": "217",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: role_description",
+          "predicted_sql": "SELECT role_description , count(*) FROM Employees GROUP BY role_description HAVING count(*) > 1"
+        },
+        {
+          "id": "218",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE dst_ap IN ( SELECT t1.name FROM airports AS t1 JOIN routes AS t2 ON t1.apid = t2.dst_apid WHERE t1.country = \"Italy\" )"
+        },
+        {
+          "id": "219",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT city , COUNT(*) FROM station GROUP BY city HAVING COUNT(*) >= 15"
+        },
+        {
+          "id": "220",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_code FROM Documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "221",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT student_id) FROM Students_in_Detention"
+        },
+        {
+          "id": "222",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 3",
+          "predicted_sql": "SELECT headquarters FROM company WHERE main_industry = \"Banking\" INTERSECT SELECT headquarters FROM company WHERE main_industry = \"Oil and Gas\""
+        },
+        {
+          "id": "223",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT transaction_id FROM Financial_transactions WHERE transaction_amount > (SELECT avg(transaction_amount) FROM Financial_transactions)"
+        },
+        {
+          "id": "224",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT name FROM races WHERE YEAR BETWEEN 2014 AND 2017"
+        },
+        {
+          "id": "225",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT account_id , date_account_opened , account_name , other_account_details FROM Accounts"
+        },
+        {
+          "id": "226",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM airports WHERE name LIKE \"%Interanation%\""
+        },
+        {
+          "id": "227",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type"
+        },
+        {
+          "id": "228",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.dname",
+          "predicted_sql": "SELECT T2.dname FROM department AS T1 JOIN dept_locations AS T2 ON T1.dnumber = T2.dnumber WHERE T2.dlocation = \"Houston\""
+        },
+        {
+          "id": "229",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (4)",
+          "predicted_sql": "SELECT T1.name , T1.city , T1.country , T1.elevation FROM airports AS T1 JOIN airports AS T2 ON T1.city = T2.city WHERE T2.city = \"New York\""
+        },
+        {
+          "id": "230",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT headquarters FROM company GROUP BY headquarters ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "231",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.name",
+          "predicted_sql": "SELECT T1.name , count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.src_apid = T2.apid GROUP BY T1.name ORDER BY count(*) DESC"
+        },
+        {
+          "id": "232",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT date , avg(max_temperature_f) , mean_humidity FROM weather WHERE max_wind_Speed_mph >= 3 GROUP BY date ORDER BY count(*) DESC LIMIT 3"
+        },
+        {
+          "id": "233",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE src_ap = \"United States\" AND dst_ap = \"Canada\""
+        },
+        {
+          "id": "234",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.customer_first_name , T1.customer_last_name , T1.phone_number FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id"
+        },
+        {
+          "id": "235",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 2 != gold 3",
+          "predicted_sql": "SELECT T1.name , T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T2.src_apid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "236",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM addresses WHERE zip_postcode = \"197\""
+        },
+        {
+          "id": "237",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.product_name , count(*) FROM products AS T1 JOIN order_items AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_name"
+        },
+        {
+          "id": "238",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT asset_acquired_date FROM Assets"
+        },
+        {
+          "id": "239",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 1 != gold 2",
+          "predicted_sql": "SELECT T2.name FROM routes AS T1 JOIN airlines AS T2 ON T1.alid = T2.alid GROUP BY T1.alid ORDER BY count(*) DESC LIMIT 10"
+        },
+        {
+          "id": "240",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.name FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid WHERE T1.country = \"China\" GROUP BY T2.src_apid ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "241",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date FROM weather WHERE max_temperature_f > 85"
+        },
+        {
+          "id": "242",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , sex FROM employee WHERE salary < 50000 GROUP BY sex"
+        },
+        {
+          "id": "243",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT t2.name FROM station AS t2 JOIN trip AS t1 ON t2.id = t1.end_station_id WHERE t2.city = \"Palo Alto\" EXCEPT SELECT t2.name FROM station AS t2 JOIN trip AS t1 ON t2.id = t1.start_station_id GROUP BY t2.name HAVING count(*) > 100"
+        },
+        {
+          "id": "244",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Status FROM roller_coaster GROUP BY Status ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "245",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM market WHERE number_cities < 300"
+        },
+        {
+          "id": "246",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Speed FROM roller_coaster ORDER BY LENGTH DESC LIMIT 1"
+        },
+        {
+          "id": "247",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , country FROM airports GROUP BY country ORDER BY count(*) DESC"
+        },
+        {
+          "id": "248",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: amount_claimed",
+          "predicted_sql": "SELECT sum(amount_claimed) FROM claims_documents ORDER BY created_date DESC LIMIT 1"
+        },
+        {
+          "id": "249",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM drivers WHERE driverid NOT IN (SELECT driverid FROM races WHERE YEAR = 2009)"
+        },
+        {
+          "id": "250",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT min(Market_Value) , max(Market_Value) , avg(Market_Value) FROM company"
+        },
+        {
+          "id": "251",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_code FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "252",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT circuitid , LOCATION FROM circuits WHERE country = \"France\" OR country = \"Belgium\""
+        },
+        {
+          "id": "253",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT Studio FROM film GROUP BY Studio ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "254",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 2",
+          "predicted_sql": "SELECT document_id FROM Documents WHERE document_status_code = \"done\" AND document_type_code = \"Paper\" AND shipping_agent_code = \"USPS\""
+        },
+        {
+          "id": "255",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.document_type_name",
+          "predicted_sql": "SELECT T1.document_type_name , T1.document_type_description , T1.document_date FROM Documents AS T1 JOIN Ref_document_types AS T2 ON T1.document_type_code = T2.document_type_code"
+        },
+        {
+          "id": "256",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.country",
+          "predicted_sql": "SELECT T1.country , T1.name , count(*) FROM routes AS T1 JOIN airlines AS T2 ON T1.alid = T2.alid GROUP BY T1.country , T1.name"
+        },
+        {
+          "id": "257",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_last_name , T1.customer_id , T1.phone_number FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "258",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.surname , T1.forename FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid JOIN pitstops AS T3 ON T2.raceid = T3.raceid GROUP BY T2.driverid HAVING count(*) > 5 AND count(*) = 11"
+        },
+        {
+          "id": "259",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.teacher_id",
+          "predicted_sql": "SELECT last_name FROM Teachers EXCEPT SELECT T1.last_name FROM Teachers AS T1 JOIN Students_in_Detention AS T2 ON T1.teacher_id = T2.teacher_id"
+        },
+        {
+          "id": "260",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT T1.order_id , count(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id"
+        },
+        {
+          "id": "261",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT * FROM Assessment_Notes ORDER BY date_of_notes ASC"
+        },
+        {
+          "id": "262",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.constructorid",
+          "predicted_sql": "SELECT count(*) , T1.constructorid FROM constructors AS T1 JOIN races AS T2 ON T1.constructorid = T2.constructorid GROUP BY T1.constructorid"
+        },
+        {
+          "id": "263",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT last_name FROM Maintenance_Engineers"
+        },
+        {
+          "id": "264",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT max(Number_cities) , min(Number_cities) FROM market"
+        },
+        {
+          "id": "265",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT budget_type_description FROM Ref_budget_codes WHERE budget_type_code = \"ORG\""
+        },
+        {
+          "id": "266",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT min(Market_Value) , max(Market_Value) , avg(Market_Value) FROM company"
+        },
+        {
+          "id": "267",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.id",
+          "predicted_sql": "SELECT T2.id FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T1.city = \"San Francisco\" AND T2.bikes_available > 10"
+        },
+        {
+          "id": "268",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.customer_id",
+          "predicted_sql": "SELECT T1.customer_details , T2.staff_details FROM customers AS T1 JOIN staff AS T2 ON T1.customer_id = T2.customer_id"
+        },
+        {
+          "id": "269",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.line_1 , avg(T2.monthly_rental) FROM Addresses AS T1 JOIN Student_Addresses AS T2 ON T1.address_id = T2.address_id GROUP BY T1.line_1"
+        },
+        {
+          "id": "270",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 2 != gold 3",
+          "predicted_sql": "SELECT T1.long , avg(T2.duration) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T1.id"
+        },
+        {
+          "id": "271",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.date_of_notes",
+          "predicted_sql": "SELECT T1.date_of_notes FROM STUDENTS AS T1 JOIN Assessment_Notes AS T2 ON T1.student_id = T2.student_id WHERE T1.first_name = \"Fanny\""
+        },
+        {
+          "id": "272",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT shipping_agent_name FROM Ref_Shipping_Agents"
+        },
+        {
+          "id": "273",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 1 != gold 14",
+          "predicted_sql": "SELECT count(DISTINCT city) FROM airports WHERE country = \"United States\" GROUP BY country HAVING count(DISTINCT city) > 3"
+        },
+        {
+          "id": "274",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.Title , T2.Type FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID"
+        },
+        {
+          "id": "275",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.name",
+          "predicted_sql": "SELECT T2.name , T2.date FROM races AS T1 JOIN results AS T2 ON T1.raceid = T2.raceid ORDER BY T1.date DESC LIMIT 1"
+        },
+        {
+          "id": "276",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date_incident_start , date_incident_end FROM Behavior_Incident WHERE incident_type_code = \"NOISE\""
+        },
+        {
+          "id": "277",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 6 != gold 10",
+          "predicted_sql": "SELECT T1.title , T1.director FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.film_id = T2.Film_ID WHERE T2.Market_ID NOT IN (SELECT Market_ID FROM market WHERE Country = \"China\")"
+        },
+        {
+          "id": "278",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT city) FROM station"
+        },
+        {
+          "id": "279",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.company",
+          "predicted_sql": "SELECT T1.main_industry , T2.company FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T2.station_id NOT IN (SELECT station_id FROM gas_station)"
+        },
+        {
+          "id": "280",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "column count 3 != gold 4",
+          "predicted_sql": "SELECT T1.customer_first_name , T1.customer_last_name , count(*) FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id"
+        },
+        {
+          "id": "281",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT YEAR FROM film_market_estimation WHERE market_id = ( SELECT market_id FROM market WHERE country = \"Japan\" ) ORDER BY YEAR DESC"
+        },
+        {
+          "id": "282",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.headquarters FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T1.main_industry = \"banking\" GROUP BY T1.headquarters HAVING count(*) >= 2"
+        },
+        {
+          "id": "283",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 1",
+          "predicted_sql": "SELECT T1.start_station_name , T1.start_station_id FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id WHERE T1.start_date LIKE \"August\" GROUP BY T1.start_station_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "284",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 1",
+          "predicted_sql": "SELECT count(*) FROM Students EXCEPT SELECT count(*) FROM Students_in_Detention"
+        },
+        {
+          "id": "285",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT zip_code FROM weather WHERE mean_humidity < 70 GROUP BY zip_code HAVING count(*) >= 100"
+        },
+        {
+          "id": "286",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM Ref_document_status WHERE document_status_code = \"done\""
+        },
+        {
+          "id": "287",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT count(*) FROM airports GROUP BY city HAVING count(*) > 3"
+        },
+        {
+          "id": "288",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: docks_available",
+          "predicted_sql": "SELECT avg(long) FROM station WHERE docks_available = 0"
+        },
+        {
+          "id": "289",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: name",
+          "predicted_sql": "SELECT fastestLapSpeed , name FROM results WHERE time != \"TBD\" AND YEAR > 2004 GROUP BY name ORDER BY YEAR"
+        },
+        {
+          "id": "290",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date , mean_temperature_f , mean_humidity FROM weather ORDER BY max_gust_speed_mph DESC LIMIT 3"
+        },
+        {
+          "id": "291",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.name",
+          "predicted_sql": "SELECT T1.name , T2.name FROM trip AS T1 JOIN trip AS T2 ON T1.end_station_id = T2.start_station_id ORDER BY T1.id LIMIT 3"
+        },
+        {
+          "id": "292",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 1",
+          "predicted_sql": "SELECT T1.zip_postcode FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.address_id WHERE T2.first_name = \"Lyla\""
+        },
+        {
+          "id": "293",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.driverid , T2.duration FROM drivers AS T1 JOIN pitstops AS T2 ON T1.driverid = T2.driverid WHERE T2.stop > ( SELECT max(T2.stop) FROM pitstops AS T2 JOIN races AS T1 ON T1.raceid = T2.raceid WHERE T1.raceid = 841 )"
+        },
+        {
+          "id": "294",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.product_name , count(*) FROM products AS T1 JOIN order_items AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_name"
+        },
+        {
+          "id": "295",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , customer_id FROM Accounts GROUP BY customer_id"
+        },
+        {
+          "id": "296",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.name",
+          "predicted_sql": "SELECT count(DISTINCT T1.name) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid WHERE T2.country = \"United States\" AND T1.airline = \"American Airlines\""
+        },
+        {
+          "id": "297",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT policy_type_code FROM policies GROUP BY policy_type_code HAVING count(*) > 2"
+        },
+        {
+          "id": "298",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date_of_notes FROM Assessment_Notes"
+        },
+        {
+          "id": "299",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Accounts"
+        },
+        {
+          "id": "300",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT driverid , COUNT(*) FROM results GROUP BY driverid HAVING COUNT(*) <= 30"
+        },
+        {
+          "id": "301",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.stop",
+          "predicted_sql": "SELECT T1.driverid , T2.stop FROM pitstops AS T1 JOIN laptimes AS T2 ON T1.raceid = T2.raceid WHERE T1.lap < ( SELECT MIN ( time ) FROM pitstops WHERE raceid = 841 ) AND T1.driverid = ( SELECT driverid FROM pitstops WHERE raceid = 841 )"
+        },
+        {
+          "id": "302",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT T1.student_id , T1.last_name FROM students AS T1 JOIN students_in_detention AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "303",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT name FROM races WHERE YEAR BETWEEN 2014 AND 2017"
+        },
+        {
+          "id": "304",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (3)",
+          "predicted_sql": "SELECT min_dew_point_f , min_visibility_miles FROM weather WHERE zip_code = 94107 AND min_dew_point_f < ( SELECT min_dew_point_f FROM weather WHERE zip_code = 94107 )"
+        },
+        {
+          "id": "305",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.country",
+          "predicted_sql": "SELECT T1.country , T1.airline , count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid JOIN airlines AS T3 ON T1.alid = T3.alid GROUP BY T1.country , T1.airline"
+        },
+        {
+          "id": "306",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1209)",
+          "predicted_sql": "SELECT count(*) , city FROM airports GROUP BY city ORDER BY count(*) DESC"
+        },
+        {
+          "id": "307",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM races WHERE YEAR = 2017"
+        },
+        {
+          "id": "308",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 4",
+          "predicted_sql": "SELECT YEAR FROM film_market_estimation WHERE TYPE = \"Japan\" ORDER BY YEAR DESC"
+        },
+        {
+          "id": "309",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , T1.name FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.name ORDER BY count(*) DESC"
+        },
+        {
+          "id": "310",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_first_name , T1.customer_last_name FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T2.account_name = \"900\""
+        },
+        {
+          "id": "311",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM airlines WHERE country = \"Russia\""
+        },
+        {
+          "id": "312",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM races WHERE YEAR BETWEEN 2009 AND 2011"
+        },
+        {
+          "id": "313",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_type_code , count(*) FROM Documents GROUP BY document_type_code"
+        },
+        {
+          "id": "314",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (3)",
+          "predicted_sql": "SELECT date FROM weather WHERE min_dew_point_f < ( SELECT min_dew_point_f FROM weather WHERE zip_code = 94107 ) AND zip_code = 94107"
+        },
+        {
+          "id": "315",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM gas_station WHERE open_year BETWEEN 2000 AND 2005"
+        },
+        {
+          "id": "316",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (2)",
+          "predicted_sql": "SELECT T1.order_id , T1.order_details FROM orders AS T1 JOIN invoices AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id HAVING count(*) >= 2"
+        },
+        {
+          "id": "317",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: milliseconds",
+          "predicted_sql": "SELECT driverid , surname FROM drivers ORDER BY milliseconds DESC LIMIT 1"
+        },
+        {
+          "id": "318",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 8",
+          "predicted_sql": "SELECT name FROM company WHERE industry = \"banking\" OR industry = \"retailing\""
+        },
+        {
+          "id": "319",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT start_station_id FROM trip ORDER BY duration ASC LIMIT 1"
+        },
+        {
+          "id": "320",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT claim_outcome_code) FROM claims_processing"
+        },
+        {
+          "id": "321",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT Main_Industry FROM company"
+        },
+        {
+          "id": "322",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: start_date",
+          "predicted_sql": "SELECT start_date FROM weather WHERE max_visibility_miles = 0 AND precipitation_inches = 0 AND zip_code = 94107"
+        },
+        {
+          "id": "323",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: customer_details",
+          "predicted_sql": "SELECT customer_details , staff_details FROM customers UNION SELECT staff_details , customer_details FROM staff"
+        },
+        {
+          "id": "324",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.name",
+          "predicted_sql": "SELECT T2.name , count(*) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T1.city HAVING count(*) >= 15"
+        },
+        {
+          "id": "325",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 22",
+          "predicted_sql": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 AND T2.wins > 20 GROUP BY T1.forename HAVING COUNT(*) > 1"
+        },
+        {
+          "id": "326",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Accounts"
+        },
+        {
+          "id": "327",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT max(Market_Value_in_Billion) , min(Market_Value_in_Billion) FROM company"
+        },
+        {
+          "id": "328",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT forename , surname FROM drivers WHERE nationality = \"German\""
+        },
+        {
+          "id": "329",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id = T2.account_id WHERE T2.account_name = \"337\""
+        },
+        {
+          "id": "330",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: precipitation_inches",
+          "predicted_sql": "SELECT start_date FROM trip WHERE zip_code = 94107 EXCEPT SELECT start_date FROM trip WHERE precipitation_inches != 0 AND cloud_cover != 0"
+        },
+        {
+          "id": "331",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 1 != gold 3",
+          "predicted_sql": "SELECT id , duration FROM trip ORDER BY duration DESC LIMIT 1"
+        },
+        {
+          "id": "332",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes AS t1 JOIN airports AS t2 ON t1.dst_apid = t2.apid WHERE t2.country = 'Italy' AND t1.airline = 'American Airlines'"
+        },
+        {
+          "id": "333",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT avg(lat) , avg(long) FROM station WHERE city = \"San Jose\""
+        },
+        {
+          "id": "334",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM station WHERE city = \"Mountain View\""
+        },
+        {
+          "id": "335",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM station WHERE city = \"Mountain View\""
+        },
+        {
+          "id": "336",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.policy_type_code",
+          "predicted_sql": "SELECT T1.policy_type_code FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_details = \"Dayana Robel\""
+        },
+        {
+          "id": "337",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.address_type_code",
+          "predicted_sql": "SELECT T1.address_type_code , T1.detention_type_description FROM Ref_Detention_Type AS T1 JOIN Behavior_Incident AS T2 ON T1.detention_type_code = T2.detention_type_code GROUP BY T1.detention_type_code ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "338",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.shipping_agent_name , count(*) FROM Ref_Shipping_Agents AS T1 JOIN Documents AS T2 ON T1.shipping_agent_code = T2.shipping_agent_code GROUP BY T1.shipping_agent_name ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "339",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.elevation",
+          "predicted_sql": "SELECT T1.country , avg(T2.elevation) FROM airports AS T1 JOIN airlines AS T2 ON T1.icao = T2.icao GROUP BY T1.country"
+        },
+        {
+          "id": "340",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT account_id FROM Financial_transactions GROUP BY account_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "341",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: t2.dst_apid",
+          "predicted_sql": "SELECT rid FROM routes WHERE src_ap IN ( SELECT t1.name FROM airports AS t1 JOIN airports AS t2 ON t1.apid = t2.src_apid WHERE t2.country = \"United States\" ) INTERSECT SELECT rid FROM routes WHERE dst_ap IN ( SELECT t1.name FROM airports AS t1 JOIN airports AS t2 ON t1.apid = t2.dst_apid WHERE t2.country = \"United States\" )"
+        },
+        {
+          "id": "342",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: monthly_rental",
+          "predicted_sql": "SELECT address_id , zip_postcode FROM addresses ORDER BY monthly_rental DESC LIMIT 1"
+        },
+        {
+          "id": "343",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.name",
+          "predicted_sql": "SELECT T1.name , T2.name FROM company AS T1 JOIN employment AS T2 ON T1.company_id = T2.company_id"
+        },
+        {
+          "id": "344",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "values differ",
+          "predicted_sql": "SELECT count(*) FROM routes WHERE dst_ap = \"John F Kennedy International Airport\""
+        },
+        {
+          "id": "345",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM market ORDER BY number_cities DESC"
+        },
+        {
+          "id": "346",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT city) FROM airports WHERE country = \"Greenland\""
+        },
+        {
+          "id": "347",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 6 != gold 10",
+          "predicted_sql": "SELECT T1.company , T1.rank FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id ORDER BY T1.sales_billion DESC"
+        },
+        {
+          "id": "348",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT product_size FROM products"
+        },
+        {
+          "id": "349",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.employee_name",
+          "predicted_sql": "SELECT T2.employee_name FROM Employees AS T1 JOIN Circulation_History AS T2 ON T1.employee_id = T2.employee_id WHERE T1.employee_name = \"Koby\""
+        },
+        {
+          "id": "350",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (7)",
+          "predicted_sql": "SELECT document_id FROM Documents WHERE document_name LIKE '%s%'"
+        },
+        {
+          "id": "351",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.policy_type_code",
+          "predicted_sql": "SELECT T1.policy_type_code FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_details = \"Dayana Robel\""
+        },
+        {
+          "id": "352",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT product_color FROM products"
+        },
+        {
+          "id": "353",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.dependent_name",
+          "predicted_sql": "SELECT T2.dependent_name FROM dependent AS T1 JOIN employee AS T2 ON T1.Essn = T2.Ssn WHERE T1.Relationship = 'Spouse'"
+        },
+        {
+          "id": "354",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.document_type_name",
+          "predicted_sql": "SELECT T1.document_type_description FROM Ref_document_types AS T1 JOIN Documents AS T2 ON T1.document_type_code = T2.document_type_code WHERE T2.document_type_name = \"Film\""
+        },
+        {
+          "id": "355",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT city , max(lat) FROM station GROUP BY city"
+        },
+        {
+          "id": "356",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 2 != gold 7",
+          "predicted_sql": "SELECT document_id FROM Documents_with_expenses WHERE document_details LIKE '%s%'"
+        },
+        {
+          "id": "357",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date , cloud_cover FROM weather ORDER BY cloud_cover DESC LIMIT 5"
+        },
+        {
+          "id": "358",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: claim_status_description",
+          "predicted_sql": "SELECT claim_status_description FROM claims_processing WHERE claim_status_name = \"Open\""
+        },
+        {
+          "id": "359",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) , gender FROM Customers GROUP BY gender"
+        },
+        {
+          "id": "360",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Financial_transactions"
+        },
+        {
+          "id": "361",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 1 != gold 9",
+          "predicted_sql": "SELECT account_details FROM accounts ORDER BY account_details DESC LIMIT 1"
+        },
+        {
+          "id": "362",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: avg_temperature_f",
+          "predicted_sql": "SELECT T1.zip_code , T2.id FROM weather AS T1 JOIN trip AS T2 ON T1.zip_code = T2.zip_code WHERE T1.mean_temperature_f > 60 GROUP BY T1.zip_code ORDER BY avg_temperature_f DESC"
+        },
+        {
+          "id": "363",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM Financial_transactions"
+        },
+        {
+          "id": "364",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT city) FROM station"
+        },
+        {
+          "id": "365",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 0 != gold 49",
+          "predicted_sql": "SELECT forename , surname FROM drivers WHERE nationality = \"Germany\""
+        },
+        {
+          "id": "366",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.forename , T1.surname FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE T2.milliseconds < 93000"
+        },
+        {
+          "id": "367",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.duration",
+          "predicted_sql": "SELECT T2.end_station_name , T1.lat , T1.duration FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.end_station_id WHERE T2.start_date = \"2016-04-15\""
+        },
+        {
+          "id": "368",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT date , cloud_cover FROM weather ORDER BY cloud_cover DESC LIMIT 5"
+        },
+        {
+          "id": "369",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name FROM airports WHERE elevation BETWEEN -50 AND 50"
+        },
+        {
+          "id": "370",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT account_id , date_account_opened , account_name , other_account_details FROM Accounts"
+        },
+        {
+          "id": "371",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(DISTINCT city) FROM airports WHERE country = \"Greenland\""
+        },
+        {
+          "id": "372",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "row count 1 != gold 2",
+          "predicted_sql": "SELECT T1.order_id , T1.order_details FROM orders AS T1 JOIN financial_transactions AS T2 ON T1.order_id = T2.invoice_number GROUP BY T1.order_id HAVING count(*) > 2"
+        },
+        {
+          "id": "373",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT detention_summary FROM DETENTION"
+        },
+        {
+          "id": "374",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.name , count(*) FROM company AS T1 JOIN employment AS T2 ON T1.company_id = T2.company_id GROUP BY T1.name"
+        },
+        {
+          "id": "375",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT avg(elevation) , country FROM airports GROUP BY country"
+        },
+        {
+          "id": "376",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT country FROM airports ORDER BY elevation DESC LIMIT 1"
+        },
+        {
+          "id": "377",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT name , city , country FROM airports ORDER BY elevation LIMIT 1"
+        },
+        {
+          "id": "378",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT asset_make , asset_model , asset_details FROM Assets ORDER BY asset_disposed_date ASC"
+        },
+        {
+          "id": "379",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.name",
+          "predicted_sql": "SELECT T1.name , T1.id FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id WHERE T1.start_date LIKE \"August%\" GROUP BY T1.start_station_id ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "380",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT DISTINCT T1.customer_first_name , T1.customer_last_name , T1.phone_number FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id"
+        },
+        {
+          "id": "381",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT count(DISTINCT city) FROM airports GROUP BY city HAVING count(*) > 3"
+        },
+        {
+          "id": "382",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_status_description FROM Ref_document_status WHERE document_status_code = 'working'"
+        },
+        {
+          "id": "383",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT cloud_cover FROM weather WHERE zip_code = 94107 GROUP BY cloud_cover ORDER BY count(*) DESC LIMIT 3"
+        },
+        {
+          "id": "384",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T2.datetime_detention_start",
+          "predicted_sql": "SELECT T2.datetime_detention_start , T2.datetime_detention_end FROM DETENTION AS T1 JOIN STUDENT_ADDRESSES AS T2 ON T1.address_id = T2.address_id WHERE T2.last_name = \"Schultz\""
+        },
+        {
+          "id": "385",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.product_name , SUM(T2.product_quantity) FROM products AS T1 JOIN order_items AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_name"
+        },
+        {
+          "id": "386",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT T1.customer_first_name , T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id HAVING count(*) >= 2"
+        },
+        {
+          "id": "387",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT document_id FROM Documents WHERE document_type_code = 'CV' EXCEPT SELECT document_id FROM Documents_with_expenses"
+        },
+        {
+          "id": "388",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT email_address FROM Students WHERE first_name = \"Emma\" AND last_name = \"Rohan\""
+        },
+        {
+          "id": "389",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: start_station_id",
+          "predicted_sql": "SELECT start_station_id FROM station WHERE dock_count = ( SELECT MAX ( dock_count ) FROM station )"
+        },
+        {
+          "id": "390",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT max(fastestLapSpeed) FROM results WHERE raceid IN ( SELECT raceid FROM races WHERE name = \"Monaco Grand Prix\" AND YEAR = 2008 )"
+        },
+        {
+          "id": "391",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT avg(Gross_in_dollar) FROM film"
+        },
+        {
+          "id": "392",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM gas_station WHERE open_year BETWEEN 2000 AND 2005"
+        },
+        {
+          "id": "393",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: fastestLapSpeed",
+          "predicted_sql": "SELECT max(fastestLapSpeed) FROM pitstops WHERE raceid = 2008 AND constructorid = (SELECT constructorid FROM constructors WHERE name = \"Monaco\")"
+        },
+        {
+          "id": "394",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (1)",
+          "predicted_sql": "SELECT T1.Title FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T2.High_Estimate = ( SELECT MAX ( High_Estimate ) FROM film_market_estimation )"
+        },
+        {
+          "id": "395",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT budget_type_code FROM Documents_with_expenses GROUP BY budget_type_code ORDER BY count(*) DESC LIMIT 1"
+        },
+        {
+          "id": "396",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT LOCATION , count(*) FROM gas_station GROUP BY LOCATION"
+        },
+        {
+          "id": "397",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "mismatch",
+          "reason": "more rows than gold (42)",
+          "predicted_sql": "SELECT name FROM races ORDER BY name DESC"
+        },
+        {
+          "id": "398",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "invalid_sql",
+          "reason": "OperationalError: no such column: T1.Manager_Name",
+          "predicted_sql": "SELECT T1.Manager_Name FROM company AS T1 JOIN station_company AS T2 ON T1.Company_ID = T2.Company_ID WHERE T1.Company = \"ExxonMobil\""
+        },
+        {
+          "id": "399",
+          "difficulty": "unknown",
+          "category": "unknown",
+          "status": "match",
+          "reason": null,
+          "predicted_sql": "SELECT count(*) FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items)"
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "seeds": [
+      3
+    ],
+    "execution_accuracy": {
+      "n": 400,
+      "mean": 0.5725,
+      "std": null,
+      "min": 0.5725,
+      "max": 0.5725,
+      "ci_low": 0.5225,
+      "ci_high": 0.62
+    },
+    "valid_sql_rate": {
+      "n": 400,
+      "mean": 0.8075,
+      "std": null,
+      "min": 0.8075,
+      "max": 0.8075,
+      "ci_low": 0.7675,
+      "ci_high": 0.845
+    },
+    "by_difficulty": {
+      "unknown": {
+        "n": 400,
+        "mean": 0.5725,
+        "std": null,
+        "min": 0.5725,
+        "max": 0.5725,
+        "ci_low": 0.5225,
+        "ci_high": 0.62
+      }
+    },
+    "by_category": {
+      "unknown": {
+        "n": 400,
+        "mean": 0.5725,
+        "std": null,
+        "min": 0.5725,
+        "max": 0.5725,
+        "ci_low": 0.5225,
+        "ci_high": 0.62
+      }
+    }
+  }
+}

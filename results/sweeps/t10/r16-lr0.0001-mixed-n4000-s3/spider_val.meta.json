@@ -1,0 +1,1642 @@
+{
+  "metadata": {
+    "whetstone_version": "0.1.0",
+    "git_sha": "c27abd3c666f3520e776b3d7b9559b1f6eebdf25",
+    "git_dirty": false,
+    "config_hash": "97d2b5aa8260c9dc5eaae75a014370db7b0244af9f2ca8de6ab4e14b1c5d89c6",
+    "seed": 3,
+    "python_version": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "sqlglot": "30.41.0",
+      "pydantic": "2.14.4"
+    },
+    "created_at": "2026-12-26T16:16:20+00:00"
+  },
+  "settings": {
+    "model": "outputs/sweeps/t10/r16-lr0.0001-mixed-n4000-s3/adapter",
+    "eval_file": "outputs/sweeps/t10/eval/spider_val.json",
+    "engine": "sqlite",
+    "shots": 0,
+    "shot_file": null,
+    "max_shot_tokens": 768,
+    "fuzzy_threshold": 0.8,
+    "seed": 3,
+    "batch_size": 8,
+    "max_new_tokens": 256,
+    "limit": null
+  },
+  "n_items": 400,
+  "n_empty_sql": 0,
+  "generation_seconds": 176.3,
+  "shots": [],
+  "replies": [
+    {
+      "id": "0",
+      "raw": "SELECT T1.first_name FROM Teachers AS T1 JOIN Students AS T2 ON T1.teacher_id = T2.teacher_id WHERE T2.email_address LIKE \"%man%\""
+    },
+    {
+      "id": "1",
+      "raw": "SELECT count(*) FROM company WHERE headquarters = \"US\""
+    },
+    {
+      "id": "2",
+      "raw": "SELECT avg(bikes_available) FROM station WHERE city != \"Palo Alto\""
+    },
+    {
+      "id": "3",
+      "raw": "SELECT T1.location , T2.representative_name FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id JOIN gas_station AS T3 ON T2.station_id = T3.station_id GROUP BY T3.location ORDER BY sum(T1.assets_billion) DESC LIMIT 3"
+    },
+    {
+      "id": "4",
+      "raw": "SELECT T1.Statement_ID , T1.Statement_Details FROM Accounts AS T1 JOIN Statements AS T2 ON T1.Statement_ID = T2.Statement_ID GROUP BY T1.Statement_ID ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "5",
+      "raw": "SELECT name FROM country WHERE languages != \"German\""
+    },
+    {
+      "id": "6",
+      "raw": "SELECT T1.first_name , T1.last_name FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.address_id WHERE T1.state_province_county = \"Wisconsin\""
+    },
+    {
+      "id": "7",
+      "raw": "SELECT name FROM races WHERE YEAR = 2017"
+    },
+    {
+      "id": "8",
+      "raw": "SELECT Studio FROM film WHERE Gross_in_dollar > 4500000"
+    },
+    {
+      "id": "9",
+      "raw": "SELECT T1.name FROM constructors AS T1 JOIN constructorstandings AS T2 ON T1.constructorid = T2.constructorid WHERE T1.nationality = \"Japan\" AND T2.points > 5"
+    },
+    {
+      "id": "10",
+      "raw": "SELECT count(*) FROM airlines"
+    },
+    {
+      "id": "11",
+      "raw": "SELECT T1.Company , T1.Rank FROM company AS T1 JOIN station_company AS T2 ON T1.Company_ID = T2.Company_ID ORDER BY T1.Sales_billion DESC"
+    },
+    {
+      "id": "12",
+      "raw": "SELECT count(*) FROM Statements"
+    },
+    {
+      "id": "13",
+      "raw": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id ORDER BY T2.start_date DESC LIMIT 1"
+    },
+    {
+      "id": "14",
+      "raw": "SELECT mailing_date FROM Documents_Mailed WHERE document_id = 7"
+    },
+    {
+      "id": "15",
+      "raw": "SELECT count(*) FROM Accounts"
+    },
+    {
+      "id": "16",
+      "raw": "SELECT zip_code FROM weather WHERE mean_humidity < 70 GROUP BY zip_code HAVING count(*) >= 100"
+    },
+    {
+      "id": "17",
+      "raw": "SELECT T1.country FROM airlines AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid WHERE T1.active = 'Y' GROUP BY T1.country ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "18",
+      "raw": "SELECT LOCATION FROM gas_station WHERE Market_Value > 100"
+    },
+    {
+      "id": "19",
+      "raw": "SELECT document_type_code FROM documents GROUP BY document_type_code HAVING count(*) < 3"
+    },
+    {
+      "id": "20",
+      "raw": "SELECT count(*) FROM routes WHERE dst_ap IN ( SELECT apid FROM airports WHERE country = \"Canada\" )"
+    },
+    {
+      "id": "21",
+      "raw": "SELECT T1.account_id , T1.customer_first_name , T1.date_account_opened , T1.other_account_details FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.customer_first_name = \"Meaghan\""
+    },
+    {
+      "id": "22",
+      "raw": "SELECT DISTINCT T1.driverid , T1.nationality FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE T2.milliseconds > 100000"
+    },
+    {
+      "id": "23",
+      "raw": "SELECT COUNT ( DISTINCT t2.start_station_name ) FROM station AS t1 JOIN trip AS t2 ON t1.id = t2.start_station_id WHERE t1.name = \"Mountain View\" AND t2.end_station_name = \"Palo Alto\""
+    },
+    {
+      "id": "24",
+      "raw": "SELECT T1.name FROM station AS T1 JOIN station AS T2 ON T1.city = T2.city ORDER BY T2.lat DESC"
+    },
+    {
+      "id": "25",
+      "raw": "SELECT count(*) , T1.constructorid FROM results AS T1 JOIN constructors AS T2 ON T1.constructorid = T2.constructorid GROUP BY T1.constructorid"
+    },
+    {
+      "id": "26",
+      "raw": "SELECT T1.Studio FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T1.Director = \"Nicholas Meyer\" INTERSECT SELECT T1.Studio FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T1.Director = \"Walter Hill\""
+    },
+    {
+      "id": "27",
+      "raw": "SELECT budget_type_code , budget_type_description , document_id FROM documents_with_expenses"
+    },
+    {
+      "id": "28",
+      "raw": "SELECT avg(lat) , avg(long) FROM station WHERE start_station_id IN ( SELECT start_station_id FROM trip )"
+    },
+    {
+      "id": "29",
+      "raw": "SELECT name FROM circuits WHERE country = \"UK\" OR country = \"Malaysia\""
+    },
+    {
+      "id": "30",
+      "raw": "SELECT name FROM people WHERE people_id NOT IN (SELECT people_id FROM employment)"
+    },
+    {
+      "id": "31",
+      "raw": "SELECT T1.driverid , T1.firstname , T1.lastname FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 GROUP BY T2.driverid HAVING count(*) >= 2"
+    },
+    {
+      "id": "32",
+      "raw": "SELECT T1.name FROM airlines AS T1 JOIN routes AS T2 ON T1.alid = T2.alid GROUP BY T1.alid ORDER BY count(*) DESC LIMIT 10"
+    },
+    {
+      "id": "33",
+      "raw": "SELECT count(*) , order_id FROM order_items GROUP BY order_id"
+    },
+    {
+      "id": "34",
+      "raw": "SELECT budget_type_code , budget_type_description FROM ref_budget_codes"
+    },
+    {
+      "id": "35",
+      "raw": "SELECT count(*) FROM routes WHERE src_ap = \"US\" AND dst_ap = \"CA\""
+    },
+    {
+      "id": "36",
+      "raw": "SELECT Low_Estimate , High_Estimate FROM film_market_estimation"
+    },
+    {
+      "id": "37",
+      "raw": "SELECT T1.document_name , T1.document_date FROM Documents AS T1 JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'Graph Database project'"
+    },
+    {
+      "id": "38",
+      "raw": "SELECT document_status_code FROM Ref_document_status"
+    },
+    {
+      "id": "39",
+      "raw": "SELECT T2.name FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T1.dock_count > 10 AND T1.city != \"San Jose\""
+    },
+    {
+      "id": "40",
+      "raw": "SELECT T1.project_details FROM projects AS T1 JOIN documents AS T2 ON T1.project_id = T2.project_id WHERE T2.document_name = \"King Book\""
+    },
+    {
+      "id": "41",
+      "raw": "SELECT avg(mean_temperature_f) , zip_code FROM weather WHERE date >= '2018-08-01' AND date < '2018-09-01' GROUP BY zip_code"
+    },
+    {
+      "id": "42",
+      "raw": "SELECT DISTINCT T1.id , T1.name FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T2.bikes_available > 12"
+    },
+    {
+      "id": "43",
+      "raw": "SELECT text_of_notes FROM Assessment_Notes WHERE teacher_id IN ( SELECT teacher_id FROM Teachers WHERE last_name = \"Schuster\" )"
+    },
+    {
+      "id": "44",
+      "raw": "SELECT date FROM weather WHERE max_temperature_f > 85"
+    },
+    {
+      "id": "45",
+      "raw": "SELECT T1.name , T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T2.src_apid ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "46",
+      "raw": "SELECT T1.Name , T2.Name FROM country AS T1 JOIN roller_coaster AS T2 ON T1.Country_ID = T2.Country_ID"
+    },
+    {
+      "id": "47",
+      "raw": "SELECT name FROM races WHERE YEAR > 2017 AND country = \"Spain\""
+    },
+    {
+      "id": "48",
+      "raw": "SELECT headquarters FROM company WHERE main_industry != \"banking\""
+    },
+    {
+      "id": "49",
+      "raw": "SELECT DISTINCT T1.surname , T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = \"standing\" AND T2.wins > 0"
+    },
+    {
+      "id": "50",
+      "raw": "SELECT name , lat , city FROM station ORDER BY lat LIMIT 1"
+    },
+    {
+      "id": "51",
+      "raw": "SELECT count(*) , T1.invoice_number FROM Financial_transactions AS T1 JOIN Invoices AS T2 ON T1.invoice_number = T2.invoice_number GROUP BY T1.invoice_number"
+    },
+    {
+      "id": "52",
+      "raw": "SELECT document_id FROM Documents WHERE document_type_code NOT IN (SELECT budget_type_code FROM Documents_with_expenses)"
+    },
+    {
+      "id": "53",
+      "raw": "SELECT T1.company , T1.headquarters FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id ORDER BY T1.market_value DESC"
+    },
+    {
+      "id": "54",
+      "raw": "SELECT LOCATION , COUNT(*) FROM gas_station GROUP BY LOCATION ORDER BY COUNT(*) DESC"
+    },
+    {
+      "id": "55",
+      "raw": "SELECT count(*) FROM Accounts"
+    },
+    {
+      "id": "56",
+      "raw": "SELECT count(*) FROM Projects"
+    },
+    {
+      "id": "57",
+      "raw": "SELECT count(*) FROM market WHERE Number_cities < 300"
+    },
+    {
+      "id": "58",
+      "raw": "SELECT date , min(max_temperature_f - min(max_temperature_f)) FROM weather GROUP BY date ORDER BY min(max_temperature_f - min(max_temperature_f)) LIMIT 1"
+    },
+    {
+      "id": "59",
+      "raw": "SELECT t1.name , MIN(t2.duration) FROM station AS t1 JOIN trip AS t2 ON t1.id = t2.end_station_id GROUP BY t1.name"
+    },
+    {
+      "id": "60",
+      "raw": "SELECT COUNT ( DISTINCT driverid ) FROM drivers WHERE driverid NOT IN ( SELECT driverid FROM results WHERE YEAR = 2009 )"
+    },
+    {
+      "id": "61",
+      "raw": "SELECT T1.Statement_ID , T1.Statement_Details , T2.Account_Details FROM Accounts AS T1 JOIN Documents_with_Expenses AS T2 ON T1.Statement_ID = T2.Statement_ID"
+    },
+    {
+      "id": "62",
+      "raw": "SELECT Status , count(*) FROM roller_coaster GROUP BY Status"
+    },
+    {
+      "id": "63",
+      "raw": "SELECT sum(amount_paid) , avg(amount_paid) FROM claim_headers"
+    },
+    {
+      "id": "64",
+      "raw": "SELECT name , date FROM races ORDER BY date DESC LIMIT 1"
+    },
+    {
+      "id": "65",
+      "raw": "SELECT count(*) FROM Ref_budget_codes"
+    },
+    {
+      "id": "66",
+      "raw": "SELECT T1.document_id , COUNT(*) FROM Circulation_History AS T1 JOIN Employees AS T2 ON T1.employee_id = T2.employee_id GROUP BY T1.document_id"
+    },
+    {
+      "id": "67",
+      "raw": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T2.policy_type_code = 'Deputy'"
+    },
+    {
+      "id": "68",
+      "raw": "SELECT project_id , document_details FROM Documents GROUP BY project_id HAVING count(*) > 2"
+    },
+    {
+      "id": "69",
+      "raw": "SELECT T2.name , T1.location FROM races AS T1 JOIN circuits AS T2 ON T1.circuitid = T2.circuitid WHERE T1.year > 2017 AND T2.country = \"Spain\""
+    },
+    {
+      "id": "70",
+      "raw": "SELECT document_type_name , document_type_description , document_date FROM documents"
+    },
+    {
+      "id": "71",
+      "raw": "SELECT T1.order_id , count(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id"
+    },
+    {
+      "id": "72",
+      "raw": "SELECT T1.country FROM airlines AS T1 JOIN airports AS T2 ON T1.icao = T2.icao WHERE T2.name LIKE 'Orbit%'"
+    },
+    {
+      "id": "73",
+      "raw": "SELECT document_id , count(*) FROM Draft_Copies GROUP BY document_id HAVING count(*) > 1"
+    },
+    {
+      "id": "74",
+      "raw": "SELECT TYPE FROM film_market_estimation WHERE YEAR = 1995"
+    },
+    {
+      "id": "75",
+      "raw": "SELECT count(*) FROM routes WHERE airline = \"American Airlines\""
+    },
+    {
+      "id": "76",
+      "raw": "SELECT T1.name FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.dst_apid WHERE T1.country = \"China\" GROUP BY T2.dst_apid ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "77",
+      "raw": "SELECT COUNT ( DISTINCT T1.driverid ) FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.name = \"Australian Grand Prix\" AND T2.year = 2009"
+    },
+    {
+      "id": "78",
+      "raw": "SELECT document_date FROM Documents_with_expenses WHERE budget_type_code = 'GV' INTERSECT SELECT document_date FROM Documents_with_expenses WHERE budget_type_code = 'SF'"
+    },
+    {
+      "id": "79",
+      "raw": "SELECT headquarters FROM company WHERE main_industry = \"banking\" INTERSECT SELECT headquarters FROM company WHERE main_industry = \"oil and gas\""
+    },
+    {
+      "id": "80",
+      "raw": "SELECT T1.employee_name , COUNT(*) , COUNT(*) FROM Circulation_History AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id GROUP BY T1.employee_id ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "81",
+      "raw": "SELECT account_id , account_name FROM accounts GROUP BY account_id HAVING count(*) >= 4"
+    },
+    {
+      "id": "82",
+      "raw": "SELECT DISTINCT product_color FROM products"
+    },
+    {
+      "id": "83",
+      "raw": "SELECT DISTINCT product_size FROM products"
+    },
+    {
+      "id": "84",
+      "raw": "SELECT id FROM station WHERE city = \"San Francisco\" AND bikes_available > 10"
+    },
+    {
+      "id": "85",
+      "raw": "SELECT count(*) , country FROM airlines GROUP BY country ORDER BY count(*) DESC"
+    },
+    {
+      "id": "86",
+      "raw": "SELECT Studio FROM film WHERE Director != \"Walter Hill\""
+    },
+    {
+      "id": "87",
+      "raw": "SELECT T1.id , T1.name FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T1.id HAVING count(*) >= 200"
+    },
+    {
+      "id": "88",
+      "raw": "SELECT date FROM weather WHERE mean_sea_level_pressure_inches BETWEEN 30.3 AND 31"
+    },
+    {
+      "id": "89",
+      "raw": "SELECT count(*) , policy_type_code FROM policies GROUP BY policy_type_code"
+    },
+    {
+      "id": "90",
+      "raw": "SELECT T1.customer_first_name , T1.customer_last_name FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T2.account_name = \"900\""
+    },
+    {
+      "id": "91",
+      "raw": "SELECT zip_code FROM weather GROUP BY zip_code ORDER BY avg_mean_sea_level_pressure DESC LIMIT 1"
+    },
+    {
+      "id": "92",
+      "raw": "SELECT count(*) FROM routes WHERE airline = \"American Airlines\""
+    },
+    {
+      "id": "93",
+      "raw": "SELECT T1.name FROM airports AS T1 JOIN airlines AS T2 ON T1.icao = T2.icao WHERE T2.country = \"Cuba\" OR T2.country = \"Argentina\""
+    },
+    {
+      "id": "94",
+      "raw": "SELECT T1.teacher_id , T1.first_name FROM Assessment_Notes AS T1 JOIN Teachers AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T1.teacher_id ORDER BY count(*) DESC LIMIT 3"
+    },
+    {
+      "id": "95",
+      "raw": "SELECT project_id FROM projects GROUP BY project_id ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "96",
+      "raw": "SELECT document_id FROM documents WHERE document_status_code = \"done\" AND document_type_code = \"paper\""
+    },
+    {
+      "id": "97",
+      "raw": "SELECT T1.document_name , T1.document_date FROM Documents AS T1 JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'Graph Database project'"
+    },
+    {
+      "id": "98",
+      "raw": "SELECT station_id , LOCATION , manager_name FROM gas_station ORDER BY open_year"
+    },
+    {
+      "id": "99",
+      "raw": "SELECT count(*) FROM company WHERE Main_Industry = \"Gas\""
+    },
+    {
+      "id": "100",
+      "raw": "SELECT asset_model FROM Assets EXCEPT SELECT T1.asset_model FROM Assets AS T1 JOIN Fault_Log AS T2 ON T1.asset_id = T2.asset_id"
+    },
+    {
+      "id": "101",
+      "raw": "SELECT document_type_code FROM Ref_document_types WHERE document_type_id = 2"
+    },
+    {
+      "id": "102",
+      "raw": "SELECT country FROM market ORDER BY country"
+    },
+    {
+      "id": "103",
+      "raw": "SELECT Park FROM roller_coaster ORDER BY Speed DESC LIMIT 1"
+    },
+    {
+      "id": "104",
+      "raw": "SELECT T1.name FROM constructors AS T1 JOIN constructorstandings AS T2 ON T1.constructorid = T2.constructorid WHERE T1.nationality = \"Japan\" AND T2.points > 5"
+    },
+    {
+      "id": "105",
+      "raw": "SELECT DISTINCT T2.start_station_name FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id WHERE T1.duration < 100"
+    },
+    {
+      "id": "106",
+      "raw": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 AND T2.wins > 0"
+    },
+    {
+      "id": "107",
+      "raw": "SELECT T1.customer_details FROM customers AS T1 JOIN claims_headers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.amount_claimed = ( SELECT MIN(amount_claimed) FROM claims_headers )"
+    },
+    {
+      "id": "108",
+      "raw": "SELECT Status FROM roller_coaster WHERE LENGTH > 3300 OR LENGTH > 100"
+    },
+    {
+      "id": "109",
+      "raw": "SELECT name FROM races WHERE YEAR > 2000 AND country = \"Spain\""
+    },
+    {
+      "id": "110",
+      "raw": "SELECT invoice_number , count(*) FROM Financial_transactions GROUP BY invoice_number"
+    },
+    {
+      "id": "111",
+      "raw": "SELECT headquarters FROM company WHERE main_industry != \"banking\""
+    },
+    {
+      "id": "112",
+      "raw": "SELECT count(DISTINCT bike_id) FROM trip"
+    },
+    {
+      "id": "113",
+      "raw": "SELECT role_description , count(*) , role_code FROM Employees GROUP BY role_code"
+    },
+    {
+      "id": "114",
+      "raw": "SELECT customer_details FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM policies)"
+    },
+    {
+      "id": "115",
+      "raw": "SELECT T1.company , T1.main_industry FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T2.open_year != 1970"
+    },
+    {
+      "id": "116",
+      "raw": "SELECT T1.driverid , T1.surname FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid GROUP BY T1.driverid ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "117",
+      "raw": "SELECT count(*) , account_id FROM Financial_transactions GROUP BY account_id"
+    },
+    {
+      "id": "118",
+      "raw": "SELECT T1.country FROM airlines AS T1 JOIN airports AS T2 ON T1.icao = T2.icao WHERE T2.name LIKE 'Orbit%'"
+    },
+    {
+      "id": "119",
+      "raw": "SELECT headquarters , count(*) FROM company GROUP BY headquarters"
+    },
+    {
+      "id": "120",
+      "raw": "SELECT T1.country , count(*) FROM airlines AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid GROUP BY T1.dst_apid ORDER BY count(*) DESC"
+    },
+    {
+      "id": "121",
+      "raw": "SELECT T1.city , count(*) FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.city HAVING count(*) > 1"
+    },
+    {
+      "id": "122",
+      "raw": "SELECT T1.account_id , T1.account_name , T1.other_account_details FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.customer_first_name = 'Meaghan'"
+    },
+    {
+      "id": "123",
+      "raw": "SELECT T1.company , T2.main_industry FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T2.open_year != 1970"
+    },
+    {
+      "id": "124",
+      "raw": "SELECT T1.id FROM trip AS T1 JOIN weather AS T2 ON T1.zip_code = T2.zip_code WHERE T2.mean_temperature_f > 60 GROUP BY T1.id HAVING count(*) >= 1"
+    },
+    {
+      "id": "125",
+      "raw": "SELECT T1.Statement_Details , T2.Document_Name FROM Documents AS T2 JOIN Statements AS T1 ON T2.Statement_ID = T1.Statement_ID WHERE T1.Statement_Details = 'Private Project'"
+    },
+    {
+      "id": "126",
+      "raw": "SELECT T1.name , count(*) FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.name"
+    },
+    {
+      "id": "127",
+      "raw": "SELECT bike_id FROM trip WHERE end_date = \"1994-09-04\" GROUP BY bike_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "128",
+      "raw": "SELECT name FROM airports WHERE elevation BETWEEN -50 AND 50"
+    },
+    {
+      "id": "129",
+      "raw": "SELECT account_details FROM accounts WHERE account_details NOT LIKE '%5%' ORDER BY account_details DESC LIMIT 1"
+    },
+    {
+      "id": "130",
+      "raw": "SELECT count(DISTINCT claim_stage_id) FROM claims_processing"
+    },
+    {
+      "id": "131",
+      "raw": "SELECT budget_type_code FROM documents GROUP BY budget_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "132",
+      "raw": "SELECT count(*) FROM airlines WHERE country = \"Russia\""
+    },
+    {
+      "id": "133",
+      "raw": "SELECT T1.driverid , T1.surname FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid GROUP BY T1.driverid ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "134",
+      "raw": "SELECT budget_type_code , budget_type_description FROM ref_budget_codes"
+    },
+    {
+      "id": "135",
+      "raw": "SELECT events , count(*) FROM weather WHERE zip_code = 94107 GROUP BY events ORDER BY count(*) DESC LIMIT 3"
+    },
+    {
+      "id": "136",
+      "raw": "SELECT DISTINCT name FROM station WHERE bikes_available = 7"
+    },
+    {
+      "id": "137",
+      "raw": "SELECT invoice_date , order_id , order_details FROM INVOICES"
+    },
+    {
+      "id": "138",
+      "raw": "SELECT account_id , account_name FROM Accounts WHERE account_id IN ( SELECT account_id FROM Financial_transactions GROUP BY account_id HAVING count(*) >= 4 )"
+    },
+    {
+      "id": "139",
+      "raw": "SELECT customer_details FROM customers WHERE customer_details LIKE \"%Diana%\""
+    },
+    {
+      "id": "140",
+      "raw": "SELECT T1.title FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T2.High_Estimate = ( SELECT MAX ( High_Estimate ) FROM film_market_estimation )"
+    },
+    {
+      "id": "141",
+      "raw": "SELECT count(DISTINCT product_id) , order_id FROM Order_Items GROUP BY order_id"
+    },
+    {
+      "id": "142",
+      "raw": "SELECT T2.name FROM station AS T1 JOIN status AS T2 ON T1.id = T2.station_id WHERE T1.city != \"San Jose\" AND T2.bikes_available > 10"
+    },
+    {
+      "id": "143",
+      "raw": "SELECT DISTINCT name FROM station WHERE bikes_available = 7"
+    },
+    {
+      "id": "144",
+      "raw": "SELECT headquarters FROM company ORDER BY sales_in_billion DESC LIMIT 1"
+    },
+    {
+      "id": "145",
+      "raw": "SELECT document_type_description FROM ref_document_types WHERE document_type_name = 'Film'"
+    },
+    {
+      "id": "146",
+      "raw": "SELECT count(*) FROM Documents EXCEPT SELECT count(*) FROM Documents_with_expenses"
+    },
+    {
+      "id": "147",
+      "raw": "SELECT start_station_id , name FROM trip GROUP BY start_station_id HAVING count(*) >= 200"
+    },
+    {
+      "id": "148",
+      "raw": "SELECT company , headquarters FROM company ORDER BY market_value DESC"
+    },
+    {
+      "id": "149",
+      "raw": "SELECT zip_code FROM weather WHERE mean_visibility_miles < 10 GROUP BY zip_code"
+    },
+    {
+      "id": "150",
+      "raw": "SELECT T1.country FROM airports AS T1 JOIN ( SELECT apid , max(elevation) FROM airports GROUP BY apid ) AS T2 ON T1.apid = T2.apid"
+    },
+    {
+      "id": "151",
+      "raw": "SELECT T1.surname , T1.forename FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.position = \"11\" GROUP BY T1.driverid HAVING count(*) > 5"
+    },
+    {
+      "id": "152",
+      "raw": "SELECT count(*) FROM film"
+    },
+    {
+      "id": "153",
+      "raw": "SELECT account_name , account_id , count(*) FROM Financial_transactions GROUP BY account_id"
+    },
+    {
+      "id": "154",
+      "raw": "SELECT count(*) , project_id FROM Documents WHERE document_type_code = \"BK\" GROUP BY project_id"
+    },
+    {
+      "id": "155",
+      "raw": "SELECT count(*) FROM Statements"
+    },
+    {
+      "id": "156",
+      "raw": "SELECT Studio FROM film GROUP BY Studio HAVING COUNT(*) >= 2"
+    },
+    {
+      "id": "157",
+      "raw": "SELECT avg(bikes_available) FROM station WHERE city != \"Palo Alto\""
+    },
+    {
+      "id": "158",
+      "raw": "SELECT document_id , document_name FROM Documents"
+    },
+    {
+      "id": "159",
+      "raw": "SELECT count(*) , document_type_code FROM Documents GROUP BY document_type_code"
+    },
+    {
+      "id": "160",
+      "raw": "SELECT T1.customer_last_name , T1.customer_id , T1.phone_number FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "161",
+      "raw": "SELECT document_id , document_name FROM Documents"
+    },
+    {
+      "id": "162",
+      "raw": "SELECT avg(T1.fastestLapSpeed) FROM results AS T1 JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.name = 'Monaco Grand Prix' AND T2.year = 2008"
+    },
+    {
+      "id": "163",
+      "raw": "SELECT T1.Country , COUNT(*) FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID GROUP BY T1.Country ORDER BY COUNT(*) DESC"
+    },
+    {
+      "id": "164",
+      "raw": "SELECT avg(T1.fastestLapSpeed) , T2.year FROM results AS T1 JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.year > 2004 GROUP BY T2.year ORDER BY T2.year"
+    },
+    {
+      "id": "165",
+      "raw": "SELECT station_id , LOCATION , manager_name FROM gas_station ORDER BY open_year"
+    },
+    {
+      "id": "166",
+      "raw": "SELECT T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T1.city ORDER BY count(*) DESC LIMIT 2"
+    },
+    {
+      "id": "167",
+      "raw": "SELECT document_id FROM documents_with_expenses WHERE budget_type_code = 'SF'"
+    },
+    {
+      "id": "168",
+      "raw": "SELECT T1.Country , T2.Year FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID"
+    },
+    {
+      "id": "169",
+      "raw": "SELECT T2.draft_details FROM documents_drafts AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T1.draft_number = 7"
+    },
+    {
+      "id": "170",
+      "raw": "SELECT zip_code FROM weather WHERE max_dew_point_f < 70"
+    },
+    {
+      "id": "171",
+      "raw": "SELECT T1.forename , T1.surname , T1.driverid FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.number > 8 GROUP BY T1.driverid HAVING count(*) > 5"
+    },
+    {
+      "id": "172",
+      "raw": "SELECT DISTINCT T1.driverid , T2.stop FROM pitstops AS T1 JOIN laptimes AS T2 ON T1.raceid = T2.raceid WHERE T1.duration < ( SELECT MIN ( duration ) FROM pitstops WHERE raceid = 841 ) AND T2.raceid = 841"
+    },
+    {
+      "id": "173",
+      "raw": "SELECT customer_details FROM customers ORDER BY customer_details ASC"
+    },
+    {
+      "id": "174",
+      "raw": "SELECT count(*) FROM roller_coaster"
+    },
+    {
+      "id": "175",
+      "raw": "SELECT T2.incident_type_description FROM Ref_Incident_Type AS T1 JOIN Behavior_Incident AS T2 ON T1.incident_type_code = T2.incident_type_code WHERE T1.address_type_code = \"VIOLENCE\""
+    },
+    {
+      "id": "176",
+      "raw": "SELECT COUNT(*) FROM weather WHERE mean_humidity > 50 AND mean_visibility > 8"
+    },
+    {
+      "id": "177",
+      "raw": "SELECT T1.student_id , T1.first_name FROM students AS T1 JOIN student_addresses AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY avg(monthly_rental) DESC LIMIT 1"
+    },
+    {
+      "id": "178",
+      "raw": "SELECT DISTINCT T1.driverid FROM drivers AS T1 JOIN pitstops AS T2 ON T1.driverid = T2.driverid WHERE T2.duration > ( SELECT MAX ( T2.duration ) FROM pitstops AS T2 WHERE T2.raceid = 841 )"
+    },
+    {
+      "id": "179",
+      "raw": "SELECT T1.name , T1.long , avg(T2.duration) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T2.start_station_id"
+    },
+    {
+      "id": "180",
+      "raw": "SELECT headquarters , industry FROM company"
+    },
+    {
+      "id": "181",
+      "raw": "SELECT name , city , country FROM airports ORDER BY elevation DESC LIMIT 1"
+    },
+    {
+      "id": "182",
+      "raw": "SELECT count(*) , T1.account_id FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id = T2.account_id GROUP BY T1.account_id"
+    },
+    {
+      "id": "183",
+      "raw": "SELECT shipping_agent_code FROM Ref_Shipping_Agents WHERE shipping_agent_name = \"UPS\""
+    },
+    {
+      "id": "184",
+      "raw": "SELECT T1.customer_details FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T2.policy_type_code = \"Deputy\""
+    },
+    {
+      "id": "185",
+      "raw": "SELECT id FROM station WHERE lat > 37.4 EXCEPT SELECT t1.id FROM station AS t1 JOIN status AS t2 ON t1.id = t2.station_id WHERE bikes_available < 7"
+    },
+    {
+      "id": "186",
+      "raw": "SELECT fname , lname , address FROM employee ORDER BY bdate ASC"
+    },
+    {
+      "id": "187",
+      "raw": "SELECT T1.Country , T2.Year FROM market AS T1 JOIN film_market_estimation AS T2 ON T1.Market_ID = T2.Market_ID"
+    },
+    {
+      "id": "188",
+      "raw": "SELECT T1.document_type_code , T1.document_name , T1.document_description FROM documents AS T1 JOIN documents_with_expenses AS T2 ON T1.document_id = T2.document_id WHERE T1.document_name = 'Noel CV' OR T1.document_name = 'King Book'"
+    },
+    {
+      "id": "189",
+      "raw": "SELECT count(*) FROM Projects"
+    },
+    {
+      "id": "190",
+      "raw": "SELECT id FROM trip WHERE duration = ( SELECT avg(duration) FROM trip WHERE zip_code = 94103 )"
+    },
+    {
+      "id": "191",
+      "raw": "SELECT start_station_name , end_station_name FROM trip ORDER BY id LIMIT 3"
+    },
+    {
+      "id": "192",
+      "raw": "SELECT document_id FROM Documents_with_expenses WHERE budget_type_code = 'Government'"
+    },
+    {
+      "id": "193",
+      "raw": "SELECT DISTINCT forename FROM drivers ORDER BY forename"
+    },
+    {
+      "id": "194",
+      "raw": "SELECT T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid WHERE T1.country = \"United States\" GROUP BY T1.city HAVING count(*) > 3"
+    },
+    {
+      "id": "195",
+      "raw": "SELECT country FROM market ORDER BY country ASC"
+    },
+    {
+      "id": "196",
+      "raw": "SELECT count(*) FROM Documents_with_expenses"
+    },
+    {
+      "id": "197",
+      "raw": "SELECT count(*) FROM film"
+    },
+    {
+      "id": "198",
+      "raw": "SELECT LOCATION FROM gas_station ORDER BY OPEN_Year"
+    },
+    {
+      "id": "199",
+      "raw": "SELECT avg(Number_cities) FROM market WHERE Market_ID IN ( SELECT TYPE FROM film_market_estimation WHERE High_Estimate > 10000 )"
+    },
+    {
+      "id": "200",
+      "raw": "SELECT customer_id FROM Accounts EXCEPT SELECT customer_id FROM Customers"
+    },
+    {
+      "id": "201",
+      "raw": "SELECT budget_type_description FROM ref_budget_codes WHERE budget_type_code = \"ORG\""
+    },
+    {
+      "id": "202",
+      "raw": "SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type"
+    },
+    {
+      "id": "203",
+      "raw": "SELECT T1.invoice_date , T2.order_id , T2.order_details FROM INVOICES AS T1 JOIN ORDERS AS T2 ON T1.order_id = T2.order_id"
+    },
+    {
+      "id": "204",
+      "raw": "SELECT gender FROM Staff GROUP BY gender ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "205",
+      "raw": "SELECT COUNT ( DISTINCT name ) , nationality FROM constructors GROUP BY nationality"
+    },
+    {
+      "id": "206",
+      "raw": "SELECT Studio FROM film GROUP BY Studio HAVING avg(Gross_in_dollar) > 4500000"
+    },
+    {
+      "id": "207",
+      "raw": "SELECT id , duration FROM trip ORDER BY duration DESC LIMIT 3"
+    },
+    {
+      "id": "208",
+      "raw": "SELECT t3.address_details FROM documents AS t1 JOIN documents_mailed AS t2 ON t1.document_id = t2.document_id JOIN addresses AS t3 ON t2.mailed_to_address_id = t3.address_id WHERE t1.document_id = 4"
+    },
+    {
+      "id": "209",
+      "raw": "SELECT name FROM races WHERE date >= '2009-01-01' AND date < '2012-01-01'"
+    },
+    {
+      "id": "210",
+      "raw": "SELECT Studio FROM film WHERE Director = \"Nicholas Meyer\" INTERSECT SELECT Studio FROM film WHERE Director = \"Walter Hill\""
+    },
+    {
+      "id": "211",
+      "raw": "SELECT main_industry , sum(Market_Value) FROM company GROUP BY main_industry"
+    },
+    {
+      "id": "212",
+      "raw": "SELECT project_id FROM Documents GROUP BY project_id HAVING count(*) >= 2"
+    },
+    {
+      "id": "213",
+      "raw": "SELECT count(*) FROM routes AS T1 JOIN airlines AS T2 ON T1.alid = T2.alid WHERE T2.name = \"American Airlines\" AND T1.dst_ap = \"Italy\""
+    },
+    {
+      "id": "214",
+      "raw": "SELECT count(*) , gender FROM Customers GROUP BY gender"
+    },
+    {
+      "id": "215",
+      "raw": "SELECT COUNT ( DISTINCT driverid ) , COUNT ( DISTINCT driverid ) FROM results GROUP BY driverid HAVING COUNT ( DISTINCT driverid ) <= 30"
+    },
+    {
+      "id": "216",
+      "raw": "SELECT document_name , document_id FROM Documents WHERE document_type_code = \"BK\""
+    },
+    {
+      "id": "217",
+      "raw": "SELECT role_description , count(*) FROM Employees GROUP BY role_description HAVING count(*) > 1"
+    },
+    {
+      "id": "218",
+      "raw": "SELECT count(*) FROM routes WHERE dst_ap = \"IT\""
+    },
+    {
+      "id": "219",
+      "raw": "SELECT T2.city , count(*) FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id GROUP BY T2.city HAVING count(*) >= 15"
+    },
+    {
+      "id": "220",
+      "raw": "SELECT document_type_code FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "221",
+      "raw": "SELECT count(DISTINCT student_id) FROM Students_in_Detention"
+    },
+    {
+      "id": "222",
+      "raw": "SELECT headquarters FROM company WHERE main_industry = \"Banking\" INTERSECT SELECT headquarters FROM company WHERE main_industry = \"Oil and gas\""
+    },
+    {
+      "id": "223",
+      "raw": "SELECT transaction_id FROM Financial_transactions GROUP BY transaction_id HAVING avg(transaction_amount) > 100"
+    },
+    {
+      "id": "224",
+      "raw": "SELECT DISTINCT name FROM races WHERE YEAR BETWEEN 2014 AND 2017"
+    },
+    {
+      "id": "225",
+      "raw": "SELECT account_id , date_account_opened , account_name , other_account_details FROM Accounts"
+    },
+    {
+      "id": "226",
+      "raw": "SELECT count(*) FROM airports WHERE name LIKE \"%Interanation%\""
+    },
+    {
+      "id": "227",
+      "raw": "SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type"
+    },
+    {
+      "id": "228",
+      "raw": "SELECT T2.Dname FROM dept_locations AS T1 JOIN department AS T2 ON T1.Dnumber = T2.Dnumber WHERE T1.Dlocation = \"Houston\""
+    },
+    {
+      "id": "229",
+      "raw": "SELECT T1.name , T1.city , T1.country , T1.elevation FROM airports AS T1 JOIN airports AS T2 ON T1.city = T2.city WHERE T2.city = \"New York\""
+    },
+    {
+      "id": "230",
+      "raw": "SELECT headquarters FROM company GROUP BY headquarters ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "231",
+      "raw": "SELECT T1.name , count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.src_apid = T2.apid GROUP BY T1.src_apid ORDER BY count(*) DESC"
+    },
+    {
+      "id": "232",
+      "raw": "SELECT date , avg(max_temperature_f) , mean_humidity FROM weather WHERE max_gust_speed_mph >= 3 GROUP BY date ORDER BY count(*) DESC LIMIT 3"
+    },
+    {
+      "id": "233",
+      "raw": "SELECT count(*) FROM routes WHERE src_ap = \"US\" AND dst_ap = \"CA\""
+    },
+    {
+      "id": "234",
+      "raw": "SELECT DISTINCT T1.customer_first_name , T1.customer_last_name , T1.phone_number FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id"
+    },
+    {
+      "id": "235",
+      "raw": "SELECT T1.name , T1.city FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid GROUP BY T2.src_apid ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "236",
+      "raw": "SELECT count(*) FROM addresses WHERE zip_postcode = \"197\""
+    },
+    {
+      "id": "237",
+      "raw": "SELECT T1.product_name , COUNT(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id JOIN products AS T3 ON T2.product_id = T3.product_id GROUP BY T3.product_name"
+    },
+    {
+      "id": "238",
+      "raw": "SELECT asset_acquired_date FROM Assets ORDER BY asset_acquired_date ASC LIMIT 1"
+    },
+    {
+      "id": "239",
+      "raw": "SELECT T1.name FROM airlines AS T1 JOIN routes AS T2 ON T1.alid = T2.alid GROUP BY T1.name ORDER BY count(*) DESC LIMIT 10"
+    },
+    {
+      "id": "240",
+      "raw": "SELECT T1.name FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid WHERE T1.country = \"China\" GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "241",
+      "raw": "SELECT date FROM weather WHERE max_temperature_f > 85"
+    },
+    {
+      "id": "242",
+      "raw": "SELECT count(*) , sex FROM employee WHERE salary < 50000 GROUP BY sex"
+    },
+    {
+      "id": "243",
+      "raw": "SELECT t2.name FROM station AS t2 JOIN trip AS t1 ON t2.id = t1.end_station_id WHERE t2.city = \"Palo Alto\" AND t1.duration <= 100 GROUP BY t2.name HAVING COUNT(*) <= 1"
+    },
+    {
+      "id": "244",
+      "raw": "SELECT Status FROM roller_coaster GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "245",
+      "raw": "SELECT count(*) FROM market WHERE number_cities < 300"
+    },
+    {
+      "id": "246",
+      "raw": "SELECT Speed FROM roller_coaster ORDER BY LENGTH DESC LIMIT 1"
+    },
+    {
+      "id": "247",
+      "raw": "SELECT count(*) , country FROM airports GROUP BY country ORDER BY count(*) DESC"
+    },
+    {
+      "id": "248",
+      "raw": "SELECT sum(Amount_Claimed) FROM Claim_Headers ORDER BY Created_date DESC LIMIT 1"
+    },
+    {
+      "id": "249",
+      "raw": "SELECT COUNT ( DISTINCT T1.driverid ) FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.year != 2009"
+    },
+    {
+      "id": "250",
+      "raw": "SELECT min(Market_Value) , max(Market_Value) , avg(Market_Value) FROM company"
+    },
+    {
+      "id": "251",
+      "raw": "SELECT document_type_code FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "252",
+      "raw": "SELECT circuitid , LOCATION FROM circuits WHERE country = \"France\" OR country = \"Belgium\""
+    },
+    {
+      "id": "253",
+      "raw": "SELECT Studio FROM film GROUP BY Studio ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "254",
+      "raw": "SELECT document_id FROM documents WHERE document_status_code = \"done\" AND document_type_code = \"Paper\" AND shipping_agent_code = \"USPS\""
+    },
+    {
+      "id": "255",
+      "raw": "SELECT document_type_name , document_type_description , document_date FROM documents"
+    },
+    {
+      "id": "256",
+      "raw": "SELECT T1.country , T1.name , count(*) FROM routes AS T1 JOIN airlines AS T2 ON T1.alid = T2.alid GROUP BY T1.country , T1.name"
+    },
+    {
+      "id": "257",
+      "raw": "SELECT T1.customer_last_name , T1.customer_id , T1.phone_number FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "258",
+      "raw": "SELECT T1.surname , T1.forename FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 11 GROUP BY T1.driverid HAVING count(*) > 5"
+    },
+    {
+      "id": "259",
+      "raw": "SELECT T2.last_name FROM students AS T1 JOIN students_addresses AS T2 ON T1.student_id = T2.student_id WHERE T1.address_id NOT IN ( SELECT T2.address_id FROM students_addresses AS T2 )"
+    },
+    {
+      "id": "260",
+      "raw": "SELECT T1.order_id , count(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id"
+    },
+    {
+      "id": "261",
+      "raw": "SELECT * FROM Assessment_Notes ORDER BY date_of_notes ASC"
+    },
+    {
+      "id": "262",
+      "raw": "SELECT count(*) , T1.constructorid FROM results AS T2 JOIN constructors AS T1 ON T2.constructorid = T1.constructorid GROUP BY T1.constructorid"
+    },
+    {
+      "id": "263",
+      "raw": "SELECT DISTINCT last_name FROM Maintenance_Engineers"
+    },
+    {
+      "id": "264",
+      "raw": "SELECT max(Number_cities) , min(Number_cities) FROM market"
+    },
+    {
+      "id": "265",
+      "raw": "SELECT budget_type_description FROM ref_budget_codes WHERE budget_type_code = \"ORG\""
+    },
+    {
+      "id": "266",
+      "raw": "SELECT min(Market_Value) , max(Market_Value) , avg(Market_Value) FROM company"
+    },
+    {
+      "id": "267",
+      "raw": "SELECT id FROM station WHERE city = \"San Francisco\" AND avg_bikes_available > 10"
+    },
+    {
+      "id": "268",
+      "raw": "SELECT customer_details , staff_details FROM customers UNION SELECT staff_details , customer_details FROM customers"
+    },
+    {
+      "id": "269",
+      "raw": "SELECT T1.line_1 , avg(T2.monthly_rental) FROM addresses AS T1 JOIN student_addresses AS T2 ON T1.address_id = T2.address_id GROUP BY T1.address_id"
+    },
+    {
+      "id": "270",
+      "raw": "SELECT t1.long , avg(t2.duration) FROM station AS t1 JOIN trip AS t2 ON t1.id = t2.start_station_id GROUP BY t1.id"
+    },
+    {
+      "id": "271",
+      "raw": "SELECT T1.date_of_notes FROM ASSESSMENT_NOTES AS T1 JOIN STUDENTS AS T2 ON T1.student_id = T2.student_id WHERE T2.first_name = \"Fanny\""
+    },
+    {
+      "id": "272",
+      "raw": "SELECT shipping_agent_name FROM Ref_Shipping_Agents"
+    },
+    {
+      "id": "273",
+      "raw": "SELECT count(DISTINCT t1.city) FROM airports AS t1 JOIN routes AS t2 ON t1.apid = t2.src_apid GROUP BY t1.city HAVING count(DISTINCT t2.dst_apid) > 3"
+    },
+    {
+      "id": "274",
+      "raw": "SELECT T1.title , T2.type FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID"
+    },
+    {
+      "id": "275",
+      "raw": "SELECT T2.name , T2.date FROM races AS T1 JOIN races AS T2 ON T1.circuitid = T2.circuitid ORDER BY T1.date DESC LIMIT 1"
+    },
+    {
+      "id": "276",
+      "raw": "SELECT date_incident_start , date_incident_end FROM Behavior_Incident WHERE incident_type_code = \"NOISE\""
+    },
+    {
+      "id": "277",
+      "raw": "SELECT T1.title , T1.director FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T2.Market_ID NOT IN (SELECT Market_ID FROM market WHERE Country = \"China\")"
+    },
+    {
+      "id": "278",
+      "raw": "SELECT count(DISTINCT city) FROM station"
+    },
+    {
+      "id": "279",
+      "raw": "SELECT T1.main_industry , T2.company FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id WHERE T2.station_id NOT IN (SELECT station_id FROM gas_station)"
+    },
+    {
+      "id": "280",
+      "raw": "SELECT T1.customer_first_name , T1.customer_last_name , count(*) FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id"
+    },
+    {
+      "id": "281",
+      "raw": "SELECT YEAR FROM film_market_estimation WHERE Market_ID = ( SELECT Market_ID FROM market WHERE Country = \"Japan\" ) ORDER BY YEAR DESC"
+    },
+    {
+      "id": "282",
+      "raw": "SELECT headquarters FROM company WHERE main_industry = \"banking\" GROUP BY headquarters HAVING count(*) >= 2"
+    },
+    {
+      "id": "283",
+      "raw": "SELECT T1.start_station_name , T1.start_station_id FROM trip AS T1 JOIN station AS T2 ON T1.start_station_id = T2.id WHERE T1.end_date >= '2023-08-01' GROUP BY T1.start_station_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "284",
+      "raw": "SELECT count(*) FROM Students EXCEPT SELECT count(*) FROM Behavior_Incident"
+    },
+    {
+      "id": "285",
+      "raw": "SELECT T2.zip_code FROM weather AS T1 JOIN trip AS T2 ON T1.date = T2.start_date GROUP BY T2.zip_code HAVING avg(mean_humidity) < 70 AND count(*) >= 100"
+    },
+    {
+      "id": "286",
+      "raw": "SELECT count(*) FROM Ref_document_status WHERE document_status_code = \"done\""
+    },
+    {
+      "id": "287",
+      "raw": "SELECT count(DISTINCT city) FROM airports GROUP BY city HAVING count(*) > 3"
+    },
+    {
+      "id": "288",
+      "raw": "SELECT avg(long) FROM station WHERE id NOT IN (SELECT station_id FROM status WHERE bikes_available > 10)"
+    },
+    {
+      "id": "289",
+      "raw": "SELECT T1.name , max(T2.fastestLapSpeed) FROM results AS T1 JOIN drivers AS T2 ON T1.driverid = T2.driverid WHERE T1.raceid > 2004 GROUP BY T1.name ORDER BY T1.year"
+    },
+    {
+      "id": "290",
+      "raw": "SELECT date , mean_temperature_f , mean_humidity FROM weather ORDER BY max_gust_speed_mph DESC LIMIT 3"
+    },
+    {
+      "id": "291",
+      "raw": "SELECT T1.name , T2.name FROM trip AS T1 JOIN trip AS T2 ON T1.end_station_id = T2.start_station_id ORDER BY T1.id LIMIT 3"
+    },
+    {
+      "id": "292",
+      "raw": "SELECT T1.zip_postcode FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.address_id WHERE T2.first_name = \"Lyla\""
+    },
+    {
+      "id": "293",
+      "raw": "SELECT DISTINCT T1.driverid , T2.duration FROM results AS T1 JOIN pitstops AS T2 ON T1.raceid = T2.raceid WHERE T2.lap > ( SELECT MAX ( T2.lap ) FROM pitstops AS T2 WHERE T2.raceid = 841 ) AND T1.raceid = 841"
+    },
+    {
+      "id": "294",
+      "raw": "SELECT T1.product_name , COUNT(*) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id JOIN products AS T3 ON T2.product_id = T3.product_id GROUP BY T1.product_id"
+    },
+    {
+      "id": "295",
+      "raw": "SELECT count(*) , customer_id FROM Accounts GROUP BY customer_id"
+    },
+    {
+      "id": "296",
+      "raw": "SELECT count(DISTINCT T1.name) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid WHERE T2.country = \"United States\" AND T1.airline = \"American Airlines\""
+    },
+    {
+      "id": "297",
+      "raw": "SELECT policy_type_code FROM policies GROUP BY policy_type_code HAVING count(*) > 2"
+    },
+    {
+      "id": "298",
+      "raw": "SELECT date_of_notes FROM Assessment_Notes"
+    },
+    {
+      "id": "299",
+      "raw": "SELECT count(*) FROM Accounts"
+    },
+    {
+      "id": "300",
+      "raw": "SELECT T1.driverid , count(*) FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid GROUP BY T1.driverid HAVING count(*) <= 30"
+    },
+    {
+      "id": "301",
+      "raw": "SELECT T1.driverid , T2.stop FROM results AS T1 JOIN pitstops AS T2 ON T1.raceid = T2.raceid WHERE T2.duration < ( SELECT MIN ( T2.duration ) FROM pitstops AS T2 ) AND T1.raceid = 841"
+    },
+    {
+      "id": "302",
+      "raw": "SELECT T1.student_id , T1.last_name FROM students AS T1 JOIN behavior_incrident AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "303",
+      "raw": "SELECT DISTINCT name FROM races WHERE YEAR BETWEEN 2014 AND 2017"
+    },
+    {
+      "id": "304",
+      "raw": "SELECT min(date) , min(zip_code) FROM weather WHERE min_dew_point_f < ( SELECT min(min_dew_point_f) FROM weather WHERE zip_code = 94107 )"
+    },
+    {
+      "id": "305",
+      "raw": "SELECT T1.country , T1.airline , COUNT(*) FROM routes AS T1 JOIN airlines AS T2 ON T1.alid = T2.alid GROUP BY T1.country , T1.airline"
+    },
+    {
+      "id": "306",
+      "raw": "SELECT count(*) , city FROM airports GROUP BY city ORDER BY count(*) DESC"
+    },
+    {
+      "id": "307",
+      "raw": "SELECT name FROM races WHERE YEAR = 2017"
+    },
+    {
+      "id": "308",
+      "raw": "SELECT YEAR FROM film_market_estimation WHERE TYPE = \"Japan\" ORDER BY YEAR DESC"
+    },
+    {
+      "id": "309",
+      "raw": "SELECT count(*) , T1.name FROM routes AS T1 JOIN airports AS T2 ON T1.src_apid = T2.apid GROUP BY T1.src_apid ORDER BY count(*) DESC"
+    },
+    {
+      "id": "310",
+      "raw": "SELECT T1.customer_first_name , T1.customer_last_name FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id WHERE T2.account_name = \"900\""
+    },
+    {
+      "id": "311",
+      "raw": "SELECT count(*) FROM airlines WHERE country = \"Russia\""
+    },
+    {
+      "id": "312",
+      "raw": "SELECT name FROM races WHERE YEAR BETWEEN 2009 AND 2011"
+    },
+    {
+      "id": "313",
+      "raw": "SELECT document_type_code , count(*) FROM documents GROUP BY document_type_code"
+    },
+    {
+      "id": "314",
+      "raw": "SELECT date FROM weather WHERE min_dew_point_f < ( SELECT min_dew_point_f FROM weather WHERE zip_code = 94107 ) AND zip_code != 94107"
+    },
+    {
+      "id": "315",
+      "raw": "SELECT sum(1) FROM gas_station WHERE open_year BETWEEN 2000 AND 2005"
+    },
+    {
+      "id": "316",
+      "raw": "SELECT T1.order_id , T1.order_details FROM orders AS T1 JOIN INVOICES AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id HAVING count(*) >= 2"
+    },
+    {
+      "id": "317",
+      "raw": "SELECT driverid , surname FROM drivers ORDER BY milliseconds DESC LIMIT 1"
+    },
+    {
+      "id": "318",
+      "raw": "SELECT name FROM company WHERE industry = \"banking\" OR industry = \"retailing\""
+    },
+    {
+      "id": "319",
+      "raw": "SELECT start_station_id FROM trip ORDER BY start_date LIMIT 1"
+    },
+    {
+      "id": "320",
+      "raw": "SELECT count(DISTINCT claim_outcome_code) FROM claims_processing"
+    },
+    {
+      "id": "321",
+      "raw": "SELECT DISTINCT Main_Industry FROM company"
+    },
+    {
+      "id": "322",
+      "raw": "SELECT date FROM weather WHERE max_temperature_f = 0 OR min_temperature_f = 0"
+    },
+    {
+      "id": "323",
+      "raw": "SELECT customer_details , staff_details FROM customers UNION SELECT staff_details , customer_details FROM customers"
+    },
+    {
+      "id": "324",
+      "raw": "SELECT T2.name , count(*) FROM station AS T1 JOIN station AS T2 ON T1.city = T2.city GROUP BY T2.city HAVING count(*) >= 15"
+    },
+    {
+      "id": "325",
+      "raw": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 AND T2.wins > 20"
+    },
+    {
+      "id": "326",
+      "raw": "SELECT count(*) FROM Accounts"
+    },
+    {
+      "id": "327",
+      "raw": "SELECT max(Market_Value_in_Billion) , min(Market_Value_in_Billion) FROM company"
+    },
+    {
+      "id": "328",
+      "raw": "SELECT forename , surname FROM drivers WHERE nationality = \"German\""
+    },
+    {
+      "id": "329",
+      "raw": "SELECT count(*) FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id = T2.account_id WHERE T2.account_name = \"337\""
+    },
+    {
+      "id": "330",
+      "raw": "SELECT T2.start_date FROM weather AS T1 JOIN trip AS T2 ON T1.date = T2.start_date WHERE T1.events NOT IN ('Fog', 'Rain') AND T1.zip_code = 94107"
+    },
+    {
+      "id": "331",
+      "raw": "SELECT id , duration FROM trip ORDER BY duration DESC LIMIT 1"
+    },
+    {
+      "id": "332",
+      "raw": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid WHERE T2.country = 'Italy' AND T1.airline = 'American Airlines'"
+    },
+    {
+      "id": "333",
+      "raw": "SELECT avg(lat) , avg(long) FROM station WHERE city = \"San Jose\""
+    },
+    {
+      "id": "334",
+      "raw": "SELECT count(*) FROM station WHERE city = \"Mountain View\""
+    },
+    {
+      "id": "335",
+      "raw": "SELECT COUNT ( * ) FROM station WHERE city = \"Mountain View\""
+    },
+    {
+      "id": "336",
+      "raw": "SELECT T1.policy_type_code FROM customers AS T1 JOIN policies AS T2 ON T1.customer_id = T2.customer_id WHERE T1.customer_details = \"Dayana Robel\""
+    },
+    {
+      "id": "337",
+      "raw": "SELECT T2.detention_type_code , T2.detention_type_description FROM DETENTION AS T1 JOIN REF_INCIDENT_TYPE AS T2 ON T1.detention_type_code = T2.detention_type_code GROUP BY T2.detention_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "338",
+      "raw": "SELECT T1.shipping_agent_name , count(*) FROM Ref_Shipping_Agents AS T1 JOIN Documents AS T2 ON T1.shipping_agent_code = T2.shipping_agent_code GROUP BY T1.shipping_agent_name ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "339",
+      "raw": "SELECT T1.country , avg(T2.elevation) FROM airports AS T1 JOIN airlines AS T2 ON T1.icao = T2.icao GROUP BY T1.country"
+    },
+    {
+      "id": "340",
+      "raw": "SELECT account_id FROM Financial_transactions GROUP BY account_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "341",
+      "raw": "SELECT T1.rid FROM routes AS T1 JOIN airports AS T2 ON T1.src_apid = T2.apid WHERE T2.country = \"United States\" INTERSECT SELECT T1.rid FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid = T2.apid WHERE T2.country = \"United States\""
+    },
+    {
+      "id": "342",
+      "raw": "SELECT address_id , zip_postcode FROM addresses ORDER BY monthly_rental DESC LIMIT 1"
+    },
+    {
+      "id": "343",
+      "raw": "SELECT T1.name , T2.name FROM company AS T1 JOIN employment AS T2 ON T1.company_id = T2.company_id"
+    },
+    {
+      "id": "344",
+      "raw": "SELECT count(*) FROM routes WHERE dst_ap = \"JFK\""
+    },
+    {
+      "id": "345",
+      "raw": "SELECT country FROM market ORDER BY number_cities DESC"
+    },
+    {
+      "id": "346",
+      "raw": "SELECT count(DISTINCT city) FROM airports WHERE country = \"Greenland\""
+    },
+    {
+      "id": "347",
+      "raw": "SELECT T1.company , T1.rank FROM company AS T1 JOIN station_company AS T2 ON T1.company_id = T2.company_id ORDER BY T1.sales_billion DESC"
+    },
+    {
+      "id": "348",
+      "raw": "SELECT product_size FROM products"
+    },
+    {
+      "id": "349",
+      "raw": "SELECT T2.employee_name FROM Employees AS T1 JOIN Circulation_History AS T2 ON T1.employee_id = T2.employee_id WHERE T1.employee_name = \"Koby\""
+    },
+    {
+      "id": "350",
+      "raw": "SELECT document_id FROM documents WHERE document_name LIKE '%s%' AND budget_type_code IN (SELECT budget_type_code FROM documents_with_expenses)"
+    },
+    {
+      "id": "351",
+      "raw": "SELECT policy_type_code FROM policies WHERE customer_id = (SELECT customer_id FROM customers WHERE customer_details = \"Dayana Robel\")"
+    },
+    {
+      "id": "352",
+      "raw": "SELECT product_color FROM products"
+    },
+    {
+      "id": "353",
+      "raw": "SELECT T2.dependent_name FROM dependent AS T1 JOIN employee AS T2 ON T1.Essn = T2.Ssn WHERE T1.Relationship = \"Spouse\""
+    },
+    {
+      "id": "354",
+      "raw": "SELECT T1.document_type_description FROM ref_document_types AS T1 JOIN documents AS T2 ON T1.document_type_code = T2.document_type_code WHERE T2.document_name = \"Film\""
+    },
+    {
+      "id": "355",
+      "raw": "SELECT city , max(lat) FROM station GROUP BY city"
+    },
+    {
+      "id": "356",
+      "raw": "SELECT document_id FROM documents WHERE document_name LIKE \"%s%\" AND document_type_code IN ( SELECT document_type_code FROM documents_with_expenses )"
+    },
+    {
+      "id": "357",
+      "raw": "SELECT date , MAX(cloud_cover) FROM weather GROUP BY date ORDER BY MAX(cloud_cover) DESC LIMIT 5"
+    },
+    {
+      "id": "358",
+      "raw": "SELECT T2.Claim_Status_Description FROM Claims_Processing AS T1 JOIN Claims_Processing_Stages AS T2 ON T1.Claim_Stage_ID = T2.Claim_Stage_ID WHERE T1.Claim_Status_Name = \"Open\""
+    },
+    {
+      "id": "359",
+      "raw": "SELECT count(*) , gender FROM Customers GROUP BY gender"
+    },
+    {
+      "id": "360",
+      "raw": "SELECT count(*) FROM Financial_transactions"
+    },
+    {
+      "id": "361",
+      "raw": "SELECT account_details FROM accounts WHERE account_details LIKE \"%5%\" ORDER BY account_details DESC LIMIT 1"
+    },
+    {
+      "id": "362",
+      "raw": "SELECT T1.zip_code , T2.id FROM weather AS T1 JOIN trip AS T2 ON T1.date = T2.start_date WHERE T1.mean_temperature_f > 60 GROUP BY T1.zip_code ORDER BY avg_temperature_f DESC"
+    },
+    {
+      "id": "363",
+      "raw": "SELECT count(*) FROM Financial_transactions"
+    },
+    {
+      "id": "364",
+      "raw": "SELECT count(DISTINCT city) FROM station"
+    },
+    {
+      "id": "365",
+      "raw": "SELECT T1.surname , T1.forename FROM drivers AS T1 JOIN drivers AS T2 ON T1.driverid = T2.driverid WHERE T2.nationality = \"Germany\" ORDER BY T1.number ASC, T1.surname, T1.forename"
+    },
+    {
+      "id": "366",
+      "raw": "SELECT DISTINCT T1.forename , T1.surname FROM drivers AS T1 JOIN laptimes AS T2 ON T1.driverid = T2.driverid WHERE time < 93000"
+    },
+    {
+      "id": "367",
+      "raw": "SELECT T2.end_station_name , T1.lat , MIN(T1.duration) FROM trip AS T1 JOIN station AS T2 ON T1.end_station_id = T2.id GROUP BY T1.end_station_id"
+    },
+    {
+      "id": "368",
+      "raw": "SELECT date , cloud_cover FROM weather ORDER BY cloud_cover DESC LIMIT 5"
+    },
+    {
+      "id": "369",
+      "raw": "SELECT name FROM airports WHERE elevation BETWEEN -50 AND 50"
+    },
+    {
+      "id": "370",
+      "raw": "SELECT account_id , date_account_opened , account_name , other_account_details FROM Accounts"
+    },
+    {
+      "id": "371",
+      "raw": "SELECT count(DISTINCT city) FROM airports WHERE country = \"Greenland\""
+    },
+    {
+      "id": "372",
+      "raw": "SELECT T1.order_id , T1.order_details FROM orders AS T1 JOIN INVOICES AS T2 ON T1.order_id = T2.order_id GROUP BY T1.order_id HAVING count(*) > 2"
+    },
+    {
+      "id": "373",
+      "raw": "SELECT detention_summary FROM DETENTION"
+    },
+    {
+      "id": "374",
+      "raw": "SELECT T1.name , count(*) FROM employment AS T1 JOIN company AS T2 ON T1.company_id = T2.company_id GROUP BY T1.company_id"
+    },
+    {
+      "id": "375",
+      "raw": "SELECT avg(elevation) , country FROM airports GROUP BY country"
+    },
+    {
+      "id": "376",
+      "raw": "SELECT T1.country FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid WHERE T1.elevation = ( SELECT MAX ( T1.elevation ) FROM airports AS T1 JOIN routes AS T2 ON T1.apid = T2.src_apid )"
+    },
+    {
+      "id": "377",
+      "raw": "SELECT name , city , country FROM airports ORDER BY elevation LIMIT 1"
+    },
+    {
+      "id": "378",
+      "raw": "SELECT asset_make , asset_model , asset_details FROM Assets ORDER BY asset_disposed_date ASC"
+    },
+    {
+      "id": "379",
+      "raw": "SELECT T1.name , T1.id FROM station AS T1 JOIN trip AS T2 ON T1.id = T2.start_station_id WHERE T2.start_date >= '2023-08-01' GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "380",
+      "raw": "SELECT DISTINCT T1.customer_first_name , T1.customer_last_name , T1.phone_number FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id"
+    },
+    {
+      "id": "381",
+      "raw": "SELECT count(DISTINCT city) FROM airports GROUP BY city HAVING count(*) > 3"
+    },
+    {
+      "id": "382",
+      "raw": "SELECT document_status_description FROM Ref_document_status WHERE document_status_code = 'working'"
+    },
+    {
+      "id": "383",
+      "raw": "SELECT events , COUNT(*) FROM weather WHERE zip_code = 94107 GROUP BY events ORDER BY COUNT(*) DESC LIMIT 3"
+    },
+    {
+      "id": "384",
+      "raw": "SELECT T2.datetime_detention_start , T2.datetime_detention_end FROM DETENTION AS T1 JOIN Teachers AS T2 ON T1.teacher_id = T2.teacher_id WHERE T2.last_name = \"Schultz\""
+    },
+    {
+      "id": "385",
+      "raw": "SELECT T1.product_name , SUM(T2.product_quantity) FROM Order_Items AS T1 JOIN Products AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_name"
+    },
+    {
+      "id": "386",
+      "raw": "SELECT T1.customer_first_name , T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id HAVING count(*) >= 2"
+    },
+    {
+      "id": "387",
+      "raw": "SELECT document_id FROM documents WHERE document_type_code = \"CV\" EXCEPT SELECT budget_type_code FROM documents_with_expenses"
+    },
+    {
+      "id": "388",
+      "raw": "SELECT email_address FROM Students WHERE first_name = \"Emma\" AND last_name = \"Rohan\""
+    },
+    {
+      "id": "389",
+      "raw": "SELECT start_station_id FROM station WHERE dock_count = ( SELECT MAX ( dock_count ) FROM station )"
+    },
+    {
+      "id": "390",
+      "raw": "SELECT MAX ( t4.fastestLapSpeed ) FROM results AS t5 JOIN drivers AS t2 ON t5.driverid = t2.driverid JOIN races AS t1 ON t5.raceid = t1.raceid WHERE t1.name = 'Monaco Grand Prix' AND t1.year = 2008"
+    },
+    {
+      "id": "391",
+      "raw": "SELECT avg(Gross_in_dollar) FROM film"
+    },
+    {
+      "id": "392",
+      "raw": "SELECT count(*) FROM gas_station WHERE open_year BETWEEN 2000 AND 2005"
+    },
+    {
+      "id": "393",
+      "raw": "SELECT MAX(fastestLapSpeed) FROM results WHERE raceid = ( SELECT raceid FROM races WHERE name = \"Monaco Grand Prix\" AND YEAR = 2008 )"
+    },
+    {
+      "id": "394",
+      "raw": "SELECT T1.title FROM film AS T1 JOIN film_market_estimation AS T2 ON T1.Film_ID = T2.Film_ID WHERE T2.High_Estimate = ( SELECT MAX ( High_Estimate ) FROM film_market_estimation )"
+    },
+    {
+      "id": "395",
+      "raw": "SELECT budget_type_code FROM documents_with_expenses GROUP BY budget_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "396",
+      "raw": "SELECT LOCATION , count(*) FROM gas_station GROUP BY LOCATION"
+    },
+    {
+      "id": "397",
+      "raw": "SELECT name FROM races ORDER BY name DESC"
+    },
+    {
+      "id": "398",
+      "raw": "SELECT T1.Manager_Name FROM company AS T1 JOIN station_company AS T2 ON T1.Company_ID = T2.Company_ID WHERE T2.Company_ID = (SELECT T3.Company_ID FROM company AS T3 JOIN station_company AS T2 ON T3.Company_ID = T2.Company_ID WHERE T2.Gas_station_ID = (SELECT T4.Station_ID FROM gas_station AS T4 JOIN company AS T3 ON T4.Gas_station_ID = T3.Company_ID WHERE T3.Company = \"ExxonMobil\"))"
+    },
+    {
+      "id": "399",
+      "raw": "SELECT count(*) FROM products WHERE product_id NOT IN (SELECT product_id FROM order_items)"
+    }
+  ]
+}

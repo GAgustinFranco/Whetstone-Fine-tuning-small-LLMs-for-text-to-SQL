@@ -231,6 +231,12 @@ speed (499 s for 1034) is about 14 min per run, plus 1 min for the data-mix runs
 2.2 h per seed (9 runs) and 6.5 h for all 27, without setup, model loading and SQL execution.
 Runs with longer prompts (domain only) will differ. So: one seed per session, three sessions.
 
+**Measured** (the 27 committed runs, T4): training took 10.4 to 11.2 min per run (4.8 h in total),
+`spider_val` generation 2.6 to 3.6 min, `quarry_gold` generation 0.9 to 1.4 min, peak GPU memory 6.0
+to 8.1 GB. The notebook delivered a new zip about every 15 min. It took four sessions, not three
+(9, 7, 7 and 4 runs): Colab's free GPU quota ended two of them early. Only the unfinished run was
+lost each time; the next session continued from the newest zip.
+
 Shortcut (Colab): `notebooks/colab_sweeps.ipynb` runs section 2, the 3.1 data cells and 9 runs
 (one seed) per session, without Drive access. After every run it downloads
 `whetstone_sweeps_NNof27.zip` (cumulative, metrics only). For the next session, upload the newest

@@ -208,6 +208,14 @@ interview question with a short answer.
 - Q: A sweep CI resamples items; what does it miss? A: Training-seed variance (only 3 seeds) and
   multiple comparisons: with 8 values tested, one "significant" gap can be luck.
 
+## Results integration — sweep results (RUNBOOK 3.3)
+- Concepts: paired differences per seed (same sign in all three) next to the CI; a best value at the
+  edge of the grid means the optimum may lie outside it; ablation set vs selection set.
+- Trade-off: report the better settings without retraining at once: cheap and honest, but the
+  published model stays on the defaults.
+- Q: Rank 32 won the sweep; is the final model better with it? A: Unknown: short runs, one factor at
+  a time, uncorrected comparisons. It needs a full-length run scored once on the test sets.
+
 ## Demo UI — design system and page structure (UI-1)
 - Concepts: design tokens with one meaning per colour (straw = base, blue = fine-tuned); theme for
   components vs CSS for layout; font subsets: a file can load and still lack the letters you need.

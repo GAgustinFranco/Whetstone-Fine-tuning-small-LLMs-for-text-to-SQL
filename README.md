@@ -10,15 +10,17 @@ retrieval + repair agent.
 
 **Status:** the code, tests, configs and GPU runbook for every stage are done. Committed GPU
 results: base-model baselines and the LoRA/QLoRA runs (RUNBOOK 3.1-3.2), the error analysis and
-checks (RUNBOOK 3.4), GGUF export and parity with the adapter and GGUF files on the Hugging Face
-Hub (RUNBOOK 3.5), and the base and fine-tuned model inside Quarry's agent (RUNBOOK 3.6), next to
-two reference runs copied from Quarry. **Main finding so far:** fine-tuning beats prompting when the
-model writes SQL directly, but the fine-tuned model does not work inside Quarry's agent: it rejected
-all 113 questions at the triage step and never wrote SQL
-([report, section 3](docs/REPORT.md#3-fine-tuning-vs-rag-vs-prompting-t14)). Sweeps and DPO
-are not run yet, and the demo Space is built and tested locally but not deployed yet. Every
-number in this README and in [docs/REPORT.md](docs/REPORT.md) is generated from files in `results/`; rows without files say
-"not run yet". The full plan is in
+checks (RUNBOOK 3.4), 27 sweep runs (RUNBOOK 3.3), GGUF export and parity with the adapter and
+GGUF files on the Hugging Face Hub (RUNBOOK 3.5), and the base and fine-tuned model inside
+Quarry's agent (RUNBOOK 3.6), next to two reference runs copied from Quarry. **Main finding so
+far:** fine-tuning beats prompting when the model writes SQL directly, but the fine-tuned model
+does not work inside Quarry's agent: it rejected all 113 questions at the triage step and never
+wrote SQL ([report, section 3](docs/REPORT.md#3-fine-tuning-vs-rag-vs-prompting-t14)). In short
+sweep runs, rank 32 and learning rate 4e-4 each beat the settings of the published model on
+validation data ([report, "What the sweeps show"](docs/REPORT.md#what-the-sweeps-show-t10)); it
+has not been retrained with them. DPO is not run yet, and the demo Space is built and tested
+locally but not deployed yet. Every number in this README and in [docs/REPORT.md](docs/REPORT.md)
+is generated from files in `results/`; rows without files say "not run yet". The full plan is in
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## The problem
@@ -125,6 +127,8 @@ Paired differences, findings and the Quarry grid are in docs/REPORT.md.
 | spider_dev | lora-qwen05b - zero_shot | 1034 | +13.6 [+10.5, +16.3] | yes |
 | spider_dev | qlora-qwen05b - zero_shot | 1034 | +10.9 [+7.8, +13.6] | yes |
 
+Hyperparameter sweeps (T10) are summarized in docs/REPORT.md.
+
 Error analysis and checks (T11) are in docs/REPORT.md.
 <!-- report:summary:end -->
 
@@ -195,7 +199,8 @@ Full list in [docs/REPORT.md, section 5](docs/REPORT.md#5-limitations). In short
 1. Deploy the demo Space (RUNBOOK 3.7) and re-upload the model card with its link.
 2. Make the fine-tuned model usable in Quarry: train on the agent's own JSON prompts, or let the
    base model do the triage and the fine-tuned model only write the SQL. Neither is tested.
-3. Run or drop the sweeps (RUNBOOK 3.3) and DPO (RUNBOOK 3.8).
+3. Decide whether to retrain with the sweep's better settings (rank 32, learning rate 4e-4; not
+   tested together or in a full-length run), and run or drop DPO (RUNBOOK 3.8).
 4. If the budget allows: more training seeds for the main run, the 1.5B model, and Quarry
    templates that cover the in-template eval item (`q034`).
 
